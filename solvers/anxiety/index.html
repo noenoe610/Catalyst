@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxiety & Stress Behaviors Solver - Catalyst</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 24px 16px 100px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .solver-header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-top: 20px;
+        }
+
+        .solver-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .solver-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: 8px;
+        }
+
+        .solver-subtitle {
+            font-size: 15px;
+            color: var(--gray-600);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-light);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-darker);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            text-align: center;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-light);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(12px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .question-icon {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .question-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .question-subtitle {
+            font-size: 14px;
+            color: var(--gray-600);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* Answer Options */
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-option {
+            width: 100%;
+            padding: 16px;
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-900);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .answer-option:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .answer-option.selected {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .answer-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .answer-text {
+            flex: 1;
+        }
+
+        /* Emergency Flag */
+        .emergency-flag {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border: 2px solid #EF4444;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #991B1B;
+            font-weight: 600;
+        }
+
+        .emergency-flag::before {
+            content: "⚠️ ";
+            font-size: 18px;
+        }
+
+        /* Solution Display */
+        .solution-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-light);
+        }
+
+        .solution-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .solution-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: 8px;
+        }
+
+        .solution-subtitle {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        .solution-section {
+            margin-bottom: 24px;
+        }
+
+        .solution-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .solution-section p,
+        .solution-section ul {
+            font-size: 14px;
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        .solution-section ul {
+            margin-left: 20px;
+        }
+
+        .solution-section li {
+            margin-bottom: 8px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary-dark);
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 16px;
+            background: var(--white);
+            color: var(--gray-900);
+            border: 2px solid var(--gray-300);
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-400);
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Link -->
+        <div style="text-align: center; margin-bottom: 20px; padding-top: 20px;">
+            <a href="../../solver-menu.html" style="
+                display: inline-block;
+                padding: 10px 20px;
+                background: white;
+                color: #8B5FC7;
+                text-decoration: none;
+                border-radius: 999px;
+                font-weight: 600;
+                font-size: 14px;
+                border: 2px solid #D4BAF0;
+                transition: all 0.2s;
+            " onmouseover="this.style.background='#F5F0FA'; this.style.borderColor='#C0A0E5';" 
+               onmouseout="this.style.background='white'; this.style.borderColor='#D4BAF0';">
+                ← Back to All Solvers
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="solver-header">
+            <div class="solver-icon">😰</div>
+            <h1 class="solver-title">Anxiety & Stress Behaviors Solver</h1>
+            <p class="solver-subtitle">Get a personalized plan to reduce stress and anxiety</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text" id="progressText">Question 0 of 10</div>
+        </div>
+
+        <!-- Question Display -->
+        <div id="questionContainer"></div>
+
+        <!-- Solution Display (Hidden Initially) -->
+        <div id="solutionContainer" class="hidden"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/database/solutions-anxiety.js"></script>
+    <script src="js/decision-tree.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

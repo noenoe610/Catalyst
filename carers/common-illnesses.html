@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Illnesses in Indoor Cats - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🩺</div>
+        <h1 class="carer-title">Common Illnesses in Indoor Cats</h1>
+        <p class="carer-subtitle">Recognize symptoms early and know when to see the vet</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: Indoor Cat Health</h3>
+            <ul>
+                <li><strong>Indoor cats live longer</strong> — 12-18 years vs. 2-5 years for outdoor cats</li>
+                <li><strong>But they still get sick</strong> — Obesity, dental disease, kidney issues, urinary problems</li>
+                <li><strong>Early detection = better outcomes</strong> — Know normal behavior, catch changes early</li>
+                <li><strong>Annual vet visits are essential</strong> — Twice yearly for seniors (7+ years)</li>
+            </ul>
+        </div>
+        
+        <!-- Why Indoor Cats Get Sick -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏠</span>
+                <h2 class="section-title">Why Indoor Cats Still Get Sick</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Indoor life protects cats from cars, predators, and infectious diseases. But they're still prone to:</p>
+                
+                <div class="key-points">
+                    <h4>🎯 COMMON INDOOR CAT HEALTH ISSUES</h4>
+                    <ul>
+                        <li><strong>Obesity</strong> — Lack of exercise + free-feeding = weight gain</li>
+                        <li><strong>Urinary problems</strong> — Stress, dehydration, low activity</li>
+                        <li><strong>Dental disease</strong> — No natural tooth cleaning (outdoor cats chew prey)</li>
+                        <li><strong>Boredom-related stress</strong> — Can manifest as illness (stress cystitis, overgrooming)</li>
+                        <li><strong>Kidney disease</strong> — Age-related, common in seniors</li>
+                        <li><strong>Diabetes</strong> — Often related to obesity</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Cornell Feline Health Center, AAFP</em></p>
+            </div>
+        </div>
+        
+        <!-- Upper Respiratory Infections -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🤧</span>
+                <h2 class="section-title">Upper Respiratory Infections (URI)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🦠</div>
+                        <div class="card-title">What It Is</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>AKA:</strong> Cat flu, cat cold<br>
+                        <strong>Cause:</strong> Viral (herpesvirus, calicivirus) or bacterial<br>
+                        <strong>How common:</strong> Very common, especially in shelters, multi-cat homes
+                    </div>
+                </div>
+                
+                <h4>Symptoms</h4>
+                <ul>
+                    <li>Sneezing, runny nose</li>
+                    <li>Eye discharge (clear or colored)</li>
+                    <li>Congestion (stuffy nose, breathing through mouth)</li>
+                    <li>Decreased appetite (can't smell food)</li>
+                    <li>Fever, lethargy</li>
+                    <li>Squinting, eye inflammation (conjunctivitis)</li>
+                </ul>
+                
+                <h4>Treatment</h4>
+                <ul>
+                    <li><strong>Supportive care:</strong> Humid air (bathroom steam), warm food (increases smell), wipe eyes/nose</li>
+                    <li><strong>Medications:</strong> Antibiotics (for secondary bacterial infection), antivirals (severe cases), eye drops</li>
+                    <li><strong>L-lysine supplements:</strong> May reduce herpesvirus symptoms (evidence mixed)</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>⚠️ WHEN TO SEE VET</h4>
+                    <ul>
+                        <li>Not eating for 24+ hours (cats can develop liver disease quickly)</li>
+                        <li>Difficulty breathing (open-mouth breathing, gasping)</li>
+                        <li>Eye ulcers (squinting, cloudiness)</li>
+                        <li>Symptoms worsening after 3-4 days</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 PREVENTION</h4>
+                    <ul>
+                        <li><strong>Vaccination (FVRCP)</strong> — Protects against herpes, calicivirus</li>
+                        <li><strong>Reduce stress</strong> — Stress weakens immune system</li>
+                        <li><strong>Isolate new cats</strong> — 2-week quarantine before introducing to resident cats</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Urinary Issues -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚽</span>
+                <h2 class="section-title">Lower Urinary Tract Disease (FLUTD)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">💧</div>
+                        <div class="card-title">What It Is</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>AKA:</strong> FLUTD (Feline Lower Urinary Tract Disease), cystitis<br>
+                        <strong>Cause:</strong> Crystals/stones, stress (idiopathic cystitis), infection, blockage<br>
+                        <strong>How common:</strong> Affects 1-3% of cats, more common in males
+                    </div>
+                </div>
+                
+                <h4>Symptoms</h4>
+                <ul>
+                    <li>Straining to urinate (squatting, crying in litter box)</li>
+                    <li>Frequent trips to litter box, small amounts of urine</li>
+                    <li>Blood in urine (pink-tinged litter)</li>
+                    <li>Urinating outside litter box</li>
+                    <li>Licking genitals excessively</li>
+                    <li>Painful abdomen (tense, won't let you touch belly)</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>🚨 URINARY BLOCKAGE = EMERGENCY</h4>
+                    <p><strong>MALE CATS ONLY:</strong> If cat is straining with NOTHING coming out = EMERGENCY. Bladder blockage = FATAL in 24-48 hours.</p>
+                    <p><strong>Signs:</strong></p>
+                    <ul>
+                        <li>Straining, crying, NO urine produced</li>
+                        <li>Hard, distended abdomen</li>
+                        <li>Vomiting, lethargy</li>
+                        <li>Hiding, hunched posture</li>
+                    </ul>
+                    <p><strong>Action:</strong> EMERGENCY VET NOW. Do not wait until morning.</p>
+                </div>
+                
+                <h4>Treatment</h4>
+                <ul>
+                    <li><strong>Urinalysis & imaging:</strong> Identify cause (crystals, infection, stones)</li>
+                    <li><strong>Pain medication:</strong> NSAIDs, buprenorphine</li>
+                    <li><strong>Antibiotics:</strong> If bacterial infection</li>
+                    <li><strong>Prescription diet:</strong> Dissolves crystals, prevents recurrence</li>
+                    <li><strong>Increase water intake:</strong> Wet food, water fountains</li>
+                    <li><strong>Stress reduction:</strong> For idiopathic cystitis (Feliway, routine, more litter boxes)</li>
+                    <li><strong>Surgery:</strong> For bladder stones (if can't dissolve with diet)</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 PREVENTION</h4>
+                    <ul>
+                        <li><strong>Wet food diet</strong> — Increases water intake</li>
+                        <li><strong>Multiple clean litter boxes</strong> — N+1 rule (# cats + 1)</li>
+                        <li><strong>Water fountains</strong> — Encourages drinking</li>
+                        <li><strong>Reduce stress</strong> — Enrichment, routine, hiding spots</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Obesity & Diabetes -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">⚖️</span>
+                <h2 class="section-title">Obesity & Diabetes</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🍔</div>
+                        <div class="card-title">Obesity</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>How common:</strong> 50-60% of indoor cats are overweight or obese<br>
+                        <strong>Cause:</strong> Overfeeding + lack of exercise<br>
+                        <strong>Risks:</strong> Diabetes, arthritis, liver disease, shorter lifespan
+                    </div>
+                </div>
+                
+                <h4>Signs Your Cat Is Overweight</h4>
+                <ul>
+                    <li>No visible waist (looking from above)</li>
+                    <li>Can't feel ribs easily (have to press to find them)</li>
+                    <li>Belly sags, waddles when walking</li>
+                    <li>Difficulty grooming (can't reach back/tail)</li>
+                    <li>Decreased activity, labored breathing</li>
+                </ul>
+                
+                <h4>How to Help</h4>
+                <ul>
+                    <li><strong>Weigh cat regularly:</strong> Track progress (goal: lose 1-2% body weight per week MAX)</li>
+                    <li><strong>Measured portions:</strong> Use measuring cup, not free-feeding</li>
+                    <li><strong>High-protein, low-carb diet:</strong> Wet food preferred</li>
+                    <li><strong>Scheduled meals:</strong> 2-3x daily, no grazing</li>
+                    <li><strong>Interactive play:</strong> 2x daily, 15 minutes each = burns calories</li>
+                    <li><strong>Puzzle feeders:</strong> Slows eating, adds activity</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>⚠️ NEVER CRASH DIET</h4>
+                    <p>Cats who lose weight too fast develop <strong>hepatic lipidosis (fatty liver disease)</strong> = FATAL. Weight loss must be GRADUAL.</p>
+                </div>
+                
+                <div class="info-card" style="margin-top: 24px;">
+                    <div class="card-header">
+                        <div class="card-icon">💉</div>
+                        <div class="card-title">Diabetes Mellitus</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>How common:</strong> 1 in 200 cats (higher in obese, male, senior cats)<br>
+                        <strong>Cause:</strong> Insulin deficiency or resistance (often obesity-related)<br>
+                        <strong>Good news:</strong> Some cats go into remission with treatment!
+                    </div>
+                </div>
+                
+                <h4>Symptoms</h4>
+                <ul>
+                    <li>Increased thirst, urination (litter box constantly soaked)</li>
+                    <li>Increased appetite but losing weight</li>
+                    <li>Lethargy, weakness</li>
+                    <li>Poor coat quality</li>
+                    <li>Walking on hocks (back legs weak) — diabetic neuropathy</li>
+                </ul>
+                
+                <h4>Treatment</h4>
+                <ul>
+                    <li><strong>Insulin injections:</strong> Twice daily (vet teaches you how)</li>
+                    <li><strong>Low-carb diet:</strong> High protein, wet food (helps regulate blood sugar)</li>
+                    <li><strong>Blood glucose monitoring:</strong> At home or vet checks</li>
+                    <li><strong>Weight loss (if obese):</strong> Can reverse diabetes in some cats!</li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <!-- Dental Disease -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🦷</span>
+                <h2 class="section-title">Dental Disease</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😬</div>
+                        <div class="card-title">What It Is</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>How common:</strong> 70% of cats over age 3, nearly 100% of seniors<br>
+                        <strong>Types:</strong> Gingivitis (gum inflammation), periodontal disease, tooth resorption<br>
+                        <strong>Why it matters:</strong> PAINFUL. Can lead to heart/kidney infections.
+                    </div>
+                </div>
+                
+                <h4>Symptoms</h4>
+                <ul>
+                    <li>Bad breath (worse than normal "cat breath")</li>
+                    <li>Drooling, pawing at mouth</li>
+                    <li>Difficulty eating (dropping food, eating on one side)</li>
+                    <li>Red, swollen gums</li>
+                    <li>Visible tartar (brown/yellow buildup)</li>
+                    <li>Decreased appetite, weight loss</li>
+                    <li>Bleeding from mouth</li>
+                </ul>
+                
+                <h4>Treatment</h4>
+                <ul>
+                    <li><strong>Professional dental cleaning:</strong> Under anesthesia (removes tartar below gum line)</li>
+                    <li><strong>Tooth extractions:</strong> For diseased/broken teeth (cats do great without teeth!)</li>
+                    <li><strong>Pain medication:</strong> After dental work</li>
+                    <li><strong>Antibiotics:</strong> If infection present</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 PREVENTION & HOME CARE</h4>
+                    <ul>
+                        <li><strong>Daily tooth brushing</strong> — Cat toothpaste + soft brush (start young!)</li>
+                        <li><strong>Dental treats/toys</strong> — Greenies, CET chews (not a substitute for brushing)</li>
+                        <li><strong>Water additives</strong> — Reduce plaque (some cats won't drink with them)</li>
+                        <li><strong>Annual dental exams</strong> — Vet checks for problems</li>
+                    </ul>
+                </div>
+                
+                <p><em>For detailed dental care guide, see: <a href="dental-health.html" style="color: var(--primary-darker); font-weight: 600;">Dental Health</a></em></p>
+                
+            </div>
+        </div>
+        
+        <!-- Kidney Disease -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🫘</span>
+                <h2 class="section-title">Chronic Kidney Disease (CKD)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">💔</div>
+                        <div class="card-title">What It Is</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>How common:</strong> 30-40% of cats over 10 years old<br>
+                        <strong>Cause:</strong> Age-related kidney deterioration (not reversible)<br>
+                        <strong>Good news:</strong> Manageable with early detection and treatment
+                    </div>
+                </div>
+                
+                <h4>Symptoms (Often Subtle Early On)</h4>
+                <ul>
+                    <li>Increased thirst, urination</li>
+                    <li>Weight loss despite normal or increased appetite</li>
+                    <li>Vomiting (especially in morning, bile)</li>
+                    <li>Bad breath (ammonia smell)</li>
+                    <li>Lethargy, decreased grooming</li>
+                    <li>Poor coat quality (greasy, unkempt)</li>
+                    <li>Mouth ulcers (advanced stage)</li>
+                </ul>
+                
+                <h4>Diagnosis & Staging</h4>
+                <ul>
+                    <li><strong>Bloodwork:</strong> Creatinine, BUN (kidney function markers)</li>
+                    <li><strong>Urinalysis:</strong> Urine concentration, protein</li>
+                    <li><strong>SDMA test:</strong> Detects kidney disease earlier than traditional tests</li>
+                    <li><strong>Staging:</strong> Stage 1 (earliest) → Stage 4 (end-stage)</li>
+                </ul>
+                
+                <h4>Treatment (Not Curable, But Manageable)</h4>
+                <ul>
+                    <li><strong>Prescription kidney diet:</strong> Low protein, low phosphorus (slows disease progression)</li>
+                    <li><strong>Subcutaneous fluids:</strong> Given at home 2-3x weekly (improves hydration)</li>
+                    <li><strong>Phosphate binders:</strong> Reduce phosphorus in blood</li>
+                    <li><strong>Blood pressure medication:</strong> Many CKD cats develop hypertension</li>
+                    <li><strong>Anti-nausea meds:</strong> Ondansetron, maropitant (Cerenia)</li>
+                    <li><strong>Potassium supplements:</strong> If levels low</li>
+                    <li><strong>Regular bloodwork:</strong> Every 3-6 months to monitor progression</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 EARLY DETECTION = BETTER PROGNOSIS</h4>
+                    <ul>
+                        <li><strong>Annual bloodwork</strong> for all cats 7+ years (seniors)</li>
+                        <li><strong>Catch it early</strong> (Stage 1-2) = years of quality life with management</li>
+                        <li><strong>Many cats live years</strong> with proper treatment</li>
+                    </ul>
+                </div>
+                
+                <p><em>For senior cat care details, see: <a href="senior-cat-care.html" style="color: var(--primary-darker); font-weight: 600;">Senior Cat Care</a></em></p>
+                
+            </div>
+        </div>
+        
+        <!-- Comparison Table -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📊</span>
+                <h2 class="section-title">Quick Symptom Comparison</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Symptom</th>
+                            <th>Possible Causes</th>
+                            <th>Urgency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Increased thirst/urination</strong></td>
+                            <td>Kidney disease, diabetes, hyperthyroidism</td>
+                            <td>Schedule vet visit (this week)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weight loss + good appetite</strong></td>
+                            <td>Hyperthyroidism, diabetes, intestinal parasites</td>
+                            <td>Schedule vet visit (this week)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weight loss + poor appetite</strong></td>
+                            <td>Kidney disease, cancer, dental disease, infection</td>
+                            <td>Urgent (24 hours)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vomiting (frequent)</strong></td>
+                            <td>Hairballs, IBD, kidney disease, pancreatitis, obstruction</td>
+                            <td>Urgent if >2x in 24 hours or not eating</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diarrhea</strong></td>
+                            <td>Diet change, parasites, IBD, infection, stress</td>
+                            <td>Urgent if bloody or with vomiting</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Straining to urinate</strong></td>
+                            <td>FLUTD, crystals, infection, blockage</td>
+                            <td><strong>EMERGENCY</strong> if male + no urine</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Difficulty breathing</strong></td>
+                            <td>Asthma, heart disease, lung infection, fluid in chest</td>
+                            <td><strong>EMERGENCY</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Not eating 24+ hours</strong></td>
+                            <td>ANY illness, dental pain, stress, nausea</td>
+                            <td>Urgent (24 hours) — hepatic lipidosis risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hiding, lethargy</strong></td>
+                            <td>Pain, illness, stress, infection</td>
+                            <td>Schedule vet if >24 hours or worsening</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bad breath</strong></td>
+                            <td>Dental disease, kidney disease, diabetes (sweet smell)</td>
+                            <td>Schedule vet visit (this week)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+        
+        <!-- Prevention -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛡️</span>
+                <h2 class="section-title">Prevention: Keeping Indoor Cats Healthy</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>✅ ANNUAL VET CARE</h4>
+                    <ul>
+                        <li><strong>Yearly exams</strong> for cats under 7 years</li>
+                        <li><strong>Twice-yearly exams</strong> for seniors (7+ years)</li>
+                        <li><strong>Annual bloodwork</strong> for seniors (catches problems early)</li>
+                        <li><strong>Dental cleanings</strong> as recommended</li>
+                        <li><strong>Vaccinations</strong> per vet's schedule (FVRCP, rabies at minimum)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🍽️ DIET & WEIGHT</h4>
+                    <ul>
+                        <li><strong>High-quality food</strong> — Protein-based, species-appropriate</li>
+                        <li><strong>Portion control</strong> — Measure food, no free-feeding</li>
+                        <li><strong>Wet food emphasized</strong> — Increases water intake</li>
+                        <li><strong>Weight monitoring</strong> — Weigh monthly, maintain healthy weight</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🎮 ENRICHMENT & EXERCISE</h4>
+                    <ul>
+                        <li><strong>Daily play sessions</strong> — 2x daily, 15 minutes each</li>
+                        <li><strong>Environmental enrichment</strong> — Cat trees, window perches, toys</li>
+                        <li><strong>Mental stimulation</strong> — Puzzle feeders, rotating toys, training</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💧 HYDRATION</h4>
+                    <ul>
+                        <li><strong>Fresh water always available</strong></li>
+                        <li><strong>Water fountains</strong> — Many cats prefer running water</li>
+                        <li><strong>Multiple water stations</strong> — Throughout house</li>
+                        <li><strong>Wet food</strong> — Provides hydration in diet</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🧼 HYGIENE & MONITORING</h4>
+                    <ul>
+                        <li><strong>Clean litter boxes daily</strong> — Monitor output (changes = illness)</li>
+                        <li><strong>Dental care</strong> — Daily brushing if possible</li>
+                        <li><strong>Grooming assistance</strong> — Brush regularly, especially long-haired cats</li>
+                        <li><strong>Know your cat's normal</strong> — Eating, drinking, litter box habits, activity level</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Indoor cats live longer</strong> — But still get sick (obesity, dental, kidney, urinary issues)</li>
+                        <li><strong>Early detection is key</strong> — Know normal behavior, catch changes early</li>
+                        <li><strong>Never ignore symptoms</strong> — Cats hide illness until advanced</li>
+                        <li><strong>Not eating = emergency</strong> — Risk of hepatic lipidosis if >24 hours</li>
+                        <li><strong>Male cat straining = EMERGENCY</strong> — Urinary blockage is FATAL</li>
+                        <li><strong>Obesity is preventable</strong> — Measured portions + play = healthy weight</li>
+                        <li><strong>Dental disease is painful</strong> — Annual cleanings prevent suffering</li>
+                        <li><strong>Senior bloodwork is essential</strong> — Catches kidney disease, diabetes, thyroid issues early</li>
+                        <li><strong>Wet food > dry food</strong> — Better hydration, prevents urinary issues</li>
+                        <li><strong>When in doubt, call vet</strong> — Better safe than sorry</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Indoor cats are safer than outdoor cats, but they still need preventive care, enrichment, and monitoring. Most illnesses are manageable or preventable with early detection and proper care.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Cornell University College of Veterinary Medicine. "Feline Health Topics." <em>Cornell Feline Health Center</em>, 2024.</li>
+            <li>American Association of Feline Practitioners (AAFP). "Feline Life Stage Guidelines." 2021.</li>
+            <li>International Society of Feline Medicine (ISFM). "Common Feline Health Problems." <em>icatcare.org</em>, 2024.</li>
+            <li>Veterinary Information Network (VIN). "Feline Medicine Database." 2024.</li>
+            <li>Merck Veterinary Manual. "Diseases of Cats." 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_illnesses') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_illnesses');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_illnesses', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_illnesses') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Common Illnesses in Indoor Cats - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

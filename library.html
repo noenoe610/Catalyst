@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Library - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .menu-btn, .search-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s; font-size: 22px;
+        }
+        .menu-btn:hover, .search-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Page Header ── */
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: var(--space-2);
+        }
+
+        .page-subtitle {
+            font-size: 15px;
+            color: var(--gray-600);
+        }
+
+        /* ── Search Box ── */
+        .search-box {
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-full);
+            padding: 12px 20px;
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            font-family: inherit;
+            background: transparent;
+        }
+
+        .search-icon {
+            font-size: 18px;
+            color: var(--gray-400);
+        }
+
+        /* ── Resource Grid ── */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3);
+        }
+
+        .resource-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            border: 2px solid var(--primary-light);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .resource-card:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .resource-icon {
+            font-size: 40px;
+            margin-bottom: var(--space-2);
+        }
+
+        .resource-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .resource-type {
+            font-size: 11px;
+            color: var(--gray-600);
+        }
+
+        .resource-card.hidden {
+            display: none;
+        }
+
+        /* ── Bottom Navigation ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--white); border-top: 2px solid var(--primary-light);
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1); z-index: 100;
+        }
+        .nav-container {
+            max-width: 600px; margin: 0 auto; display: flex; justify-content: space-around;
+        }
+        .nav-item {
+            flex: 1; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s;
+            text-decoration: none; color: var(--gray-600);
+        }
+        .nav-item:hover { background: var(--primary-bg); }
+        .nav-item.active { background: var(--primary-bg); color: var(--primary-darker); }
+        .nav-icon { font-size: 22px; margin-bottom: 4px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <button class="menu-btn" onclick="window.location.href='dashboard.html'">☰</button>
+    <div class="top-bar-title">Knowledge Library</div>
+    <button class="search-btn" onclick="window.location.href='search.html'">🔍</button>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">📚 Knowledge Library</h1>
+        <p class="page-subtitle">Essential guides and resources for cat care</p>
+    </div>
+
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search guides..." oninput="filterResources(this.value)">
+    </div>
+
+    <div class="resource-grid" id="resourceGrid">
+        <!-- Essential Care -->
+        <a href="carers/when-to-see-vet/index.html" class="resource-card" data-name="when to see the vet emergency">
+            <div class="resource-icon">🏥</div>
+            <div class="resource-name">When to See the Vet</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/toxic-database/index.html" class="resource-card" data-name="toxic foods plants database">
+            <div class="resource-icon">⚠️</div>
+            <div class="resource-name">Toxic Foods & Plants</div>
+            <div class="resource-type">Database</div>
+        </a>
+
+        <a href="carers/body-language/index.html" class="resource-card" data-name="cat body language decoder signals">
+            <div class="resource-icon">😺</div>
+            <div class="resource-name">Cat Body Language</div>
+            <div class="resource-type">Interactive Guide</div>
+        </a>
+
+        <a href="carers/nutrition-basics/index.html" class="resource-card" data-name="nutrition food feeding basics">
+            <div class="resource-icon">🍽️</div>
+            <div class="resource-name">Nutrition Basics</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/litter-box-practices/index.html" class="resource-card" data-name="litter box best practices setup">
+            <div class="resource-icon">🚽</div>
+            <div class="resource-name">Litter Box Practices</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/multi-cat-dynamics/index.html" class="resource-card" data-name="multi cat household dynamics">
+            <div class="resource-icon">🐈🐈‍⬛</div>
+            <div class="resource-name">Multi-Cat Dynamics</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/grooming-guide.html" class="resource-card" data-name="grooming brushing bathing nails">
+            <div class="resource-icon">✂️</div>
+            <div class="resource-name">Grooming Guide</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/dental-health.html" class="resource-card" data-name="dental health teeth oral care">
+            <div class="resource-icon">🦷</div>
+            <div class="resource-name">Dental Health</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/seasonal-wellness.html" class="resource-card" data-name="seasonal wellness weather">
+            <div class="resource-icon">🌦️</div>
+            <div class="resource-name">Seasonal Wellness</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/senior-care.html" class="resource-card" data-name="senior elderly care aging">
+            <div class="resource-icon">👴</div>
+            <div class="resource-name">Senior Cat Care</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/kitten-care.html" class="resource-card" data-name="kitten baby young care">
+            <div class="resource-icon">🐱</div>
+            <div class="resource-name">Kitten Care</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/play-enrichment.html" class="resource-card" data-name="play enrichment toys activities">
+            <div class="resource-icon">🎾</div>
+            <div class="resource-name">Play & Enrichment</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/environmental-setup.html" class="resource-card" data-name="environment home setup space">
+            <div class="resource-icon">🏠</div>
+            <div class="resource-name">Environmental Setup</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/vet-visits.html" class="resource-card" data-name="vet visits checkups appointments">
+            <div class="resource-icon">🩺</div>
+            <div class="resource-name">Vet Visits Guide</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/medication-guide.html" class="resource-card" data-name="medication pills giving medicine">
+            <div class="resource-icon">💊</div>
+            <div class="resource-name">Medication Guide</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/first-aid.html" class="resource-card" data-name="first aid emergency basic care">
+            <div class="resource-icon">🚑</div>
+            <div class="resource-name">First Aid Basics</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/cat-proofing.html" class="resource-card" data-name="cat proofing safety home">
+            <div class="resource-icon">🔒</div>
+            <div class="resource-name">Cat-Proofing Home</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/exercise-fitness.html" class="resource-card" data-name="exercise fitness activity weight">
+            <div class="resource-icon">🏃‍♂️</div>
+            <div class="resource-name">Exercise & Fitness</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/sleep-habits.html" class="resource-card" data-name="sleep habits patterns rest">
+            <div class="resource-icon">😴</div>
+            <div class="resource-name">Sleep Habits</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/hydration-guide.html" class="resource-card" data-name="hydration water drinking fluids">
+            <div class="resource-icon">💧</div>
+            <div class="resource-name">Hydration Guide</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/coat-care.html" class="resource-card" data-name="coat fur shedding hair care">
+            <div class="resource-icon">✨</div>
+            <div class="resource-name">Coat Care</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/clicker-training.html" class="resource-card" data-name="clicker training tricks commands">
+            <div class="resource-icon">📍</div>
+            <div class="resource-name">Clicker Training</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/harness-leash.html" class="resource-card" data-name="harness leash walking outdoor">
+            <div class="resource-icon">🚶</div>
+            <div class="resource-name">Harness & Leash</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/outdoor-safety.html" class="resource-card" data-name="outdoor safety outside garden">
+            <div class="resource-icon">🌳</div>
+            <div class="resource-name">Outdoor Safety</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/indoor-outdoor.html" class="resource-card" data-name="indoor outdoor transition">
+            <div class="resource-icon">🚪</div>
+            <div class="resource-name">Indoor/Outdoor</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/breed-guide.html" class="resource-card" data-name="breed breeds characteristics traits">
+            <div class="resource-icon">📖</div>
+            <div class="resource-name">Breed Guide</div>
+            <div class="resource-type">Reference</div>
+        </a>
+
+        <a href="carers/bonding-tips.html" class="resource-card" data-name="bonding relationship trust love">
+            <div class="resource-icon">❤️</div>
+            <div class="resource-name">Bonding Tips</div>
+            <div class="resource-type">Essential Guide</div>
+        </a>
+
+        <a href="carers/cat-psychology.html" class="resource-card" data-name="psychology behavior mind thinking">
+            <div class="resource-icon">🧠</div>
+            <div class="resource-name">Cat Psychology</div>
+            <div class="resource-type">Deep Dive</div>
+        </a>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a class="nav-item" href="dashboard.html">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a class="nav-item" href="my-solutions.html">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solutions</div>
+        </a>
+        <a class="nav-item active" href="library.html">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a class="nav-item" href="community.html">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a class="nav-item" href="profile.html">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+function filterResources(query) {
+    const cards = document.querySelectorAll('.resource-card');
+    const searchTerm = query.toLowerCase().trim();
+    
+    cards.forEach(card => {
+        const searchData = card.getAttribute('data-name').toLowerCase();
+        const name = card.querySelector('.resource-name').textContent.toLowerCase();
+        
+        if (searchTerm === '' || searchData.includes(searchTerm) || name.includes(searchTerm)) {
+            card.classList.remove('hidden');
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+</script>
+
+</body>
+</html>

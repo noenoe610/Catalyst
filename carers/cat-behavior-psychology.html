@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Cat Behavior Psychology - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🧠</div>
+        <h1 class="carer-title">Understanding Cat Behavior Psychology</h1>
+        <p class="carer-subtitle">Why cats do what they do — evolutionary instincts, motivations, and the science behind feline behavior</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: The Cat Mind</h3>
+            <ul>
+                <li><strong>Cats are NOT small dogs</strong> — Different evolutionary path = different psychology</li>
+                <li><strong>Solitary hunters by nature</strong> — Independent, territorial, prey-driven</li>
+                <li><strong>Domestic but not domesticated</strong> — Only 10,000 years with humans (dogs = 40,000 years)</li>
+                <li><strong>Behaviors aren't "weird"</strong> — They're adaptations from wild ancestors</li>
+            </ul>
+        </div>
+        
+        <!-- Evolutionary Background -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🦁</span>
+                <h2 class="section-title">The Wild Cat Inside Your House Cat</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Your cat is only 2-3 genetic mutations away from their wild ancestor, the African wildcat (<em>Felis lybica</em>). Unlike dogs — heavily bred for specific jobs over millennia — cats essentially domesticated themselves and retained most wild instincts.</p>
+                
+                <div class="key-points">
+                    <h4>🧬 EVOLUTIONARY FACTS</h4>
+                    <ul>
+                        <li><strong>Domestication timeline:</strong> ~10,000 years ago (dogs = 40,000 years ago)</li>
+                        <li><strong>How it happened:</strong> Cats started hanging around human grain stores (attracted by mice), humans tolerated them (free pest control), cats adapted to coexist</li>
+                        <li><strong>Selective breeding:</strong> Minimal until last 150 years. Most cats are "naturally occurring" — not bred for traits like dogs were</li>
+                        <li><strong>Wild instincts intact:</strong> House cats can survive in the wild (feral colonies exist worldwide). Dogs cannot.</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐆</div>
+                        <div class="card-title">Cats = Solitary Hunters</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Wild cats:</strong> Hunt alone, eat alone, sleep alone. No pack structure.<br>
+                        <strong>Why it matters:</strong> Your cat's "aloofness" isn't rudeness — it's independence. They don't NEED you the way dogs need pack leaders.<br>
+                        <strong>Exception:</strong> Female cats in colonies can be social (raise kittens together), but males remain solitary.
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🦅</div>
+                        <div class="card-title">Cats = Crepuscular Hunters</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Crepuscular:</strong> Most active at dawn and dusk (not nocturnal!)<br>
+                        <strong>Why:</strong> Prey (mice, birds) are most active at these times. Vision adapted for low light.<br>
+                        <strong>Modern cat result:</strong> 3am zoomies, early morning meowing. They're wired to hunt at these times!
+                    </div>
+                </div>
+                
+                <p style="margin-top: 16px;"><em>Source: John Bradshaw (Cat Sense), Sarah Ellis (The Trainable Cat)</em></p>
+                
+            </div>
+        </div>
+        
+        <!-- Territorial Psychology -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🗺️</span>
+                <h2 class="section-title">Territory: The Foundation of Cat Psychology</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Territory is EVERYTHING to a cat. It's not just "where they live" — it's survival, safety, and identity.</p>
+                
+                <h3>How Cats View Territory</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏠</div>
+                        <div class="card-title">Core Territory (Safe Zone)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Where cat sleeps, eats, uses litter box. Most secure area.<br>
+                        <strong>In your home:</strong> Usually one room or favorite spots (your bed, their cat tree)<br>
+                        <strong>Defense level:</strong> Will defend aggressively if invaded by unknown cat
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚶</div>
+                        <div class="card-title">Home Range (Patrol Area)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Area cat patrols regularly for hunting, exploration<br>
+                        <strong>In your home:</strong> Rest of house, yard (if outdoor access)<br>
+                        <strong>Defense level:</strong> Will share with familiar cats, but marks frequently (rubbing, scratching)
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>🎯 WHY CATS HATE CHANGE</h4>
+                    <ul>
+                        <li><strong>New furniture:</strong> Disrupts their mental map. Must re-scent everything to feel safe.</li>
+                        <li><strong>Moving:</strong> Entire territory lost. Extreme stress. Needs weeks to map new space.</li>
+                        <li><strong>New pets:</strong> Territory invaded. Feels like survival threat.</li>
+                        <li><strong>Construction noise:</strong> Can't patrol safely. Constant vigilance = exhausting.</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Vertical Territory</h3>
+                <p>Cats don't just think in 2D (floor space). They think in 3D — height = status and safety.</p>
+                
+                <div class="key-points">
+                    <h4>⬆️ HEIGHT = POWER</h4>
+                    <ul>
+                        <li><strong>High perches:</strong> Survey territory, spot threats, feel dominant</li>
+                        <li><strong>Why cats love shelves/fridges:</strong> Highest point = safest point</li>
+                        <li><strong>Multi-cat homes:</strong> Lower-ranking cats get lower perches. Conflict if not enough vertical space!</li>
+                        <li><strong>Scared cat = high hiding:</strong> Top of closet, behind ceiling tiles. Height = escape from danger.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Prey Drive & Hunting -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐭</span>
+                <h2 class="section-title">Prey Drive: The Hunt Never Stops</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Even well-fed cats hunt. Why? Hunting ≠ hunger. Hunting = instinct + mental stimulation.</p>
+                
+                <h3>The Hunting Sequence</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Stalk</h4>
+                        <p>Slow, low crouch. Eyes locked on prey. Body still except for tail twitching (focus, anticipation).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Wiggle-Butt Preparation</h4>
+                        <p>Hindquarters wiggle (testing grip, building tension in muscles). Iconic pre-pounce move!</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Pounce</h4>
+                        <p>Explosive forward leap. Front paws trap prey. Precision timing — cats calculate trajectory instinctively.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Kill Bite</h4>
+                        <p>Bite to back of neck (severing spine). Quick, efficient. Mother cats teach kittens this technique.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Play / Dissection</h4>
+                        <p>Batting prey around, tossing it. Looks cruel, but it's: (a) ensuring prey is dead, (b) practicing skills, (c) mental stimulation.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 WHY PLAY IS HUNTING</h4>
+                    <ul>
+                        <li><strong>Wand toys = prey simulation:</strong> Feather on string = bird. Cat goes through full hunt sequence.</li>
+                        <li><strong>Why cats get bored fast:</strong> If toy doesn't move like prey (erratic, unpredictable), hunt instinct isn't triggered.</li>
+                        <li><strong>Why cats "kill" toys:</strong> Bunny-kicking stuffed mouse = disemboweling prey. It's instinct!</li>
+                        <li><strong>Why indoor cats NEED play:</strong> No hunting outlet = obesity, boredom, behavioral issues.</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ REDIRECTED AGGRESSION</h4>
+                    <p><strong>What it is:</strong> Cat is aroused by prey (bird outside window) but can't reach it. Frustration → attacks nearest target (you, other cat).</p>
+                    <p><strong>Prevention:</strong> Close blinds when cat is overstimulated by outside prey. Redirect to play with toy.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Social Psychology -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🤝</span>
+                <h2 class="section-title">Social Psychology: Cats CAN Be Social (On Their Terms)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Cats aren't pack animals, but they're not completely solitary either. They form bonds — just differently than dogs.</p>
+                
+                <h3>How Cats Form Social Bonds</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">👶</div>
+                        <div class="card-title">Socialization Window (2-7 Weeks Old)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Critical period:</strong> Kittens exposed to humans, other cats, dogs during this window = friendly adults<br>
+                        <strong>If missed:</strong> Feral/fearful adults. Can be tamed, but much harder.<br>
+                        <strong>Why it matters:</strong> Early experience shapes entire personality.
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐱</div>
+                        <div class="card-title">Colony Living (Feral Cats)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Structure:</strong> Related females (mothers, daughters, sisters) raise kittens together. Males are solitary or peripheral.<br>
+                        <strong>Cooperation:</strong> Shared nursing, babysitting, grooming (allogrooming)<br>
+                        <strong>Takeaway:</strong> Cats CAN be social with familiar cats, but it's selective bonding, not pack loyalty.
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Bonding with Humans</h3>
+                
+                <div class="key-points">
+                    <h4>💕 HOW CATS SHOW LOVE</h4>
+                    <ul>
+                        <li><strong>Slow blinks:</strong> "I trust you. You're safe."</li>
+                        <li><strong>Head bunting:</strong> Marking you with scent = claiming you as family</li>
+                        <li><strong>Following you:</strong> Want to be near you (even if aloof)</li>
+                        <li><strong>Kneading on you:</strong> Comfort behavior from kittenhood</li>
+                        <li><strong>Bringing "gifts" (prey):</strong> Sharing resources, teaching you to hunt</li>
+                        <li><strong>Showing belly:</strong> Ultimate trust (vulnerable area exposed)</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Important:</strong> Cats show affection differently than dogs. No tail-wagging, no jumping on you. Subtle = normal for cats.</p>
+                
+            </div>
+        </div>
+        
+        <!-- Why Cats Do "Weird" Things -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">❓</span>
+                <h2 class="section-title">Why Cats Do "Weird" Things (Explained)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Behavior</th>
+                            <th>Psychological Explanation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Knocking things off tables</strong></td>
+                            <td>
+                                (1) Testing physics — watching object fall = understanding environment<br>
+                                (2) Getting attention — you react every time!<br>
+                                (3) Boredom — creating own entertainment
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zoomies at 3am</strong></td>
+                            <td>
+                                Crepuscular instinct — wired to hunt at dawn/dusk. 3am = close enough to dawn.<br>
+                                Pent-up energy — indoor cats don't expend energy hunting, so it bursts out as running.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sitting on your laptop/book</strong></td>
+                            <td>
+                                (1) You're focused on it = must be important = cat wants to be part of it<br>
+                                (2) Attention-seeking — laptop gets YOUR focus, cat wants YOUR focus<br>
+                                (3) Warm surface (laptops generate heat)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hiding in boxes</strong></td>
+                            <td>
+                                Security instinct — enclosed space = protected from predators (back/sides covered).<br>
+                                Ambush spot — boxes = hunting blind (can see out, prey can't see in).<br>
+                                Thermoregulation — small enclosed space retains body heat.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chattering at birds</strong></td>
+                            <td>
+                                Prey fixation — hunting instinct fully activated but can't complete hunt = frustration vocalization.<br>
+                                Some theories: practicing kill bite (jaw movement), mimicking bird sounds (ambush tactic).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scratching furniture</strong></td>
+                            <td>
+                                Territory marking — visual (scratch marks) + scent (paw pads have scent glands).<br>
+                                Claw maintenance — removes dead outer sheath, sharpens claws for hunting/climbing.<br>
+                                Stretching — full-body stretch feels good (especially after nap).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Staring at nothing</strong></td>
+                            <td>
+                                Superior senses — hearing frequencies we can't (rodents in walls, insects), seeing subtle movements.<br>
+                                Vigilance — scanning for threats/prey even when relaxed. Wild instinct = always alert.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rejecting expensive toys, loving box</strong></td>
+                            <td>
+                                Novel object investigation — new objects are interesting regardless of cost.<br>
+                                Boxes = multifunctional: hiding spot, ambush point, secure sleep spot, fun to chew.<br>
+                                Expensive toys often don't mimic prey correctly (static, wrong texture).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sleeping 16+ hours a day</strong></td>
+                            <td>
+                                Energy conservation — wild cats sleep to conserve energy for hunting (high-intensity bursts).<br>
+                                Crepuscular rhythm — sleep during day when prey is inactive, active at dawn/dusk.<br>
+                                Normal for obligate carnivores — high-protein diet = less foraging time needed.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+        
+        <!-- Cat vs. Dog Psychology -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐕</span>
+                <h2 class="section-title">Cat vs. Dog Psychology: Why They're So Different</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Cats</th>
+                            <th>Dogs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Social Structure</strong></td>
+                            <td>Solitary hunters. Flexible social bonds (can live alone or in colonies).</td>
+                            <td>Pack animals. Need hierarchy, clear leader, social structure.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Domestication</strong></td>
+                            <td>~10,000 years. Self-domesticated (chose to live near humans).</td>
+                            <td>~40,000 years. Actively bred for specific jobs (herding, guarding, hunting).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Motivation</strong></td>
+                            <td>What's in it for ME? Food, comfort, safety. Transactional.</td>
+                            <td>Pleasing the "pack leader." Social approval, praise.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Training</strong></td>
+                            <td>Can be trained, but must see benefit. Won't do tricks "just because."</td>
+                            <td>Eager to please. Will work for praise alone.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Communication</strong></td>
+                            <td>Subtle (tail, ears, scent). Developed meowing FOR humans.</td>
+                            <td>Overt (barking, tail wagging, body language bred to be readable).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Independence</strong></td>
+                            <td>Can survive alone. Feral cats thrive without humans.</td>
+                            <td>Rely on humans/pack. Feral dogs struggle to survive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Territory</strong></td>
+                            <td>Fiercely territorial. Change = stress.</td>
+                            <td>Adaptable to new spaces if pack (owner) is present.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="background: #F5F0FA; padding: 16px; border-radius: 12px; border: 2px solid var(--primary-light); margin-top: 24px;">
+                    <p style="margin: 0; color: var(--gray-800);"><strong>💡 Bottom line:</strong> Cats aren't "broken dogs." They're a completely different species with different evolutionary pressures, different social structures, and different ways of thinking. Understanding this = better relationship with your cat.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Cats are NOT small dogs</strong> — Different psychology, different motivations</li>
+                        <li><strong>Territory = everything</strong> — Changes to environment = stress</li>
+                        <li><strong>Hunting ≠ hunger</strong> — Well-fed cats still hunt (it's instinct + stimulation)</li>
+                        <li><strong>Solitary hunters</strong> — Independence is normal, not aloofness</li>
+                        <li><strong>Crepuscular = 3am zoomies</strong> — Wired to be active at dawn/dusk</li>
+                        <li><strong>Vertical territory matters</strong> — Height = safety + status</li>
+                        <li><strong>"Weird" behaviors = instincts</strong> — Knocking things off tables, boxes, scratching = natural</li>
+                        <li><strong>Social but selective</strong> — Can bond with humans/cats, but on their own terms</li>
+                        <li><strong>Play = hunting practice</strong> — Toys must mimic prey to be interesting</li>
+                        <li><strong>Context matters</strong> — Same behavior can mean different things in different situations</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Understanding WHY cats do what they do makes you a better cat owner. Their behaviors aren't random or spiteful — they're evolutionary adaptations that made sense for wild cats. Respect their instincts, work with their psychology (not against it), and you'll have a happier cat.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Bradshaw, John. <em>Cat Sense: How the New Feline Science Can Make You a Better Friend to Your Pet.</em> Basic Books, 2013.</li>
+            <li>Ellis, Sarah & John Bradshaw. <em>The Trainable Cat: A Practical Guide to Making Life Happier for You and Your Cat.</em> Basic Books, 2016.</li>
+            <li>American College of Veterinary Behaviorists (AVCVB). <em>Decoding Your Cat: The Ultimate Experts Explain Common Cat Behaviors.</em> Houghton Mifflin Harcourt, 2020.</li>
+            <li>McNamee, Thomas. <em>The Inner Life of Cats: The Science and Secrets of Our Mysterious Feline Companions.</em> PublicAffairs, 2017.</li>
+            <li>Turner, Dennis C. & Patrick Bateson. <em>The Domestic Cat: The Biology of its Behaviour.</em> Cambridge University Press, 2014.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This helped me understand cats!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🧠 Mind = blown</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_psychology') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_psychology');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_psychology', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_psychology') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Understanding Cat Behavior Psychology - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

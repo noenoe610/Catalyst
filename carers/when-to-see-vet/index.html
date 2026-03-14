@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When to See the Vet - Catalyst Knowledge Library</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--primary);
+            border-bottom: 2px solid var(--primary-dark);
+            display: flex;
+            align-items: center;
+            padding: 0 var(--space-4);
+            z-index: 100;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            border-radius: var(--radius-full);
+            transition: all 0.2s;
+            font-size: 24px;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .top-bar-title {
+            flex: 1;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--white);
+            padding-right: 40px; /* Balance the back button */
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 72px 16px 24px;
+        }
+
+        /* Header */
+        .carer-header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .carer-icon-large {
+            font-size: 64px;
+            margin-bottom: var(--space-3);
+        }
+
+        .carer-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: var(--space-2);
+        }
+
+        .carer-subtitle {
+            font-size: 15px;
+            color: var(--gray-600);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Emergency Tier Cards */
+        .emergency-tier {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .tier-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-5);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tier-header:hover {
+            background: var(--gray-50);
+        }
+
+        .tier-header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            flex: 1;
+        }
+
+        .tier-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .tier-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .expand-icon {
+            font-size: 20px;
+            color: var(--gray-400);
+            transition: transform 0.3s;
+        }
+
+        .tier-header.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Tier Color Variants */
+        .tier-critical {
+            border: 3px solid #EF4444;
+        }
+
+        .tier-critical .tier-header {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        }
+
+        .tier-critical .tier-title {
+            color: #991B1B;
+        }
+
+        .tier-urgent {
+            border: 3px solid #F59E0B;
+        }
+
+        .tier-urgent .tier-header {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+        }
+
+        .tier-urgent .tier-title {
+            color: #92400E;
+        }
+
+        .tier-schedule {
+            border: 3px solid var(--primary);
+        }
+
+        .tier-schedule .tier-header {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+        }
+
+        .tier-schedule .tier-title {
+            color: var(--primary-darker);
+        }
+
+        /* Tier Content */
+        .tier-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .tier-content.expanded {
+            max-height: 3000px;
+            transition: max-height 0.6s ease-in;
+        }
+
+        .tier-content-inner {
+            padding: 0 var(--space-5) var(--space-5);
+        }
+
+        /* Symptom Cards */
+        .symptom-card {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            transition: all 0.2s;
+        }
+
+        .symptom-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .symptom-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .symptom-emoji {
+            font-size: 20px;
+        }
+
+        .symptom-detail {
+            font-size: 14px;
+            color: var(--gray-700);
+            line-height: 1.6;
+            margin-bottom: var(--space-2);
+        }
+
+        .why-dangerous {
+            display: block;
+            font-size: 13px;
+            color: var(--primary-darker);
+            margin-top: var(--space-2);
+            padding: var(--space-2);
+            background: var(--primary-bg);
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+        }
+
+        /* Medical Term Tooltips */
+        .medical-term {
+            color: var(--primary-darker);
+            font-weight: 600;
+            border-bottom: 2px dotted var(--primary);
+            cursor: help;
+            position: relative;
+        }
+
+        .medical-term:hover {
+            color: var(--primary-dark);
+        }
+
+        .tooltip {
+            position: fixed;
+            background: var(--gray-900);
+            color: var(--white);
+            padding: var(--space-3);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            max-width: 280px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: none;
+            line-height: 1.5;
+        }
+
+        .tooltip.show {
+            display: block;
+        }
+
+        .tooltip strong {
+            display: block;
+            margin-bottom: var(--space-2);
+            color: var(--primary-light);
+        }
+
+        .tooltip em {
+            display: block;
+            margin-top: var(--space-2);
+            font-size: 12px;
+            color: var(--gray-300);
+        }
+
+        /* Key Takeaways */
+        .key-takeaways {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            margin: var(--space-6) 0;
+        }
+
+        .key-takeaways-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .takeaway-item {
+            display: flex;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+            align-items: flex-start;
+        }
+
+        .takeaway-bullet {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .takeaway-text {
+            font-size: 14px;
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        /* Related Resources */
+        .related-resources {
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            margin-top: var(--space-6);
+        }
+
+        .related-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-2);
+            text-decoration: none;
+            color: var(--gray-900);
+            transition: all 0.2s;
+        }
+
+        .resource-link:hover {
+            background: var(--primary-bg);
+            transform: translateX(4px);
+        }
+
+        .resource-icon {
+            font-size: 24px;
+        }
+
+        .resource-text {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .resource-arrow {
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        /* Intro Text */
+        .intro-text {
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            margin-bottom: var(--space-6);
+            font-size: 15px;
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 72px 12px 24px;
+            }
+
+            .carer-title {
+                font-size: 24px;
+            }
+
+            .tier-title {
+                font-size: 16px;
+            }
+
+            .symptom-card {
+                padding: var(--space-3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <button class="back-btn" onclick="window.history.back()">←</button>
+        <div class="top-bar-title">Knowledge Library</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="carer-header">
+            <div class="carer-icon-large">🏥</div>
+            <h1 class="carer-title">When to See the Vet</h1>
+            <p class="carer-subtitle">
+                Know when your cat needs immediate care, when you can wait, and when to schedule a routine checkup
+            </p>
+        </div>
+
+        <!-- Intro Text -->
+        <div class="intro-text">
+            Cats are masters at hiding illness. By the time symptoms are obvious, the problem may be serious. Understanding what's an emergency, what's urgent, and what can wait helps you make informed decisions and potentially save your cat's life.
+        </div>
+
+        <!-- TIER 1: EMERGENCY -->
+        <div class="emergency-tier tier-critical">
+            <div class="tier-header" onclick="toggleTier(this)">
+                <div class="tier-header-left">
+                    <span class="tier-icon">🚨</span>
+                    <h2 class="tier-title">EMERGENCY - Go NOW</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            
+            <div class="tier-content">
+                <div class="tier-content-inner">
+                    <p style="margin-bottom: 16px; color: var(--gray-700); font-size: 14px;">
+                        These symptoms require <strong>immediate veterinary care</strong> (within 1 hour). Do not wait. Go to the nearest emergency vet clinic.
+                    </p>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🫁</span>
+                            <span>Difficulty Breathing</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Gasping, open-mouth breathing, rapid breathing, blue/pale gums
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: Oxygen deprivation can cause brain damage or death within minutes
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🚫</span>
+                            <span>Unable to Urinate (Male Cats Especially)</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Straining in litter box with little or no urine, crying in pain, licking genital area excessively
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: <span class="medical-term" data-tooltip="urinary-blockage">Urinary blockage</span> is FATAL within 24-48 hours if untreated. Male cats at highest risk.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🩸</span>
+                            <span>Severe Bleeding</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Won't stop with pressure, spurting blood, large amounts of blood loss
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: Rapid blood loss leads to shock, organ failure, death
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">⚡</span>
+                            <span>Seizures</span>
+                        </div>
+                        <div class="symptom-detail">
+                            First-time seizure, seizure lasting more than 5 minutes, or multiple seizures in a row
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: Can indicate poisoning, neurological emergency, or life-threatening condition
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">😵</span>
+                            <span>Unconscious or Unresponsive</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Won't wake up, limp, no response to touch or voice
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: Indicates severe medical crisis - shock, poisoning, organ failure, or trauma
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🚗</span>
+                            <span>Severe Trauma</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Hit by car, high fall (2+ stories), attacked by dog or coyote, any major accident
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: Internal injuries may not be visible. Cats can appear "fine" then crash hours later.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">☠️</span>
+                            <span>Toxin Ingestion</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Ate lilies, antifreeze, rat poison, human medications, or any suspected poisoning
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's critical: Many toxins are FATAL if not treated within hours. Even tiny amounts of some toxins (lilies!) can kill.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIER 2: URGENT -->
+        <div class="emergency-tier tier-urgent">
+            <div class="tier-header" onclick="toggleTier(this)">
+                <div class="tier-header-left">
+                    <span class="tier-icon">⚠️</span>
+                    <h2 class="tier-title">URGENT - See Vet Within 24 Hours</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            
+            <div class="tier-content">
+                <div class="tier-content-inner">
+                    <p style="margin-bottom: 16px; color: var(--gray-700); font-size: 14px;">
+                        These symptoms require veterinary attention <strong>within 24 hours</strong>. Call your vet to schedule same-day or next-day appointment.
+                    </p>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🍽️</span>
+                            <span>Not Eating for 24+ Hours</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Complete refusal of food, or eating much less than normal
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: Cats can develop <span class="medical-term" data-tooltip="hepatic-lipidosis">hepatic lipidosis</span> (fatty liver disease) if not eating for 48-72 hours. Can be fatal.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🤮</span>
+                            <span>Vomiting Repeatedly</span>
+                        </div>
+                        <div class="symptom-detail">
+                            3+ times in 24 hours, or vomiting with other symptoms (lethargy, diarrhea, not eating)
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: Can indicate blockage, poisoning, organ disease. Dehydration risk.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">💩</span>
+                            <span>Diarrhea with Blood</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Bloody diarrhea, black tar-like stool, or severe diarrhea (6+ episodes in 24 hours)
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: Indicates intestinal damage, parasites, or serious GI disease. Dehydration risk.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🚽</span>
+                            <span>Straining to Urinate</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Producing small amounts of urine, frequent trips to litter box, crying while urinating
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: Could progress to complete blockage (see Emergency section). Early intervention prevents crisis.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🦵</span>
+                            <span>Limping or Can't Put Weight on Leg</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Sudden lameness, holding leg up, crying when touched, dragging leg
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: Could be fracture, dislocation, or <span class="medical-term" data-tooltip="arterial-thromboembolism">arterial thromboembolism</span> (blood clot - emergency in back legs)
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">👁️</span>
+                            <span>Eye Injury or Sudden Vision Loss</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Squinting, eye discharge, visible damage, sudden blindness, pupil changes
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: Eye injuries can lead to permanent vision loss if not treated quickly
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🐾</span>
+                            <span>Bite Wounds from Another Animal</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Even if wound seems small - punctures from teeth
+                        </div>
+                        <span class="why-dangerous">
+                            → Why it's urgent: High infection risk. Can develop into abscess within 24-48 hours.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIER 3: SCHEDULE APPOINTMENT -->
+        <div class="emergency-tier tier-schedule">
+            <div class="tier-header" onclick="toggleTier(this)">
+                <div class="tier-header-left">
+                    <span class="tier-icon">📅</span>
+                    <h2 class="tier-title">SCHEDULE - This Week</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            
+            <div class="tier-content">
+                <div class="tier-content-inner">
+                    <p style="margin-bottom: 16px; color: var(--gray-700); font-size: 14px;">
+                        These symptoms warrant a veterinary visit <strong>within the week</strong>. Not an emergency, but shouldn't be ignored.
+                    </p>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">😔</span>
+                            <span>Decreased Appetite</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Eating, but less than normal for several days
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Can indicate dental disease, nausea, pain, or developing illness
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">💧</span>
+                            <span>Increased Thirst or Urination</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Drinking much more water, larger/more frequent urine clumps in litter box
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Early sign of diabetes, kidney disease, or hyperthyroidism
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">⚖️</span>
+                            <span>Weight Loss</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Noticeable weight loss over weeks/months, can feel spine/ribs more easily
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Indicates chronic illness - hyperthyroidism, diabetes, cancer, kidney disease
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">😿</span>
+                            <span>Behavior Changes</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Hiding more, less playful, sleeping more, avoiding interaction, personality shift
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Cats hide illness. Behavior changes often mean pain or sickness.
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🚽</span>
+                            <span>Litter Box Accidents</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Urinating or defecating outside litter box (new behavior)
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Can indicate UTI, <span class="medical-term" data-tooltip="flutd">FLUTD</span>, arthritis (can't get in box), or stress
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🦷</span>
+                            <span>Bad Breath or Drooling</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Foul breath, excessive drooling, pawing at mouth, difficulty eating
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Dental disease is painful and can spread to organs if untreated
+                        </span>
+                    </div>
+
+                    <div class="symptom-card">
+                        <div class="symptom-title">
+                            <span class="symptom-emoji">🤧</span>
+                            <span>Mild Vomiting or Diarrhea</span>
+                        </div>
+                        <div class="symptom-detail">
+                            Once or twice, cat otherwise acting normal, eating and drinking
+                        </div>
+                        <span class="why-dangerous">
+                            → Why to check: Usually minor, but rule out parasites, food intolerance, or early disease
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Takeaways -->
+        <div class="key-takeaways">
+            <div class="key-takeaways-title">
+                <span>💡</span>
+                <span>Key Takeaways</span>
+            </div>
+
+            <div class="takeaway-item">
+                <span class="takeaway-bullet">✓</span>
+                <div class="takeaway-text">
+                    <strong>When in doubt, call your vet.</strong> They can help triage over the phone and tell you if it's truly urgent.
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <span class="takeaway-bullet">✓</span>
+                <div class="takeaway-text">
+                    <strong>Male cats unable to urinate = life-threatening emergency.</strong> This is the #1 cat emergency. Go immediately.
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <span class="takeaway-bullet">✓</span>
+                <div class="takeaway-text">
+                    <strong>Cats hide illness.</strong> Subtle changes (hiding, decreased appetite, behavior shifts) can indicate serious problems.
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <span class="takeaway-bullet">✓</span>
+                <div class="takeaway-text">
+                    <strong>Not eating for 24+ hours is always urgent</strong> - can lead to liver failure within days.
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <span class="takeaway-bullet">✓</span>
+                <div class="takeaway-text">
+                    <strong>Better to be cautious than wait too long.</strong> Early intervention saves lives and is often less expensive than treating advanced disease.
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Resources -->
+        <div class="related-resources">
+            <div class="related-title">
+                <span>🔗</span>
+                <span>Related Resources</span>
+            </div>
+
+            <a href="#" class="resource-link" onclick="alert('Navigate to Eating Problems Solver')">
+                <span class="resource-icon">🍽️</span>
+                <span class="resource-text">Eating Problems Solver - if appetite changes</span>
+                <span class="resource-arrow">→</span>
+            </a>
+
+            <a href="#" class="resource-link" onclick="alert('Navigate to Litter Box Solver')">
+                <span class="resource-icon">🚽</span>
+                <span class="resource-text">Litter Box Issues Solver - if elimination problems</span>
+                <span class="resource-arrow">→</span>
+            </a>
+
+            <a href="#" class="resource-link" onclick="alert('Navigate to Common Illnesses Carer')">
+                <span class="resource-icon">📖</span>
+                <span class="resource-text">Common Cat Illnesses - learn warning signs</span>
+                <span class="resource-arrow">→</span>
+            </a>
+
+            <a href="#" class="resource-link" onclick="alert('Navigate to Pain Recognition Carer')">
+                <span class="resource-icon">😿</span>
+                <span class="resource-text">Pain Recognition in Cats - subtle signs</span>
+                <span class="resource-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Tooltip (Global) -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Toggle Tier Expansion
+        function toggleTier(header) {
+            const content = header.nextElementSibling;
+            const isExpanded = content.classList.contains('expanded');
+            
+            // Toggle expansion
+            if (isExpanded) {
+                content.classList.remove('expanded');
+                header.classList.remove('expanded');
+            } else {
+                content.classList.add('expanded');
+                header.classList.add('expanded');
+            }
+        }
+
+        // Medical Term Tooltips
+        const tooltips = {
+            'urinary-blockage': {
+                title: 'Urinary Blockage',
+                text: 'Also called urethral obstruction. Crystals, stones, or inflammation block the urethra (tube that carries urine out). Bladder fills but can\'t empty.',
+                why: 'Why it matters: Toxins build up in blood. Kidney failure occurs within 24-48 hours. ALWAYS fatal if untreated. Male cats at highest risk due to narrower urethra.'
+            },
+            'hepatic-lipidosis': {
+                title: 'Hepatic Lipidosis',
+                text: 'Also called "fatty liver disease". When cats don\'t eat for 2-3 days, fat overwhelms the liver.',
+                why: 'Why it matters: The liver can\'t process fat properly, leading to liver failure. This is why "not eating" is so urgent in cats (unlike dogs who can fast safely).'
+            },
+            'arterial-thromboembolism': {
+                title: 'Arterial Thromboembolism (ATE)',
+                text: 'Blood clot blocks blood flow to back legs. Cat suddenly can\'t use one or both back legs, screams in pain, legs feel cold.',
+                why: 'Why it matters: Extremely painful. Often associated with heart disease. Requires immediate treatment. Poor prognosis but treatable if caught fast.'
+            },
+            'flutd': {
+                title: 'FLUTD',
+                text: 'Feline Lower Urinary Tract Disease. Umbrella term for various bladder/urinary issues: crystals, stones, inflammation, infection.',
+                why: 'Why it matters: Causes pain, frequent urination, blood in urine, and can progress to full blockage (emergency).'
+            }
+        };
+
+        // Show Tooltip on Click/Hover
+        document.querySelectorAll('.medical-term').forEach(term => {
+            term.addEventListener('click', function(e) {
+                e.preventDefault();
+                showTooltip(this, e);
+            });
+
+            // Optional: Also show on hover for desktop
+            term.addEventListener('mouseenter', function(e) {
+                if (window.innerWidth > 768) { // Desktop only
+                    showTooltip(this, e);
+                }
+            });
+
+            term.addEventListener('mouseleave', function() {
+                if (window.innerWidth > 768) {
+                    hideTooltip();
+                }
+            });
+        });
+
+        function showTooltip(element, event) {
+            const tooltipId = element.getAttribute('data-tooltip');
+            const tooltipData = tooltips[tooltipId];
+            
+            if (!tooltipData) return;
+
+            const tooltip = document.getElementById('tooltip');
+            tooltip.innerHTML = `
+                <strong>${tooltipData.title}</strong>
+                ${tooltipData.text}
+                <em>${tooltipData.why}</em>
+            `;
+
+            // Position tooltip
+            const rect = element.getBoundingClientRect();
+            tooltip.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+            tooltip.style.left = (rect.left + window.scrollX) + 'px';
+            
+            tooltip.classList.add('show');
+        }
+
+        function hideTooltip() {
+            document.getElementById('tooltip').classList.remove('show');
+        }
+
+        // Close tooltip when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('medical-term')) {
+                hideTooltip();
+            }
+        });
+
+        // Auto-expand first tier on load (optional)
+        window.addEventListener('DOMContentLoaded', function() {
+            const firstTier = document.querySelector('.tier-header');
+            if (firstTier) {
+                toggleTier(firstTier);
+            }
+        });
+    </script>
+</body>
+</html>

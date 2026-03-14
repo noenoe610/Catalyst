@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Wellness Tips - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🌸❄️</div>
+        <h1 class="carer-title">Seasonal Wellness Tips for Cats</h1>
+        <p class="carer-subtitle">Keep your cat safe and healthy year-round with season-specific care</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Spring -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🌸</span>
+                <h2 class="section-title">Spring: Renewal & Hidden Hazards</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Spring brings warmer weather and blooming plants — but also seasonal risks for cats.</p>
+                
+                <div class="key-points">
+                    <h4>🌷 Easter & Spring Plant Toxicity</h4>
+                    <p><strong>HIGHLY TOXIC — FATAL:</strong></p>
+                    <ul>
+                        <li><strong>Lilies</strong> (Easter lilies, tiger lilies, stargazer, day lilies) — Even tiny amounts cause kidney failure. No lilies in the house, ever.</li>
+                        <li><strong>Tulips & daffodils</strong> — Bulbs especially toxic</li>
+                        <li><strong>Azaleas</strong> — Can cause vomiting, weakness, heart problems</li>
+                    </ul>
+                    <p><strong>Safe alternatives:</strong> Spider plants, cat grass, Boston ferns</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🐰 Spring Cleaning Dangers</h4>
+                    <ul>
+                        <li><strong>Keep cats away during cleaning</strong> — fumes from bleach, ammonia, and cleaners are irritating</li>
+                        <li><strong>Store all products securely</strong> — curious cats knock over bottles</li>
+                        <li><strong>Avoid essential oil cleaners</strong> — many oils (tea tree, citrus, pine) are toxic to cats</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🦟 Parasite Prevention Starts Now</h4>
+                    <ul>
+                        <li><strong>Fleas & ticks</strong> become active in spring — start preventatives early (vet-approved only!)</li>
+                        <li><strong>Heartworm prevention</strong> — mosquitoes emerge; indoor cats need protection too</li>
+                        <li><strong>Check for ticks</strong> after outdoor time (even screened porches)</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Allergies Aren't Just Human</h4>
+                    <p>Cats can develop seasonal allergies (atopy). Signs: excessive scratching, over-grooming, ear infections, sneezing. See your vet if symptoms persist.</p>
+                </div>
+                
+                <p><em>Source: ASPCA Animal Poison Control, Pet Poison Helpline</em></p>
+            </div>
+        </div>
+        
+        <!-- Summer -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">☀️</span>
+                <h2 class="section-title">Summer: Heat Safety & Hydration</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats are desert animals but can still overheat. Summer requires vigilance about heat stress and hydration.</p>
+                
+                <div class="key-points">
+                    <h4>🌡️ Heatstroke Prevention</h4>
+                    <p><strong>Cats at highest risk:</strong> Long-haired breeds (Persian, Maine Coon), flat-faced breeds (Persians, Himalayans), senior cats, overweight cats, cats with heart/lung disease</p>
+                    <p><strong>Prevention:</strong></p>
+                    <ul>
+                        <li><strong>Keep indoors during peak heat</strong> (10 AM - 4 PM)</li>
+                        <li><strong>Ensure multiple water sources</strong> — refresh frequently</li>
+                        <li><strong>Never leave cat in car</strong> — even with windows cracked, temps reach 120°F+ in minutes</li>
+                        <li><strong>Provide cool resting spots</strong> — tile floors, shaded areas, cooling mats</li>
+                        <li><strong>Don't shave long-haired cats</strong> — fur insulates against heat AND protects from sunburn</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚨 Heatstroke Symptoms — EMERGENCY</h4>
+                    <p>Panting heavily, drooling, red gums, lethargy, vomiting, collapse. <strong>Move to cool area, offer water, call vet immediately.</strong> Heatstroke is life-threatening.</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💧 Hydration Hacks</h4>
+                    <ul>
+                        <li><strong>Add water fountains</strong> — cats prefer running water</li>
+                        <li><strong>Wet food = hydration</strong> — contains 70-80% water vs 10% in dry food</li>
+                        <li><strong>Ice cubes in water</strong> — some cats enjoy playing with them (bonus hydration!)</li>
+                        <li><strong>Multiple water bowls</strong> — place in different rooms</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>☀️ Sunburn Risk</h4>
+                    <p><strong>Cats with white or light fur</strong> are prone to sunburn, especially on ears and nose. Chronic sunburn → skin cancer (squamous cell carcinoma).</p>
+                    <p><strong>Prevention:</strong> Limit sun exposure, apply pet-safe sunscreen to ears/nose (ask vet for recommendations), keep windows with direct sun covered during peak hours.</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🎆 July 4th & Fireworks</h4>
+                    <ul>
+                        <li><strong>Keep cats indoors</strong> — loud noises cause panic; cats escape and get lost</li>
+                        <li><strong>Create safe space</strong> — quiet room with hiding spots, white noise or calming music</li>
+                        <li><strong>Update ID tags/microchip</strong> — in case of escape</li>
+                        <li><strong>Consider calming aids</strong> — Feliway, calming treats, or vet-prescribed anti-anxiety meds for severe cases</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: American Veterinary Medical Association (AVMA), Cornell Feline Health Center</em></p>
+            </div>
+        </div>
+        
+        <!-- Fall -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🍂</span>
+                <h2 class="section-title">Fall: Preparing for Winter & Holiday Prep</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Fall is transition time — perfect for health checkups and preparing for colder months ahead.</p>
+                
+                <div class="key-points">
+                    <h4>🩺 Annual Wellness Check</h4>
+                    <p>Schedule your cat's annual vet exam in fall (or spring). Includes:</p>
+                    <ul>
+                        <li>Physical exam, weight check</li>
+                        <li>Dental exam (schedule cleaning if needed)</li>
+                        <li>Senior bloodwork (for cats 7+)</li>
+                        <li>Vaccine updates</li>
+                        <li>Parasite check (fecal test)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🎃 Halloween Hazards</h4>
+                    <p><strong>Chocolate & candy:</strong></p>
+                    <ul>
+                        <li><strong>Chocolate</strong> — Toxic to cats (theobromine). Dark chocolate most dangerous.</li>
+                        <li><strong>Xylitol</strong> (artificial sweetener in sugar-free candy) — HIGHLY TOXIC. Causes liver failure.</li>
+                        <li><strong>Raisins</strong> — Toxic, cause kidney damage</li>
+                        <li><strong>Candy wrappers</strong> — Intestinal blockage risk</li>
+                    </ul>
+                    <p><strong>Keep all candy out of reach. If ingested, call vet or Pet Poison Helpline immediately.</strong></p>
+                    
+                    <p><strong>Decorations:</strong></p>
+                    <ul>
+                        <li><strong>Candles in jack-o'-lanterns</strong> — fire/burn risk. Use LED candles instead.</li>
+                        <li><strong>Costume stress</strong> — most cats hate costumes. Don't force it. If dressing up, ensure costume doesn't restrict movement, breathing, or vision.</li>
+                        <li><strong>Keep cats inside</strong> on Halloween night (escape risk with trick-or-treaters, plus black cat safety)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🍁 Outdoor Cats & Wildlife</h4>
+                    <ul>
+                        <li><strong>Rodenticide (rat poison)</strong> — Rodents are active in fall; poisoned rodents = secondary poisoning to cats. Keep cats away from areas with rodent bait.</li>
+                        <li><strong>Antifreeze season begins</strong> — Sweet taste, deadly toxin. Store securely, clean spills immediately.</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Pet Poison Helpline, ASPCA</em></p>
+            </div>
+        </div>
+        
+        <!-- Winter -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">❄️</span>
+                <h2 class="section-title">Winter: Cold Weather & Holiday Safety</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Winter brings holidays, cold weather, and unique hazards for cats.</p>
+                
+                <div class="key-points">
+                    <h4>🎄 Christmas & Holiday Hazards</h4>
+                    <p><strong>Christmas tree dangers:</strong></p>
+                    <ul>
+                        <li><strong>Tinsel</strong> — #1 holiday danger! Cats love the shine, but ingestion causes life-threatening intestinal blockage. Never use tinsel.</li>
+                        <li><strong>Ornaments</strong> — Glass breaks = cuts. Hang breakables high, use shatterproof ornaments low.</li>
+                        <li><strong>Tree water</strong> — May contain fertilizers, bacteria, or preservatives. Cover reservoir or use tree skirt barrier.</li>
+                        <li><strong>Electrical cords</strong> — Electrocution risk if chewed. Use cord covers, unplug when not home.</li>
+                        <li><strong>Ribbons & bows</strong> — Same risk as tinsel. Avoid or supervise closely.</li>
+                    </ul>
+                    
+                    <p><strong>Toxic holiday plants:</strong></p>
+                    <ul>
+                        <li><strong>Poinsettias</strong> — Mildly toxic (vomiting, drooling). Not fatal but avoid.</li>
+                        <li><strong>Mistletoe</strong> — Can cause vomiting, diarrhea, heart problems</li>
+                        <li><strong>Holly</strong> — Gastrointestinal upset</li>
+                        <li><strong>Amaryllis</strong> — Vomiting, depression, tremors</li>
+                    </ul>
+                    
+                    <p><strong>Holiday foods to avoid:</strong></p>
+                    <ul>
+                        <li><strong>Turkey skin & bones</strong> — Fat causes pancreatitis, bones splinter</li>
+                        <li><strong>Onions & garlic</strong> (in stuffing, gravy) — Destroy red blood cells</li>
+                        <li><strong>Grapes & raisins</strong> — Kidney damage</li>
+                        <li><strong>Alcohol</strong> — Even small amounts = severe intoxication</li>
+                        <li><strong>Yeast dough</strong> — Expands in stomach, produces alcohol as it ferments</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🥶 Cold Weather Care</h4>
+                    <p><strong>Indoor cats:</strong></p>
+                    <ul>
+                        <li><strong>Dry air</strong> — Humidifiers prevent dry skin and respiratory irritation</li>
+                        <li><strong>Warm sleeping spots</strong> — Cats seek heat. Provide fleece beds, heated pet pads (low setting, chew-proof cord)</li>
+                        <li><strong>More calories needed</strong> — If cat has outdoor access, they burn more energy staying warm</li>
+                    </ul>
+                    
+                    <p><strong>Outdoor/indoor-outdoor cats:</strong></p>
+                    <ul>
+                        <li><strong>Frostbite risk</strong> — Ears, paws, tail tips most vulnerable. Limit outdoor time below freezing.</li>
+                        <li><strong>Hypothermia</strong> — Shivering, lethargy, shallow breathing. Bring inside immediately, warm gradually (not hot bath!), call vet.</li>
+                        <li><strong>Check car engines</strong> — Cats hide in warm engines. Bang on hood before starting car in winter.</li>
+                        <li><strong>Salt & antifreeze on paws</strong> — Wipe paws after outdoor time. Salt irritates, antifreeze is deadly if licked.</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Antifreeze is DEADLY</h4>
+                    <p>Ethylene glycol (antifreeze) has a sweet taste cats are attracted to. <strong>Even 1 teaspoon is fatal.</strong> Symptoms appear within 30 minutes: vomiting, stumbling, seizures. This is an EXTREME EMERGENCY — every minute counts. Drive to emergency vet immediately.</p>
+                    <p><strong>Prevention:</strong> Store in secure cabinet, clean spills immediately, consider pet-safe antifreeze (propylene glycol).</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🎆 New Year's Eve</h4>
+                    <ul>
+                        <li><strong>Fireworks & noisemakers</strong> — Same precautions as July 4th (indoor safe space, white noise, updated ID)</li>
+                        <li><strong>Party guests</strong> — Secure cat in quiet room to prevent escape or stress</li>
+                        <li><strong>Alcohol left out</strong> — Cats can be poisoned by licking spills or unattended drinks</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: ASPCA Animal Poison Control, Pet Poison Helpline, AVMA</em></p>
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Year-Round Safety Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ Every Season:</h4>
+                    <ul>
+                        <li><strong>Keep emergency vet number accessible</strong> (including after-hours emergency clinic)</li>
+                        <li><strong>Pet Poison Helpline:</strong> 855-764-7661 (fee applies, available 24/7)</li>
+                        <li><strong>Update microchip & ID tags</strong> annually</li>
+                        <li><strong>Maintain flea/tick/heartworm prevention</strong> year-round (yes, even winter!)</li>
+                        <li><strong>Stock first aid kit</strong> — gauze, vet wrap, styptic powder, thermometer, Benadryl (vet-approved dose), hydrogen peroxide (for inducing vomiting ONLY if vet instructs)</li>
+                        <li><strong>Annual vet wellness exam</strong></li>
+                        <li><strong>Know which plants are toxic</strong> — when in doubt, keep plants out of reach</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border-left: 4px solid #C0A0E5;">
+                    <strong>💡 When in Doubt:</strong> If your cat ingests something questionable, call your vet or Pet Poison Helpline immediately. Don't wait for symptoms — some toxins cause damage before symptoms appear. Early treatment = better outcomes.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>ASPCA Animal Poison Control Center. "Toxic and Non-Toxic Plants." <em>ASPCA.org</em>, 2024.</li>
+            <li>Pet Poison Helpline. "Top 10 Cat Poisons." <em>PetPoisonHelpline.com</em>, 2024.</li>
+            <li>American Veterinary Medical Association (AVMA). "Seasonal Pet Safety Tips." <em>AVMA.org</em>, 2023.</li>
+            <li>Cornell University College of Veterinary Medicine. "Seasonal Health Concerns." <em>Cornell Feline Health Center</em>, 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_seasonal') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_seasonal');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_seasonal', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_seasonal') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Seasonal Wellness Tips for Cats - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

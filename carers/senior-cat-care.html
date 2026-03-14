@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Cat Care - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../carer-menu.html" class="back-link">← Back to All Carers</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">👴</div>
+        <h1 class="carer-title">Senior Cat Care: Complete Guide</h1>
+        <p class="carer-subtitle">Keep your aging cat healthy, comfortable, and happy in their golden years (7+ years)</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- When is a Cat "Senior"? -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📅</span>
+                <h2 class="section-title">When Is a Cat Considered "Senior"?</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats age faster than humans. Understanding life stages helps you anticipate and address age-related changes early.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Cat Age</th>
+                            <th>Life Stage</th>
+                            <th>Human Age Equivalent</th>
+                            <th>What to Expect</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>7-10 years</strong></td>
+                            <td>Mature Adult</td>
+                            <td>44-56 years</td>
+                            <td>Early signs of aging may appear. Subtle slowing down, minor stiffness.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11-14 years</strong></td>
+                            <td>Senior</td>
+                            <td>60-72 years</td>
+                            <td>Age-related conditions become common (arthritis, dental disease, kidney disease). Activity decreases.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>15+ years</strong></td>
+                            <td>Geriatric</td>
+                            <td>76+ years</td>
+                            <td>Increased medical needs, mobility issues, cognitive changes. Requires more intensive care.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="key-points">
+                    <h4>💡 Indoor Cats Live Longer</h4>
+                    <p><strong>Average lifespan:</strong></p>
+                    <ul>
+                        <li><strong>Indoor cats:</strong> 12-18 years (many live into their 20s!)</li>
+                        <li><strong>Outdoor cats:</strong> 2-5 years (due to cars, predators, disease, fights)</li>
+                    </ul>
+                    <p><strong>Record:</strong> The oldest cat on record (Creme Puff) lived to 38 years!</p>
+                </div>
+                
+                <p><em>Source: AAHA Senior Care Guidelines, Cornell Feline Health Center</em></p>
+            </div>
+        </div>
+        
+        <!-- Common Health Issues -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🩺</span>
+                <h2 class="section-title">Common Health Issues in Senior Cats</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Understanding age-related diseases helps you catch them early when treatment is most effective.</p>
+                
+                <h4>🦴 Arthritis (Degenerative Joint Disease)</h4>
+                <div class="key-points">
+                    <p><strong>Prevalence:</strong> 90% of cats over 12 have arthritis visible on X-rays (though most show no obvious symptoms)</p>
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul>
+                        <li>Difficulty jumping onto furniture, beds, counters</li>
+                        <li>Avoiding stairs or litter box with high sides</li>
+                        <li>Decreased grooming (can't reach back, base of tail)</li>
+                        <li>Stiffness after sleeping</li>
+                        <li>Limping or favoring a leg (rare — cats hide pain well)</li>
+                        <li>Irritability when touched (painful joints)</li>
+                        <li>Litter box accidents (hurts to climb in)</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>NSAIDs (vet-prescribed — Meloxicam, Robenacoxib)</li>
+                        <li>Joint supplements (glucosamine, omega-3 fatty acids)</li>
+                        <li>Weight management (obesity worsens arthritis)</li>
+                        <li>Environmental modifications (ramps, lower litter boxes, heated beds)</li>
+                        <li>Physical therapy, laser therapy</li>
+                    </ul>
+                </div>
+                
+                <h4>🫘 Chronic Kidney Disease (CKD)</h4>
+                <div class="key-points">
+                    <p><strong>Prevalence:</strong> 30-40% of cats over 10 develop kidney disease</p>
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul>
+                        <li>Increased thirst and urination</li>
+                        <li>Weight loss despite normal or increased appetite</li>
+                        <li>Vomiting</li>
+                        <li>Bad breath (ammonia smell)</li>
+                        <li>Lethargy, weakness</li>
+                        <li>Poor coat quality</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>Prescription kidney diet (low protein, low phosphorus)</li>
+                        <li>Subcutaneous fluids (given at home or vet)</li>
+                        <li>Phosphate binders</li>
+                        <li>Medications to manage symptoms (nausea, blood pressure)</li>
+                        <li>Regular bloodwork monitoring (every 3-6 months)</li>
+                    </ul>
+                    <p><strong>Note:</strong> CKD is not curable but is manageable. Many cats live years with proper treatment.</p>
+                </div>
+                
+                <h4>🦷 Dental Disease</h4>
+                <div class="key-points">
+                    <p><strong>Prevalence:</strong> 70% of cats over 3 have dental disease; nearly 100% of seniors have it to some degree</p>
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul>
+                        <li>Bad breath</li>
+                        <li>Drooling, pawing at mouth</li>
+                        <li>Difficulty eating or dropping food</li>
+                        <li>Red, swollen gums</li>
+                        <li>Visible tartar (brown/yellow buildup)</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>Professional dental cleaning under anesthesia (with senior bloodwork first)</li>
+                        <li>Tooth extractions if needed (cats do great without teeth!)</li>
+                        <li>Daily tooth brushing (if cat tolerates)</li>
+                        <li>Dental treats, water additives, dental diets</li>
+                    </ul>
+                    <p><strong>Important:</strong> Dental disease causes chronic pain and can lead to heart/kidney infections. Don't skip dental care because of age!</p>
+                </div>
+                
+                <h4>🦋 Hyperthyroidism</h4>
+                <div class="key-points">
+                    <p><strong>Prevalence:</strong> 10% of cats over 10</p>
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul>
+                        <li>Weight loss despite ravenous appetite</li>
+                        <li>Hyperactivity, restlessness</li>
+                        <li>Vomiting, diarrhea</li>
+                        <li>Increased thirst/urination</li>
+                        <li>Poor coat, unkempt appearance</li>
+                        <li>Rapid heart rate</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>Daily medication (methimazole) — pill or transdermal gel</li>
+                        <li>Prescription diet (y/d — iodine-restricted)</li>
+                        <li>Radioactive iodine treatment (I-131) — one-time cure</li>
+                        <li>Surgery (thyroidectomy) — rarely done now</li>
+                    </ul>
+                    <p><strong>Note:</strong> Very treatable! Most cats do excellent with medication.</p>
+                </div>
+                
+                <h4>💉 Diabetes Mellitus</h4>
+                <div class="key-points">
+                    <p><strong>Risk factors:</strong> Obesity, male cats, age 7+</p>
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul>
+                        <li>Increased thirst and urination (litter box constantly wet)</li>
+                        <li>Increased appetite but losing weight</li>
+                        <li>Lethargy</li>
+                        <li>Unkempt coat (too weak to groom)</li>
+                        <li>Walking on hocks (diabetic neuropathy — rear legs weak)</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>Insulin injections (twice daily) — sounds scary but most owners learn easily</li>
+                        <li>Low-carb, high-protein diet (wet food, diabetic prescription diet)</li>
+                        <li>Weight loss if obese</li>
+                        <li>Blood glucose monitoring (at home or vet)</li>
+                    </ul>
+                    <p><strong>Good news:</strong> Some cats go into remission with proper diet + insulin!</p>
+                </div>
+                
+                <h4>🧠 Cognitive Dysfunction Syndrome (CDS) — Cat Dementia</h4>
+                <div class="key-points">
+                    <p><strong>Prevalence:</strong> 28% of cats 11-14 years, 50% of cats 15+ years</p>
+                    <p><strong>Signs to watch for (DISHA acronym):</strong></p>
+                    <ul>
+                        <li><strong>D</strong>isorientation — Getting lost in familiar rooms, staring at walls</li>
+                        <li><strong>I</strong>nteractions change — Less social, doesn't recognize family, irritable</li>
+                        <li><strong>S</strong>leep-wake cycle disrupted — Awake all night, yowling at night</li>
+                        <li><strong>H</strong>ouse soiling — Litter box accidents, forgetting where box is</li>
+                        <li><strong>A</strong>ctivity changes — Aimless wandering OR less active, decreased grooming</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>Medications (Selegiline/Anipryl — slows progression)</li>
+                        <li>Antioxidant supplements, omega-3 fatty acids</li>
+                        <li>Environmental enrichment (puzzles, play, new experiences)</li>
+                        <li>Consistent routine</li>
+                        <li>Nightlights (helps disoriented cats navigate)</li>
+                        <li>Extra litter boxes (they may forget where the first one is)</li>
+                    </ul>
+                </div>
+                
+                <h4>❤️ Heart Disease (Cardiomyopathy)</h4>
+                <div class="key-points">
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul>
+                        <li>Rapid or labored breathing</li>
+                        <li>Open-mouth breathing (EMERGENCY)</li>
+                        <li>Lethargy, sleeping more</li>
+                        <li>Decreased appetite</li>
+                        <li>Coughing (rare in cats)</li>
+                        <li>Sudden paralysis of back legs (blood clot — EMERGENCY)</li>
+                    </ul>
+                    <p><strong>What helps:</strong></p>
+                    <ul>
+                        <li>Medications (ACE inhibitors, diuretics, beta-blockers)</li>
+                        <li>Low-sodium diet</li>
+                        <li>Stress reduction</li>
+                        <li>Regular vet monitoring</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Cornell Feline Health Center, AAHA Senior Care Guidelines, Journal of Feline Medicine and Surgery</em></p>
+            </div>
+        </div>
+        
+        <!-- Senior Wellness Checklist -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">✅</span>
+                <h2 class="section-title">Senior Cat Wellness Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Use this checklist to monitor your senior cat's health. Check off items you're already doing, and note areas to improve.</p>
+                
+                <div class="key-points">
+                    <h4>🩺 Veterinary Care</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Vet exams every 6 months</strong> (twice yearly for seniors, not just annually)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Annual senior bloodwork</strong> (kidney function, thyroid, liver, glucose, complete blood count)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Blood pressure check</strong> annually (hypertension common in seniors)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Urinalysis</strong> annually (early kidney disease detection)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dental exam & cleaning</strong> as needed (discuss anesthesia safety with vet)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🍽️ Nutrition</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Senior cat food</strong> (higher protein, easier to digest) OR prescription diet if needed</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Wet food emphasized</strong> (easier to chew, better hydration)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Fresh water always available</strong> (consider water fountain — encourages drinking)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Weight monitoring</strong> (weigh monthly — both weight loss AND gain are concerning)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Elevated food bowls</strong> (easier on arthritic necks/shoulders)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🏠 Environmental Modifications</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Low-sided litter boxes</strong> (easy entry for arthritic cats)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>More litter boxes</strong> (one per floor + extras for CDS/mobility issues)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Ramps or pet stairs</strong> to favorite perches</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Orthopedic or heated beds</strong> (soothing for arthritis)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Non-slip surfaces</strong> on floors (yoga mats, rugs) for better traction</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Nightlights</strong> (helps cats with vision loss or CDS navigate)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Warm ambient temperature</strong> (seniors feel cold more easily)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💚 Daily Care & Monitoring</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Grooming assistance</strong> (brush daily if they can't reach — prevents matting)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Sanitary trims</strong> (trim fur around butt if they can't keep clean)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Nail trimming</strong> (seniors less active = less natural wear down)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Monitor litter box output</strong> (note changes in frequency, volume, difficulty)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Track appetite/water intake</strong> (sudden changes = vet visit)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Gentle play daily</strong> (mental stimulation, maintains mobility)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Social interaction</strong> (seniors still crave companionship!)</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 16px; font-style: italic; color: #6B7280;">💡 Print this checklist and review quarterly. Small adjustments make big differences in senior comfort.</p>
+            </div>
+        </div>
+        
+        <!-- Weight Management -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">⚖️</span>
+                <h2 class="section-title">Weight Management: The Senior Paradox</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Senior cats face a tricky weight issue: some become obese (arthritis → less activity → weight gain), while others lose muscle mass (sarcopenia). Both are problematic.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Issue</th>
+                            <th>Causes</th>
+                            <th>Concerns</th>
+                            <th>What to Do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Obesity</strong></td>
+                            <td>
+                                • Decreased activity (arthritis pain)<br>
+                                • Same food intake despite lower energy needs<br>
+                                • Neutered cats (lower metabolism)
+                            </td>
+                            <td>
+                                • Worsens arthritis (more joint stress)<br>
+                                • Diabetes risk<br>
+                                • Difficulty grooming<br>
+                                • Shortened lifespan
+                            </td>
+                            <td>
+                                • Gradual weight loss (no more than 1-2% body weight per week)<br>
+                                • Measured portions, no free-feeding<br>
+                                • High-protein, low-carb diet<br>
+                                • Gentle play to encourage movement<br>
+                                • NEVER crash diet (hepatic lipidosis risk!)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Muscle Loss (Sarcopenia)</strong></td>
+                            <td>
+                                • Normal aging<br>
+                                • Chronic disease (kidney, hyperthyroid, cancer)<br>
+                                • Inadequate protein intake<br>
+                                • Dental pain (can't eat enough)
+                            </td>
+                            <td>
+                                • Weakness, falls<br>
+                                • Immune system decline<br>
+                                • Harder to recover from illness<br>
+                                • Quality of life decreased
+                            </td>
+                            <td>
+                                • High-protein senior diet<br>
+                                • Treat underlying disease<br>
+                                • Dental care (so they can eat comfortably)<br>
+                                • Calorie-dense food if needed<br>
+                                • Appetite stimulants (vet-prescribed if needed)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Unexplained Weight Loss = Vet Visit</h4>
+                    <p>If your senior cat loses more than 5-10% of body weight without trying, see your vet immediately. This can indicate:</p>
+                    <ul>
+                        <li>Hyperthyroidism</li>
+                        <li>Kidney disease</li>
+                        <li>Diabetes</li>
+                        <li>Cancer</li>
+                        <li>Inflammatory bowel disease</li>
+                        <li>Dental pain</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: AAHA Weight Management Guidelines, Cornell Feline Health Center</em></p>
+            </div>
+        </section>
+        
+        <!-- Pain Management -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">😿</span>
+                <h2 class="section-title">Recognizing & Managing Chronic Pain</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Chronic pain (especially arthritis) is under-recognized and under-treated in senior cats. Most cats suffering from arthritis show NO obvious limping.</p>
+                
+                <div class="key-points">
+                    <h4>🚩 Subtle Signs of Chronic Pain</h4>
+                    <ul>
+                        <li><strong>Decreased jumping:</strong> No longer jumps onto counters, beds, cat trees they used to love</li>
+                        <li><strong>Hesitation before jumping:</strong> Stands at edge, considers, then backs away</li>
+                        <li><strong>Using stairs differently:</strong> Going around instead of up, or "bunny hopping" both back legs together</li>
+                        <li><strong>Sleeping in different spots:</strong> Avoiding favorite high perches, sleeping on floor now</li>
+                        <li><strong>Litter box avoidance:</strong> Urinating/defecating just outside box (too painful to climb in)</li>
+                        <li><strong>Reduced grooming:</strong> Can't twist to reach back, base of tail — matted fur, greasy coat</li>
+                        <li><strong>Decreased play/interaction:</strong> "Lazy" or "just getting old" — but pain is the real cause</li>
+                        <li><strong>Irritability:</strong> Hisses or swats when touched (areas hurt)</li>
+                        <li><strong>Changes in posture:</strong> Sits in hunched position, stiff gait</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💊 Pain Management Options</h4>
+                    <ul>
+                        <li><strong>NSAIDs:</strong> Meloxicam, Robenacoxib (vet prescription, monitor kidney function)</li>
+                        <li><strong>Gabapentin:</strong> For nerve pain, also has anti-anxiety effects</li>
+                        <li><strong>Buprenorphine:</strong> Opioid for moderate-severe pain</li>
+                        <li><strong>Joint supplements:</strong> Glucosamine, chondroitin, omega-3 (takes weeks to work, preventive)</li>
+                        <li><strong>Adequan injections:</strong> Polysulfated glycosaminoglycan (helps rebuild cartilage)</li>
+                        <li><strong>Laser therapy:</strong> Low-level laser reduces inflammation, promotes healing</li>
+                        <li><strong>Acupuncture:</strong> Some cats tolerate it well, can reduce pain</li>
+                        <li><strong>Weight loss:</strong> If obese, every pound lost = less joint stress</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Important:</strong> Pain management improves quality of life dramatically. Many owners say "my cat acts like a kitten again!" after starting arthritis treatment.</p>
+                
+                <p><em>For detailed pain recognition guide, see: <a href="pain-recognition.html" style="color: var(--primary-darker); font-weight: 600;">Recognizing Pain in Cats</a></em></p>
+                
+                <p><em>Source: International Society of Feline Medicine (ISFM), AAHA Pain Management Guidelines</em></p>
+            </div>
+        </div>
+        
+        <!-- Behavioral Changes -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🧠</span>
+                <h2 class="section-title">Behavioral Changes: Normal Aging vs. Medical Issues</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Some behavioral changes are normal with age, but many signal underlying medical problems. Know the difference.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Behavior</th>
+                            <th>Normal Aging</th>
+                            <th>⚠️ Medical Concern</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sleep</strong></td>
+                            <td>Sleeping more (16-20 hours common)</td>
+                            <td>Excessive lethargy, won't wake for food, difficulty waking</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Activity</strong></td>
+                            <td>Less playful, shorter play sessions</td>
+                            <td>Complete withdrawal, no interest in favorite activities, hiding constantly</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vocalization</strong></td>
+                            <td>Occasional meowing</td>
+                            <td>Yowling at night, excessive meowing, crying out (pain or CDS)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Social</strong></td>
+                            <td>Still seeks affection, enjoys company</td>
+                            <td>Complete avoidance of family, doesn't respond to name, aggression when touched</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Litter Box</strong></td>
+                            <td>Consistent use</td>
+                            <td>Accidents, straining, going right next to box (arthritis, CDS, kidney disease, diabetes)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Appetite</strong></td>
+                            <td>Stable, maybe slightly decreased</td>
+                            <td>Ravenous but losing weight (hyperthyroid, diabetes), refusing food (dental pain, nausea)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Grooming</strong></td>
+                            <td>Slightly less frequent but still grooms</td>
+                            <td>Completely stops grooming (pain, weakness), excessive grooming (stress, skin issues)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <h4>⚠️ "They're Just Getting Old" Is NOT a Diagnosis</h4>
+                    <p>Never accept "old age" as an explanation for sudden behavioral changes. Age itself doesn't cause suffering — but age-related diseases do, and most are treatable!</p>
+                    <p><strong>If your senior cat's behavior changes, schedule a vet visit.</strong> Bloodwork often reveals the cause (thyroid, kidney, diabetes, etc.).</p>
+                </div>
+                
+                <p><em>Source: AAFP Senior Care Guidelines, Cornell Feline Health Center</em></p>
+            </div>
+        </div>
+        
+        <!-- Making Your Home Senior-Friendly -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏠</span>
+                <h2 class="section-title">Senior-Friendly Home Modifications</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Small environmental changes make a huge difference in senior comfort and mobility.</p>
+                
+                <div class="key-points">
+                    <h4>🚽 Litter Box Adjustments</h4>
+                    <ul>
+                        <li><strong>Low entry:</strong> Cut down one side of box OR buy low-entry senior litter box</li>
+                        <li><strong>More boxes:</strong> Place on every floor (climbing stairs hurts)</li>
+                        <li><strong>Larger boxes:</strong> Easier to turn around in (arthritis = less flexibility)</li>
+                        <li><strong>No lids/doors:</strong> Enclosed boxes harder for arthritic cats to navigate</li>
+                        <li><strong>Non-clumping litter:</strong> Softer on sensitive paws</li>
+                        <li><strong>Place near sleeping areas:</strong> Reduces distance to travel (especially at night for CDS cats)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🪜 Mobility Aids</h4>
+                    <ul>
+                        <li><strong>Ramps:</strong> To beds, sofas, window perches</li>
+                        <li><strong>Pet stairs:</strong> Gradual steps with non-slip surfaces</li>
+                        <li><strong>Yoga mats/rugs:</strong> On slippery floors for better traction</li>
+                        <li><strong>Lower favorite perches:</strong> Or add stepping-stone furniture to reach them</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🛏️ Comfort Enhancements</h4>
+                    <ul>
+                        <li><strong>Orthopedic beds:</strong> Memory foam supports achy joints</li>
+                        <li><strong>Heated beds/pads:</strong> Warmth soothes arthritis (use low setting, thermostat-controlled)</li>
+                        <li><strong>Multiple soft beds:</strong> Throughout house so cat doesn't have to travel far</li>
+                        <li><strong>Elevated food/water bowls:</strong> Easier on neck and shoulders</li>
+                        <li><strong>Warm ambient temperature:</strong> Seniors lose body heat more easily</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 Vision & Cognitive Support</h4>
+                    <ul>
+                        <li><strong>Nightlights:</strong> Helps cats with declining vision or CDS navigate safely</li>
+                        <li><strong>Keep layout consistent:</strong> Don't rearrange furniture (confusing for CDS cats)</li>
+                        <li><strong>Clear pathways:</strong> Remove obstacles between bed, food, litter box</li>
+                        <li><strong>Scent markers:</strong> Rub familiar towel near litter box entrance (helps CDS cats find it)</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Jackson Galaxy (Catification), AAFP Senior Care Guidelines</em></p>
+            </div>
+        </div>
+        
+        <!-- Quality of Life Assessment -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💚</span>
+                <h2 class="section-title">Quality of Life Assessment</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>For senior cats with chronic illness or declining health, assessing quality of life helps guide difficult decisions with compassion.</p>
+                
+                <div class="key-points">
+                    <h4>💚 Ask Yourself These Questions</h4>
+                    <ul>
+                        <li><strong>Is pain controlled?</strong> Are they comfortable most of the time?</li>
+                        <li><strong>Are they eating?</strong> Do they show interest in food, even if amounts are small?</li>
+                        <li><strong>Can they move around?</strong> Get to food, water, litter box without excessive struggle?</li>
+                        <li><strong>Do they still enjoy anything?</strong> Purring when petted, watching birds, favorite spot by window?</li>
+                        <li><strong>Are they clean?</strong> Able to groom or accept help with grooming? Not lying in urine/feces?</li>
+                        <li><strong>More good days than bad?</strong> Overall balance of comfort vs. suffering?</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>💔 When It May Be Time</h4>
+                    <p>There's no perfect answer, but consider humane euthanasia if:</p>
+                    <ul>
+                        <li>Pain cannot be controlled despite maximum treatment</li>
+                        <li>Cat has stopped eating/drinking for days despite intervention</li>
+                        <li>Quality of life is poor more days than it's good</li>
+                        <li>Cat shows distress, fear, or suffering more than peace</li>
+                        <li>Dignity is lost (unable to eliminate appropriately, constant soiling)</li>
+                    </ul>
+                    <p><strong>It's okay to let them go before they're "actively dying."</strong> Preventing suffering is the final act of love. Your vet can help you assess quality of life objectively.</p>
+                </div>
+                
+                <p><em>For more support: <a href="#" style="color: var(--primary-darker); font-weight: 600;">End-of-Life Care & Quality of Life</a></em></p>
+                
+                <p><em>Source: Dr. Alice Villalobos (Pawspice Quality of Life Scale), AAHA End-of-Life Guidelines</em></p>
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Senior = 7+ years</strong> — shift to twice-yearly vet exams</li>
+                        <li><strong>Bloodwork annually</strong> catches disease early (kidney, thyroid, diabetes)</li>
+                        <li><strong>90% of seniors have arthritis</strong> — watch for subtle mobility changes</li>
+                        <li><strong>Dental disease is painful</strong> — don't skip dental care due to age</li>
+                        <li><strong>Environmental modifications</strong> are essential (low litter boxes, ramps, heated beds)</li>
+                        <li><strong>Pain management improves quality of life</strong> dramatically — ask your vet</li>
+                        <li><strong>Weight matters:</strong> Both obesity AND muscle loss are concerning</li>
+                        <li><strong>"Just old age" is not a diagnosis</strong> — investigate behavior changes</li>
+                        <li><strong>CDS (cat dementia) is common</strong> — 50% of cats 15+</li>
+                        <li><strong>Quality of life > quantity</strong> — preventing suffering is the greatest gift</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border-left: 4px solid #C0A0E5;">
+                    <strong>💡 Remember:</strong> With proper care, senior cats can live comfortable, happy lives well into their late teens or even twenties. Your attention to their changing needs makes all the difference.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>American Animal Hospital Association (AAHA). "Senior Care Guidelines for Dogs and Cats." 2012.</li>
+            <li>American Association of Feline Practitioners (AAFP). "Feline Senior Care Guidelines." 2021.</li>
+            <li>Cornell University College of Veterinary Medicine. "Senior Cat Health." <em>Cornell Feline Health Center</em>, 2023.</li>
+            <li>International Society of Feline Medicine (ISFM). "Osteoarthritis in Cats." <em>Journal of Feline Medicine and Surgery</em>, 2018.</li>
+            <li>Landsberg, G., et al. "Cognitive Dysfunction Syndrome: A Disease of Canine and Feline Brain Aging." <em>Veterinary Clinics Small Animal Practice</em>, 2012.</li>
+            <li>Villalobos, A. "Quality of Life Scale Helps Make Final Call." <em>Veterinary Practice News</em>, 2011.</li>
+            <li>Galaxy, Jackson. <em>Catification: Designing a Happy and Stylish Home for Your Cat (and You!)</em>. TarcherPerigee, 2014.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_senior') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_senior');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_senior', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_senior') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Senior Cat Care Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

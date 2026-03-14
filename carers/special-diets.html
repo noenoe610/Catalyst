@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Diets & Therapeutic Nutrition - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🥘</div>
+        <h1 class="carer-title">Special Diets & Therapeutic Nutrition</h1>
+        <p class="carer-subtitle">Prescription diets for medical conditions — when to use them and how they work</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: Therapeutic Nutrition</h3>
+            <ul>
+                <li><strong>Prescription diets = medical treatment</strong> — Not just "premium" food, they're formulated to manage diseases</li>
+                <li><strong>Vet diagnosis required</strong> — Don't guess. Wrong diet can worsen condition.</li>
+                <li><strong>Major brands:</strong> Hill's Prescription Diet, Royal Canin Veterinary, Purina Pro Plan Veterinary</li>
+                <li><strong>Not all conditions need prescription food</strong> — Some benefit, some don't. Ask your vet.</li>
+            </ul>
+        </div>
+        
+        <!-- When Prescription Diets Are Needed -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🩺</span>
+                <h2 class="section-title">When Are Prescription Diets Needed?</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="warning-box">
+                    <h4>⚠️ NEVER SELF-DIAGNOSE</h4>
+                    <p><strong>Don't switch to prescription diet without vet confirmation.</strong> Diagnosis requires bloodwork, urinalysis, imaging, or other tests. Feeding wrong diet can worsen condition or mask symptoms.</p>
+                </div>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Condition</th>
+                            <th>Prescription Diet Helps?</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Kidney Disease (CKD)</strong></td>
+                            <td>✅ YES — Essential</td>
+                            <td>Slows disease progression, extends lifespan by months to years</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Urinary Crystals/Stones</strong></td>
+                            <td>✅ YES — Can dissolve crystals</td>
+                            <td>Changes urine pH, prevents crystal formation, dissolves existing stones (struvite)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Obesity</strong></td>
+                            <td>✅ YES — Very helpful</td>
+                            <td>Controlled calories, high protein (preserves muscle), satiating fiber</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Food Allergies/IBD</strong></td>
+                            <td>✅ YES — Often essential</td>
+                            <td>Hydrolyzed proteins (broken down so immune system doesn't react) or novel proteins</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diabetes</strong></td>
+                            <td>✅ YES — Critical</td>
+                            <td>Low carb, high protein = stable blood sugar, often reduces insulin needs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Liver Disease</strong></td>
+                            <td>✅ YES — Helpful</td>
+                            <td>Modified protein, added nutrients to support liver function</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dental Disease</strong></td>
+                            <td>⚠️ MAYBE — Limited benefit</td>
+                            <td>Dental diets reduce plaque/tartar but DON'T replace professional cleaning</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hyperthyroidism</strong></td>
+                            <td>⚠️ MAYBE — Rarely used</td>
+                            <td>Iodine-restricted diet exists (Hill's y/d) but medication/surgery more common</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Heart Disease</strong></td>
+                            <td>⚠️ MAYBE — Sometimes helpful</td>
+                            <td>Reduced sodium, added taurine/L-carnitine. Medication is primary treatment.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>General "Senior" Health</strong></td>
+                            <td>❌ NO — Not necessary</td>
+                            <td>"Senior" diets are marketing. Healthy seniors eat regular adult food. If sick, diagnose condition first.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+        
+        <!-- Kidney Disease Diet -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🫘</span>
+                <h2 class="section-title">Kidney Disease Diet (Renal Diet)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">💊</div>
+                        <div class="card-title">What Makes It Special</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Restricted phosphorus:</strong> High phosphorus worsens kidney damage. Kidney diets limit phosphorus + add binders.<br>
+                        <strong>Moderate protein (quality matters):</strong> Lower protein reduces kidney workload, BUT must be high-quality (bioavailable).<br>
+                        <strong>Omega-3 fatty acids:</strong> Anti-inflammatory, supports kidney function.<br>
+                        <strong>Added B vitamins & antioxidants:</strong> Lost in urine due to kidney dysfunction.
+                    </div>
+                </div>
+                
+                <h3>Common Brands & Options</h3>
+                <ul>
+                    <li><strong>Hill's k/d:</strong> Original kidney diet. Multiple flavors, wet + dry.</li>
+                    <li><strong>Royal Canin Renal Support:</strong> Palatable, multiple textures (pate, chunks).</li>
+                    <li><strong>Purina NF (NephroGuard):</strong> Lower cost option, effective.</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 RENAL DIET TIPS</h4>
+                    <ul>
+                        <li><strong>Transition slowly:</strong> Mix with old food over 7-10 days. Kidney cats often have poor appetite.</li>
+                        <li><strong>Palatability is KEY:</strong> If cat won't eat it, try different brand/flavor. Eating SOMETHING > perfect diet they refuse.</li>
+                        <li><strong>Wet food preferred:</strong> Increases water intake (critical for kidney cats).</li>
+                        <li><strong>Start early (Stage 2-3):</strong> Most effective when started before severe kidney damage.</li>
+                        <li><strong>Studies show:</strong> Kidney diet extends lifespan by average 13 months vs. regular food.</li>
+                    </ul>
+                </div>
+                
+                <p><em>For full CKD management, see: <a href="senior-cat-care.html" style="color: var(--primary-darker); font-weight: 600;">Senior Cat Care - Chronic Kidney Disease</a></em></p>
+                
+            </div>
+        </div>
+        
+        <!-- Urinary Diet -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💧</span>
+                <h2 class="section-title">Urinary Health Diet</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔬</div>
+                        <div class="card-title">What Makes It Special</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Controlled mineral content:</strong> Limits magnesium, calcium, phosphorus (building blocks of crystals).<br>
+                        <strong>Targeted pH control:</strong> Different diets for different crystal types (struvite vs. calcium oxalate).<br>
+                        <strong>Increased moisture:</strong> Dilutes urine, flushes out crystals before they form stones.<br>
+                        <strong>Added salt (some formulas):</strong> Increases thirst → more water intake → more dilute urine.
+                    </div>
+                </div>
+                
+                <h3>Crystal Types & Diets</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Crystal Type</th>
+                            <th>Target Urine pH</th>
+                            <th>Diet Strategy</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Struvite</strong></td>
+                            <td>Acidic (6.0-6.5)</td>
+                            <td>Dissolve crystals, prevent recurrence. CAN dissolve existing stones!</td>
+                            <td>Hill's c/d, Royal Canin SO</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calcium Oxalate</strong></td>
+                            <td>Neutral (6.5-7.0)</td>
+                            <td>Prevent formation. CANNOT dissolve existing stones (surgery required).</td>
+                            <td>Hill's c/d Multicare, Royal Canin SO</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mixed/Unknown</strong></td>
+                            <td>Neutral</td>
+                            <td>Multicare formulas address both types.</td>
+                            <td>Hill's c/d Multicare, Purina UR</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <h4>⚠️ KNOW YOUR CRYSTAL TYPE</h4>
+                    <p><strong>Struvite and calcium oxalate require DIFFERENT pH targets.</strong> Wrong diet can make problem worse! Vet must identify crystal type via urinalysis or stone analysis.</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 URINARY DIET TIPS</h4>
+                    <ul>
+                        <li><strong>Wet food STRONGLY preferred:</strong> Dry urinary diets exist but wet = 3-4x more moisture.</li>
+                        <li><strong>Lifetime diet for some cats:</strong> High recurrence rate means many cats stay on urinary diet permanently.</li>
+                        <li><strong>Water fountains help:</strong> Encourages drinking, further dilutes urine.</li>
+                        <li><strong>Monitor urine pH at home:</strong> Test strips available. Ideal range depends on crystal type (ask vet).</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Weight Management -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">⚖️</span>
+                <h2 class="section-title">Weight Management / Obesity Diet</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🍗</div>
+                        <div class="card-title">What Makes It Special</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Reduced calories:</strong> ~20-30% fewer calories per cup/can than regular food.<br>
+                        <strong>High protein:</strong> Preserves lean muscle mass during weight loss (only want to lose fat, not muscle).<br>
+                        <strong>Added fiber:</strong> Increases satiety (fullness) so cat doesn't feel starving.<br>
+                        <strong>L-carnitine:</strong> Helps body burn fat for energy.
+                    </div>
+                </div>
+                
+                <h3>Common Options</h3>
+                <ul>
+                    <li><strong>Hill's Metabolic:</strong> Clinically proven weight loss. Wet + dry.</li>
+                    <li><strong>Royal Canin Satiety:</strong> Very high fiber = very filling.</li>
+                    <li><strong>Purina OM (Overweight Management):</strong> Lower cost, effective.</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 WEIGHT LOSS TIPS</h4>
+                    <ul>
+                        <li><strong>SLOW weight loss only:</strong> Max 1-2% body weight per week. Faster = hepatic lipidosis (FATAL liver disease).</li>
+                        <li><strong>Measure food precisely:</strong> Use measuring cup or kitchen scale. "Eyeballing" = overfeeding.</li>
+                        <li><strong>No free-feeding:</strong> Scheduled meals only (2-3x daily).</li>
+                        <li><strong>Increase activity:</strong> Play 2x daily (15 min each). Diet alone isn't enough!</li>
+                        <li><strong>Track progress:</strong> Weigh weekly. Goal: 0.5-1 lb per month for average cat.</li>
+                        <li><strong>Patience required:</strong> Healthy weight loss takes 6-12 months for obese cats.</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚫 NEVER CRASH DIET</h4>
+                    <p>Cats who lose weight too fast develop <strong>hepatic lipidosis (fatty liver disease)</strong> which is FATAL. Slow, gradual weight loss is critical.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Hypoallergenic / GI Diets -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🌾</span>
+                <h2 class="section-title">Hypoallergenic & GI (Digestive) Diets</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>For food allergies, inflammatory bowel disease (IBD), chronic diarrhea/vomiting, pancreatitis.</p>
+                
+                <h3>Two Main Approaches</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🧪</div>
+                        <div class="card-title">Hydrolyzed Protein Diet</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>How it works:</strong> Protein broken into tiny pieces (peptides). Too small for immune system to recognize = no allergic reaction.<br>
+                        <strong>When to use:</strong> Food allergies, IBD, chronic GI issues.<br>
+                        <strong>Gold standard:</strong> Most effective for true food allergies.<br>
+                        <strong>Examples:</strong> Hill's z/d, Royal Canin Hydrolyzed Protein, Purina HA
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🦆</div>
+                        <div class="card-title">Novel Protein / Limited Ingredient Diet</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>How it works:</strong> Single protein source cat has NEVER eaten before (duck, rabbit, venison, kangaroo). Can't be allergic to what you've never encountered.<br>
+                        <strong>When to use:</strong> Food allergies (less severe than hydrolyzed), elimination diet trial.<br>
+                        <strong>Challenge:</strong> Hard to find truly "novel" protein (most cats have eaten chicken, beef, fish).<br>
+                        <strong>Examples:</strong> Hill's d/d (duck, venison), Royal Canin Selected Protein, Limited Ingredient commercial foods
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Gastrointestinal (GI) Diets</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🍚</div>
+                        <div class="card-title">Digestive Support Diet</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Features:</strong> Highly digestible proteins, moderate fat, prebiotic fiber, added B vitamins.<br>
+                        <strong>When to use:</strong> Chronic diarrhea, vomiting, IBD (in combo with medication), pancreatitis recovery.<br>
+                        <strong>Examples:</strong> Hill's i/d, Royal Canin Digestive Care, Purina EN
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 FOOD ALLERGY TRIAL TIPS</h4>
+                    <ul>
+                        <li><strong>Must be EXCLUSIVE diet:</strong> No treats, no human food, no flavored medications. Even one bite of old food ruins trial.</li>
+                        <li><strong>Trial period: 8-12 weeks minimum:</strong> Takes time for GI inflammation to resolve.</li>
+                        <li><strong>If symptoms improve:</strong> Challenge test (reintroduce old food). If symptoms return = confirmed food allergy.</li>
+                        <li><strong>Most common allergens in cats:</strong> Beef, dairy, fish (ironically, ingredients in most cat foods!).</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Diabetic Diet -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💉</span>
+                <h2 class="section-title">Diabetic Diet</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🥩</div>
+                        <div class="card-title">What Makes It Special</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Very low carbohydrate:</strong> Minimal carbs = stable blood sugar (carbs spike glucose).<br>
+                        <strong>High protein:</strong> Cats are obligate carnivores. Protein doesn't spike blood sugar.<br>
+                        <strong>Moderate fat:</strong> Energy source without affecting glucose.<br>
+                        <strong>Goal:</strong> Reduce or eliminate insulin needs. Many diabetic cats go into remission on low-carb diet!
+                    </div>
+                </div>
+                
+                <h3>Diet Options</h3>
+                <ul>
+                    <li><strong>Prescription diabetic food:</strong> Hill's m/d, Purina DM. Formulated specifically for diabetes.</li>
+                    <li><strong>High-protein wet food:</strong> Many vets recommend ANY high-protein, low-carb wet food (even non-prescription). Check ingredient list: meat first, minimal grains/starches.</li>
+                    <li><strong>Avoid dry food:</strong> Even "diabetic" dry food has more carbs than wet food. Wet is strongly preferred.</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 DIABETIC DIET TIPS</h4>
+                    <ul>
+                        <li><strong>Consistency is critical:</strong> Same food, same amount, same time every day. Blood sugar stability depends on routine.</li>
+                        <li><strong>Feed before insulin:</strong> Prevents hypoglycemia (low blood sugar crash).</li>
+                        <li><strong>Weight loss for obese cats:</strong> Losing weight can reverse diabetes! But SLOW weight loss only.</li>
+                        <li><strong>Monitor blood glucose:</strong> Diet change may reduce insulin needs. Work with vet to adjust dose (too much insulin = dangerous!).</li>
+                        <li><strong>Remission possible:</strong> 30-50% of diabetic cats achieve remission (no insulin needed) with proper diet + weight loss.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Transitioning to New Diet -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔄</span>
+                <h2 class="section-title">How to Transition to a New Diet</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Sudden food changes cause vomiting and diarrhea. Gradual transition is essential.</p>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Days 1-3: 75% Old Food, 25% New Food</h4>
+                        <p>Mix together. Monitor for GI upset (vomiting, diarrhea).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Days 4-6: 50% Old Food, 50% New Food</h4>
+                        <p>Equal mixture. Continue monitoring.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Days 7-9: 25% Old Food, 75% New Food</h4>
+                        <p>Mostly new food. GI system should be adjusting.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Day 10+: 100% New Food</h4>
+                        <p>Fully transitioned. Continue monitoring for 2 weeks.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 TRANSITION TIPS</h4>
+                    <ul>
+                        <li><strong>Slower if needed:</strong> Sensitive stomach cats may need 2-3 week transition.</li>
+                        <li><strong>Picky eaters:</strong> Try warming food (increases smell), mixing with tuna juice, hand-feeding first bite.</li>
+                        <li><strong>If cat refuses:</strong> Try different flavor/texture of same prescription brand. Palatability varies!</li>
+                        <li><strong>Kidney cats with poor appetite:</strong> Eating SOMETHING > perfect diet. Work with vet to find acceptable option.</li>
+                        <li><strong>Probiotic during transition:</strong> Can reduce GI upset (ask vet for recommendation).</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Cost & Availability -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💰</span>
+                <h2 class="section-title">Cost & Where to Buy</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Typical Costs</h3>
+                <ul>
+                    <li><strong>Prescription wet food:</strong> $2-4 per can (5.5 oz)</li>
+                    <li><strong>Prescription dry food:</strong> $50-80 per large bag (15-17 lbs)</li>
+                    <li><strong>Monthly cost (average):</strong> $60-150 depending on cat size and food type</li>
+                </ul>
+                
+                <h3 style="margin-top: 24px;">Where to Buy</h3>
+                <ul>
+                    <li><strong>Vet clinic:</strong> Convenient, but often most expensive</li>
+                    <li><strong>Chewy.com:</strong> Auto-ship discounts, vet prescription verification required</li>
+                    <li><strong>Petco/PetSmart:</strong> In-store pickup, prescription required</li>
+                    <li><strong>1800PetMeds:</strong> Often cheapest, prescription verification required</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 SAVING MONEY</h4>
+                    <ul>
+                        <li><strong>Auto-ship discounts:</strong> Chewy offers 5-10% off with subscription</li>
+                        <li><strong>Buy in bulk:</strong> Larger bags/case quantities = lower per-unit cost</li>
+                        <li><strong>Price shop:</strong> Prescription food prices vary widely between retailers</li>
+                        <li><strong>Generic alternatives:</strong> Some conditions (obesity, urinary) can use non-prescription foods with similar profiles (ask vet)</li>
+                        <li><strong>Pet insurance:</strong> Some plans cover prescription diets (check policy)</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px;"><strong>Note:</strong> Prescription required for ALL therapeutic diets. Vet must authorize purchase.</p>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Prescription diets = medical treatment</strong> — Not just premium food, they manage diseases</li>
+                        <li><strong>Vet diagnosis required</strong> — Never self-diagnose. Bloodwork/urinalysis needed.</li>
+                        <li><strong>Kidney diet extends life</strong> — Average 13 months vs. regular food</li>
+                        <li><strong>Know your crystal type</strong> — Struvite vs. calcium oxalate need different diets</li>
+                        <li><strong>Weight loss must be SLOW</strong> — 1-2% body weight per week max (faster = fatal liver disease)</li>
+                        <li><strong>Diabetic cats need low-carb</strong> — Can achieve remission with diet!</li>
+                        <li><strong>Food allergy trials = 8-12 weeks</strong> — Must be EXCLUSIVE (no treats!)</li>
+                        <li><strong>Transition gradually</strong> — 7-10 days minimum to prevent GI upset</li>
+                        <li><strong>Wet food preferred for most conditions</strong> — Higher moisture, more palatable</li>
+                        <li><strong>Palatability matters</strong> — Best diet = one your cat will actually eat</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Prescription diets are powerful medical tools. When used correctly (proper diagnosis, right food for condition, gradual transition), they can extend lifespan and improve quality of life significantly. Work closely with your vet to find the best option for your cat's specific condition.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Resources</h3>
+        <ul>
+            <li>Elliott, Jonathan & Gregory F. Grauer. <em>BSAVA Manual of Canine and Feline Nephrology and Urology.</em> British Small Animal Veterinary Association, 2017.</li>
+            <li>American Association of Feline Practitioners (AAFP). "Feline Life Stage Guidelines." 2021.</li>
+            <li>International Renal Interest Society (IRIS). "IRIS Staging of CKD." 2023.</li>
+            <li>Veterinary Information Network (VIN). "Therapeutic Nutrition Database." 2024.</li>
+            <li>Hill's Pet Nutrition. "Clinical Nutrition Guidelines." 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This helped me understand diets!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🥘 My cat is on prescription food</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_diets') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_diets');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_diets', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_diets') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Special Diets & Therapeutic Nutrition - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalyst - Cat Litter Solutions (Solid Version)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            /* Primary Brand Color - Pale Violet */
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            
+            /* Neutrals */
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            /* Status Colors */
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            
+            /* Spacing (4px base) */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--primary);
+            border-bottom: 2px solid var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-4);
+            z-index: 100;
+        }
+
+        .menu-btn,
+        .search-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            border-radius: var(--radius-full);
+            transition: all 0.2s;
+        }
+
+        .menu-btn:hover,
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .top-bar-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-top: 72px;
+            padding-bottom: 88px;
+            padding-left: var(--space-4);
+            padding-right: var(--space-4);
+            min-height: 100vh;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(8px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Landing Screen */
+        .landing-content {
+            text-align: center;
+            padding: var(--space-12) 0;
+        }
+
+        .brand {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: var(--space-4);
+            letter-spacing: -0.02em;
+    }
+
+        .brand-logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: var(--space-4);
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: var(--gray-700);
+            margin-bottom: var(--space-12);
+            font-weight: 500;
+        }
+
+        .hero-icon {
+            width: 160px;
+            height: 160px;
+            background: var(--primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            margin: 0 auto var(--space-8);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid var(--primary-dark);
+        }
+
+        .hero-icon:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+            background: var(--primary-light);
+        }
+
+        .cta-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .sub-text {
+            font-size: 15px;
+            color: var(--gray-600);
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin-bottom: var(--space-4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-light);
+        }
+
+        .unlock-card {
+           background: linear-gradient(135deg, rgba(192, 160, 229, 0.1) 0%, rgba(212, 186, 240, 0.1) 100%);
+           border: 2px solid var(--primary-light);
+           text-align: center;
+        }
+        
+        .solution-content {
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+     }
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: var(--space-4);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-900);
+            border: 2px solid var(--gray-300);
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+            width: 100%;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+            background: var(--primary-darker);
+        }
+
+        /* Answer Options */
+        .answer-option {
+            width: 100%;
+            padding: var(--space-4);
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            margin-bottom: var(--space-3);
+            font-family: inherit;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .answer-option.selected {
+            border-color: var(--primary-dark);
+            background: var(--primary-light);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: var(--space-6);
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            color: var(--gray-900);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--space-3);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            background: var(--white);
+            color: var(--gray-900);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+  }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: var(--space-3);
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            right: 0;
+            background: var(--primary-light);
+            border-bottom: 2px solid var(--primary);
+            padding: var(--space-4);
+            z-index: 99;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--primary-bg);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: var(--space-2);
+            border: 2px solid var(--primary);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-dark);
+            border-radius: var(--radius-full);
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: var(--gray-800);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0;
+            z-index: 100;
+            display: block;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-2);
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.2s;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .nav-item.active {
+            color: var(--white);
+            background: var(--primary-dark);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-3);
+            margin-top: var(--space-6);
+        }
+
+        /* Archetype Badge */
+        .archetype-badge {
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            background: var(--primary-light);
+            color: var(--primary-darker);
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            border: 2px solid var(--primary);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+
+        .stat-card {
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            line-height: 1;
+            margin-bottom: var(--space-1);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray-700);
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) 0;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .timeline-badge {
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .timeline-badge.success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .timeline-badge.neutral {
+            background: var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        /* Premium Box */
+        .premium-box {
+            background: var(--primary-bg);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+            text-align: center;
+        }
+
+        .premium-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .premium-text {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Question Header */
+        .question-header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+            margin-top: 100px;
+        }
+
+        .question-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-3);
+        }
+
+        .question-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .question-subtitle {
+            font-size: 15px;
+            color: var(--gray-600);
+        }
+
+        /* ==========================================
+           SIDEBAR MENU STYLES
+           ========================================== */
+        
+        .sidebar-menu {
+            position: fixed;
+            left: -320px;
+            top: 0;
+            bottom: 0;
+            width: 300px;
+            background: white;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-menu.open {
+            left: 0;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .menu-header {
+            padding: var(--space-6);
+            border-bottom: 2px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-bg);
+        }
+
+        .menu-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .close-menu {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--white);
+            color: var(--gray-700);
+            font-size: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-menu:hover {
+            background: var(--gray-200);
+            transform: rotate(90deg);
+        }
+
+        .solver-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .solver-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .solver-item:hover {
+            background: var(--primary-bg);
+        }
+
+        .solver-item.upcoming {
+            opacity: 0.6;
+        }
+
+        .solver-item.upcoming:hover {
+            opacity: 0.8;
+        }
+
+        .solver-item.active {
+            background: var(--primary-bg);
+            border-left: 4px solid var(--primary);
+        }
+
+        .solver-icon {
+            font-size: 32px;
+            margin-right: var(--space-4);
+            flex-shrink: 0;
+        }
+
+        .solver-info {
+            flex: 1;
+        }
+
+        .solver-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+
+        .solver-status {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        .solver-item.active .solver-status {
+            color: var(--primary-darker);
+            font-weight: 600;
+        }
+
+        .menu-footer {
+            padding: var(--space-4);
+            border-top: 2px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+
+        .roadmap-text {
+            font-size: 13px;
+            color: var(--gray-600);
+            text-align: center;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Collapsible Menu Sections */
+        .menu-section {
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--gray-50);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .section-header:hover {
+            background: var(--gray-100);
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-icon {
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section-toggle {
+            font-size: 14px;
+            color: var(--gray-500);
+            transition: transform 0.2s;
+        }
+
+        .section-header.collapsed .section-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .section-content.collapsed {
+            max-height: 0;
+        }
+
+        /* Bookmark Action Button */
+        .bookmark-action {
+            padding: 12px 16px;
+            margin: 8px 16px;
+            background: var(--primary-bg);
+            border: 2px solid var(--primary-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+           align-items: center;
+        gap: 12px;
+        }
+
+        .bookmark-action:hover {
+            background: var(--primary-light);
+            transform: translateX(2px);
+        }
+
+        .bookmark-action.bookmarked {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+        }
+
+        .bookmark-action.bookmarked .bookmark-icon {
+            transform: scale(1.2);
+        }
+
+        .bookmark-icon {
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .bookmark-text {
+            flex: 1;
+        }
+
+        .bookmark-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .bookmark-action.bookmarked .bookmark-title {
+            color: var(--white);
+        }
+
+        .bookmark-subtitle {
+            font-size: 11px;
+            color: var(--gray-600);
+            margin-top: 2px;
+        }
+
+        .bookmark-action.bookmarked .bookmark-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Collapse/Expand Button Styling */
+        .expand-button {
+            background: linear-gradient(135deg, #C0A0E5 0%, #A57ED1 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(139, 95, 199, 0.3);
+        }
+
+        .expand-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(139, 95, 199, 0.4);
+        }
+
+        .expand-button:active {
+            transform: translateY(0);
+        }
+
+        .expand-icon {
+            transition: transform 0.3s ease;
+            font-size: 12px;
+        }
+
+        .expand-button.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Hidden items - initially collapsed */
+        .solver-item.hidden,
+        .carer-item.hidden {
+            display: none;
+        }
+
+        .solver-item.visible,
+        .carer-item.visible {
+            display: flex;
+        }
+
+        /* Smooth fade-in animation for expanded items */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .solver-item.just-shown,
+        .carer-item.just-shown {
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .sidebar-menu {
+                width: 85%;
+                left: -85%;
+            }
+        }
+
+        /* ==========================================
+           SEARCH MODAL STYLES
+           ========================================== */
+        
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            z-index: 2000;
+            padding-top: 80px;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .search-modal.active {
+            display: flex;
+        }
+
+        .search-modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 600px;
+            max-height: 70vh;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon-input {
+            position: absolute;
+            left: var(--space-3);
+            color: var(--gray-400);
+            pointer-events: none;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: var(--space-3) var(--space-3) var(--space-3) 40px;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        #searchInput:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-bg);
+        }
+
+        .search-close {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .search-close:hover {
+            background: var(--gray-200);
+            transform: rotate(90deg);
+        }
+
+        .search-results {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-2);
+        }
+
+        .search-result {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .search-result:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary-light);
+        }
+
+        .search-result.disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .search-result.disabled:hover {
+            background: transparent;
+            border-color: transparent;
+        }
+
+        .result-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .result-info {
+            flex: 1;
+        }
+
+        .result-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+
+        .result-description {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .result-badge {
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .result-badge.available {
+            background: var(--success);
+            color: white;
+        }
+
+        .result-badge.coming-soon {
+            background: var(--gray-200);
+            color: var(--gray-600);
+        }
+
+        .search-empty {
+            text-align: center;
+            padding: var(--space-12) var(--space-4);
+            color: var(--gray-500);
+        }
+
+        .search-empty-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-4);
+            opacity: 0.5;
+        }
+
+        .search-empty p {
+            font-size: 15px;
+        }
+
+        .search-no-results {
+            text-align: center;
+            padding: var(--space-8) var(--space-4);
+            color: var(--gray-500);
+        }
+
+        .search-no-results-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-3);
+        }
+
+        /* ==========================================
+           CAT PROFILE STYLES
+           ========================================== */
+        
+        .profile-header {
+            text-align: center;
+            padding: var(--space-8) 0 var(--space-6) 0;
+        }
+
+        .cat-avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .cat-avatar-selector {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .cat-avatar-selector:hover {
+            transform: scale(1.05);
+        }
+
+        #catAvatarImg {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            box-shadow: var(--shadow-lg);
+            object-fit: cover;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 3px solid white;
+            box-shadow: var(--shadow-md);
+        }
+
+        #catProfileName {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+        }
+
+        .profile-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .profile-field:last-child {
+            border-bottom: none;
+        }
+
+        .profile-field label {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 14px;
+        }
+
+        .profile-field span {
+            color: var(--gray-900);
+            font-size: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkbox-label:hover {
+            background: var(--primary-bg);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-label span {
+            flex: 1;
+            font-size: 15px;
+            color: var(--gray-900);
+        }
+
+        /* Avatar Picker Modal */
+        .avatar-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: var(--space-4);
+        }
+
+        .avatar-modal.active {
+            display: flex;
+        }
+
+        .avatar-modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .avatar-modal-header {
+            padding: var(--space-5);
+            border-bottom: 2px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1;
+        }
+
+        .avatar-modal-header h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            font-size: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            background: var(--gray-200);
+            transform: rotate(90deg);
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+            padding: var(--space-5);
+        }
+
+        .avatar-option {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 3px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: var(--gray-100);
+        }
+
+        .avatar-option:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .avatar-option.selected {
+            border-color: var(--primary);
+            border-width: 4px;
+            box-shadow: 0 0 0 3px var(--primary-bg);
+        }
+
+        /* Multiple Cats Section */
+        .cat-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-3);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-card:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .cat-card.active {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            box-shadow: 0 0 0 3px rgba(192, 160, 229, 0.2);
+        }
+
+        .cat-card-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .cat-card-info {
+            flex: 1;
+        }
+
+        .cat-card-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+
+        .cat-card-details {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .avatar-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-3);
+                padding: var(--space-4);
+            }
+
+            .avatar-option {
+                font-size: 36px;
+            }
+
+            #catProfileName {
+                font-size: 24px;
+            }
+
+            .cat-avatar-selector {
+                width: 100px;
+                height: 100px;
+            }
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .search-modal {
+                padding-top: 20px;
+            }
+
+            .search-modal-content {
+                width: 95%;
+                max-height: 80vh;
+            }
+
+            #searchInput {
+                font-size: 16px; /* Prevents iOS zoom */
+            }
+        }
+
+        /* ==========================================
+           DASHBOARD & CHECK-IN STYLES
+           ========================================== */
+        
+        .timeline-empty {
+            text-align: center;
+            padding: var(--space-6) var(--space-4);
+        }
+
+        .timeline-empty p {
+            margin: 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 14px;
+        }
+
+        .timeline-badge {
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .timeline-badge.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .timeline-badge.warning {
+            background: #F59E0B;
+            color: white;
+        }
+
+        .timeline-badge.neutral {
+            background: var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .timeline-notes {
+            margin-top: var(--space-2);
+            font-size: 13px;
+            color: var(--gray-600);
+            font-style: italic;
+            padding-left: var(--space-3);
+            border-left: 2px solid var(--gray-300);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: var(--space-4);
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            border: 2px solid var(--gray-200);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-3);
+            }
+
+            .stat-value {
+                font-size: 28px;
+            }
+        }
+
+        /* ==========================================
+           MY SOLUTION SCREEN STYLES
+           ========================================== */
+        
+        .solution-header {
+            text-align: center;
+            padding: var(--space-6) 0;
+        }
+
+        .solution-tabs {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .solution-tab {
+            flex: 1;
+            padding: var(--space-3) var(--space-4);
+            border: none;
+            background: transparent;
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .solution-tab:hover {
+            color: var(--primary-darker);
+            background: var(--primary-bg);
+        }
+
+        .solution-tab.active {
+            color: var(--primary-darker);
+            border-bottom-color: var(--primary);
+        }
+
+        .solution-tab svg {
+            flex-shrink: 0;
+        }
+
+        .solution-tab-content {
+            display: none;
+        }
+
+        .solution-tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .solution-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+
+        .backup-info-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 4px solid #F59E0B;
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+        }
+
+        .backup-info-box h3 {
+            margin: 0 0 var(--space-2) 0;
+            color: var(--gray-900);
+            font-size: 16px;
+        }
+
+        .backup-info-box p {
+            margin: 0;
+            color: var(--gray-700);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .solution-tabs {
+                flex-direction: column;
+            }
+
+            .solution-tab {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+
+            .solution-tab.active {
+                border-left-color: var(--primary);
+                border-bottom-color: transparent;
+            }
+
+            .solution-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================
+           EMERGENCY SCREEN STYLES
+           ========================================== */
+
+        .emergency-top-card {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border: 2px solid #EF4444;
+        }
+
+        .emergency-header {
+            text-align: center;
+            padding: var(--space-4) 0;
+        }
+
+        .emergency-icon-circle {
+            font-size: 56px;
+            margin-bottom: var(--space-3);
+        }
+
+        .emergency-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #991B1B;
+            margin-bottom: var(--space-2);
+        }
+
+        .emergency-subtitle {
+            font-size: 15px;
+            color: #B91C1C;
+            font-weight: 500;
+        }
+
+        /* Phone Links */
+        .emergency-phone-link {
+            text-decoration: none;
+            display: block;
+            margin-bottom: var(--space-3);
+        }
+
+        .emergency-phone-link:last-child {
+            margin-bottom: 0;
+        }
+
+        .emergency-phone-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            background: #FEF2F2;
+            border: 2px solid #FECACA;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+        }
+
+        .emergency-phone-card:hover {
+            background: #FEE2E2;
+            border-color: #EF4444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .emergency-phone-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .emergency-phone-info {
+            flex: 1;
+        }
+
+        .emergency-phone-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .emergency-phone-number {
+            font-weight: 700;
+            color: #DC2626;
+            font-size: 18px;
+        }
+
+        .emergency-phone-tap {
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            background: #DC2626;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            flex-shrink: 0;
+        }
+
+        /* Warning Signs List */
+        .warning-sign-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .warning-sign-item:last-child {
+            border-bottom: none;
+        }
+
+        .warning-sign-item span {
+            font-size: 15px;
+            color: var(--gray-800);
+            font-weight: 500;
+        }
+
+        .warning-sign-dot {
+            width: 12px;
+            height: 12px;
+            background: #EF4444;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Disclaimer */
+        .emergency-disclaimer {
+            display: flex;
+            gap: var(--space-3);
+            align-items: flex-start;
+        }
+
+        .emergency-disclaimer-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .emergency-disclaimer p {
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .emergency-disclaimer strong {
+            color: var(--gray-800);
+        }
+
+        /* ==========================================
+           PASSWORD REQUIREMENTS STYLES
+           ========================================== */
+
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-input-wrapper .form-input {
+            padding-right: 48px; /* Make room for the eye icon */
+        }
+
+        .password-toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .password-toggle-btn:hover {
+            color: var(--primary-darker);
+            background: var(--primary-bg);
+        }
+
+        /* Password Rules Checklist */
+        .password-rules {
+            margin-top: var(--space-3);
+            padding: var(--space-3);
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .password-rule {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: 13px;
+            color: var(--gray-500);
+            transition: all 0.2s;
+        }
+
+        .password-rule span:last-child {
+            /* The text label */
+        }
+
+        .password-rule .rule-icon {
+            font-size: 14px;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Passed rule = green check */
+        .password-rule.passed {
+            color: var(--success);
+        }
+
+        .password-rule.passed .rule-icon::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Failed rule (only shows after user has typed) */
+        .password-rule.failed {
+            color: var(--error);
+        }
+
+        .password-rule.failed .rule-icon::before {
+            content: '✕';
+            color: var(--error);
+            font-weight: 700;
+        }
+
+        /* Neutral = not yet typed, show grey circles */
+        .password-rule.neutral .rule-icon {
+            color: var(--gray-400);
+        }
+
+        /* ==========================================
+           LOGIN & PASSWORD RESET STYLES
+           ========================================== */
+
+        .forgot-password-link {
+            font-size: 13px;
+            color: var(--primary-darker);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .forgot-password-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .login-link {
+            color: var(--primary-darker);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .login-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .top-bar-link {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            transition: background 0.2s;
+        }
+
+        .top-bar-link:hover {
+            background: var(--primary-dark);
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <button class="menu-btn" onclick="app.toggleMenu()" aria-label="Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="top-bar-title">Catalyst</div>
+        
+        <!-- Search Button (for paid user screens) -->
+        <button class="search-btn" onclick="app.showSearch()" aria-label="Search" id="searchBtn" style="display: none;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+        </button>
+        
+        <!-- Sign In Button (for landing/assessment screens) -->
+        <button class="top-bar-link" id="signInLink" onclick="app.showLogin()" style="display: block;">
+            Sign In
+        </button>
+    </div>
+
+    <!-- Progress Bar (hidden initially) -->
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">Question 1 of 8</div>
+    </div>
+    
+    <!-- Sidebar Menu (ONLY visible when hamburger clicked) -->
+    <div class="sidebar-menu" id="sidebarMenu">
+        <div class="solver-item" onclick="window.location.href='dashboard.html'">
+            <div class="solver-icon">📊</div>
+            <div class="solver-info">
+                <div class="solver-name">Dashboard</div>
+                <div class="solver-status">Your hub & progress</div>
+            </div>
+        </div>
+
+    <!-- PROBLEM SOLVERS SECTION (COLLAPSIBLE) -->
+    <div class="menu-section">
+        <div class="section-header" onclick="toggleSection('solvers')">
+            <div class="section-header-left">
+                <span class="section-icon">🔧</span>
+                <h4 class="section-title">Problem Solvers (20)</h4>
+            </div>
+            <span class="section-toggle">▼</span>
+        </div>
+        <div class="section-content" id="solversContent">
+    <div class="solver-list">
+        <!-- Litter Box (Active - Current Page) -->
+        <div class="solver-item active" onclick="app.selectSolver('litter')">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-name">Litter Box Issues</div>
+                <div class="solver-status">Active</div>
+            </div>
+        </div>
+        
+        <!-- Scratching Solver (NOW AVAILABLE) -->
+        <div class="solver-item" onclick="window.location.href='solvers/scratching/index.html'">
+            <div class="solver-icon">🛋️</div>
+            <div class="solver-info">
+                <div class="solver-name">Furniture Scratching</div>
+                <div class="solver-status">Available</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/aggression/index.html'">
+            <div class="solver-icon">😾</div>
+            <div class="solver-info">
+                <div class="solver-name">Aggression & Biting</div>
+                <div class="solver-status">Available</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/sleep-disruption/index.html'">
+            <div class="solver-icon">😴</div>
+            <div class="solver-info">
+                <div class="solver-name">Sleep Disruption & Night Zoomies</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/multi-cat-intro/index.html'">
+            <div class="solver-icon">🐱🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Introduction Protocol</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/excessive-vocalization/index.html'">
+            <div class="solver-icon">🔊</div>
+            <div class="solver-info">
+                <div class="solver-name">Excessive Vocalization</div>
+                <div class="solver-status">10-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/inappropriate-elimination/index.html'">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-name">Inappropriate Elimination</div>
+                <div class="solver-status">10-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/destructive-behavior/index.html'">
+            <div class="solver-icon">💥</div>
+            <div class="solver-info">
+                <div class="solver-name">Destructive Behavior</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <!-- Solver #9: Anxiety & Stress -->
+        <div class="solver-item" onclick="window.location.href='solvers/anxiety/index.html'">
+            <div class="solver-icon">😰</div>
+            <div class="solver-info">
+                <div class="solver-name">Anxiety & Stress</div>
+                <div class="solver-status">Available</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/cat-dog-introduction/index.html'">
+            <div class="solver-icon">🐕🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat-Dog Introduction Protocol</div>
+                <div class="solver-status">11-Question Solver</div>
+            </div>
+        </div>
+        
+        <div class="solver-item" onclick="window.location.href='solvers/eating-problems/index.html'">
+            <div class="solver-icon">🍽️</div>
+            <div class="solver-info">
+                <div class="solver-name">Eating Problems</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/door-dashing/index.html'">
+            <div class="solver-icon">🏃</div>
+            <div class="solver-info">
+                <div class="solver-name">Door Dashing/Escape Artist</div>
+                <div class="solver-status">7-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/carrier-anxiety/index.html'">
+            <div class="solver-icon">🧳</div>
+            <div class="solver-info">
+                <div class="solver-name">Carrier/Travel Anxiety</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/play-aggression/index.html'">
+            <div class="solver-icon">🐾</div>
+            <div class="solver-info">
+                <div class="solver-name">Play Aggression</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/grief-loss/index.html'">
+            <div class="solver-icon">💔</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Grief & Loss Recovery</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/trauma-ptsd/index.html'">
+            <div class="solver-icon">🩹</div>
+            <div class="solver-info">
+                <div class="solver-name">Trauma/PTSD Recovery</div>
+                <div class="solver-status">10-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/baby-introduction/index.html'">
+            <div class="solver-icon">👶</div>
+            <div class="solver-info">
+                <div class="solver-name">New Baby Introduction</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/moving-stress/index.html'">
+            <div class="solver-icon">📦</div>
+            <div class="solver-info">
+                <div class="solver-name">Moving/Relocation Stress</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/separation-anxiety/index.html'">
+            <div class="solver-icon">😰</div>
+            <div class="solver-info">
+                <div class="solver-name">Separation Anxiety</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/ocd-behaviors/index.html'">
+            <div class="solver-icon">🔄</div>
+            <div class="solver-info">
+                <div class="solver-name">Obsessive/Compulsive Behaviors</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- KNOWLEDGE LIBRARY SECTION (COLLAPSIBLE) -->
+    <div class="menu-section">
+        <div class="section-header" onclick="toggleSection('library')">
+            <div class="section-header-left">
+                <span class="section-icon">📚</span>
+                <h4 class="section-title">Knowledge Library (28)</h4>
+            </div>
+            <span class="section-toggle">▼</span>
+        </div>
+        <div class="section-content" id="libraryContent">
+        
+        
+
+        <!-- CARERS SECTION (NEW!) -->
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                📚 Knowledge Library
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/when-to-see-vet/index.html'">
+            <div class="solver-icon">🏥</div>
+            <div class="solver-info">
+                <div class="solver-name">When to See the Vet</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <!-- ADD THIS NEW ONE -->
+        <div class="solver-item" onclick="window.location.href='carers/toxic-database/index.html'">
+            <div class="solver-icon">⚠️</div>
+            <div class="solver-info">
+                <div class="solver-name">Toxic Foods & Plants</div>
+                <div class="solver-status">Searchable Database</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/body-language/index.html'">
+            <div class="solver-icon">😺</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Body Language Decoder</div>
+                <div class="solver-status">Interactive Visual Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/nutrition-basics/index.html'">
+            <div class="solver-icon">🍽️</div>
+            <div class="solver-info">
+                <div class="solver-name">Nutrition Basics & Label Reading</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/litter-box-practices/index.html'">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-name">Litter Box Best Practices</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/multi-cat-dynamics/index.html'">
+            <div class="solver-icon">🐈🐈‍⬛</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Household Dynamics</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/grooming-guide.html'">
+            <div class="solver-icon">✂️</div>
+            <div class="solver-info">
+                <div class="solver-name">Grooming Guide</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/dental-health.html'">
+            <div class="solver-icon">🦷</div>
+            <div class="solver-info">
+                <div class="solver-name">Dental Health</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/seasonal-wellness.html'">
+            <div class="solver-icon">🌸❄️</div>
+            <div class="solver-info">
+                <div class="solver-name">Seasonal Wellness Tips</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/pain-recognition.html'">
+            <div class="solver-icon">😿</div>
+            <div class="solver-info">
+                <div class="solver-name">Pain Recognition in Cats</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/kitten-development.html'">
+            <div class="solver-icon">🐾</div>
+            <div class="solver-info">
+                <div class="solver-name">Kitten Development (Week-by-Week)</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/senior-cat-care.html'">
+            <div class="solver-icon">👴</div>
+            <div class="solver-info">
+                <div class="solver-name">Senior Cat Care (Comprehensive)</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/home-safety.html'">
+            <div class="solver-icon">🏠</div>
+            <div class="solver-info">
+                <div class="solver-name">Home Safety & Cat-Proofing</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/breed-health.html'">
+            <div class="solver-icon">🧬</div>
+            <div class="solver-info">
+                <div class="solver-name">Breed-Specific Health Concerns</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/catification.html'">
+            <div class="solver-icon">🏗️</div>
+            <div class="solver-info">
+                <div class="solver-name">Room Arrangement & Catification</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/bonding-trust.html'">
+            <div class="solver-icon">💕</div>
+            <div class="solver-info">
+                <div class="solver-name">Bonding & Trust Building</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/training-basics.html'">
+            <div class="solver-icon">🎓</div>
+            <div class="solver-info">
+                <div class="solver-name">Training Basics</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/medication-administration.html'">
+            <div class="solver-icon">💊</div>
+            <div class="solver-info">
+                <div class="solver-name">Medication Administration</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/common-illnesses.html'">
+            <div class="solver-icon">🩺</div>
+            <div class="solver-info">
+                <div class="solver-name">Common Illnesses in Indoor Cats</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/end-of-life-care.html'">
+            <div class="solver-icon">💔</div>
+            <div class="solver-info">
+                <div class="solver-name">End-of-Life Care & Quality of Life</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/multi-pet-intro.html'">
+            <div class="solver-icon">🐱🐶</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Pet Introduction</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/travel-boarding.html'">
+            <div class="solver-icon">✈️</div>
+            <div class="solver-info">
+                <div class="solver-name">Travel & Boarding Preparation</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/cat-communication.html'">
+            <div class="solver-icon">💬</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Communication Deep Dive</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/cat-behavior-psychology.html'">
+            <div class="solver-icon">🧠</div>
+            <div class="solver-info">
+                <div class="solver-name">Understanding Cat Behavior Psychology</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/special-diets.html'">
+            <div class="solver-icon">🥘</div>
+            <div class="solver-info">
+                <div class="solver-name">Special Diets & Therapeutic Nutrition</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/emergency-preparedness.html'">
+            <div class="solver-icon">🆘</div>
+            <div class="solver-info">
+                <div class="solver-name">Emergency Preparedness</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/cat-sleep-patterns.html'">
+            <div class="solver-icon">😴</div>
+            <div class="solver-info">
+                <div class="solver-name">Understanding Cat Sleep Patterns</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <!-- FEATURES SECTION (NEW!) -->
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Features & Tools
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="solver-item" onclick="window.location.href='profile.html'">
+            <div class="solver-icon">🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Profile</div>
+                <div class="solver-status">Manage Your Cat(s)</div>
+            </div>
+        </div>
+
+        <!-- Dashboard (if not already at top) -->
+        <div class="solver-item" onclick="window.location.href='dashboard.html'">
+            <div class="solver-icon">📊</div>
+            <div class="solver-info">
+                 <div class="solver-name">Dashboard</div>
+                <div class="solver-status">Your Hub & Progress</div>
+            </div>
+        </div>
+
+        <!-- Health & Wellness Tracker -->
+        <div class="solver-item" onclick="window.location.href='health-wellness-tracker.html'">
+            <div class="solver-icon">❤️</div>
+            <div class="solver-info">
+                <div class="solver-name">Health & Wellness</div>
+                <div class="solver-status">Weight, Vet Visits, Meds</div>
+            </div>
+        </div>
+
+        <!-- Vet Report Generator (if you have this) -->
+        <div class="solver-item" onclick="window.location.href='vet-report.html'">
+            <div class="solver-icon">📄</div>
+            <div class="solver-info">
+                <div class="solver-name">Vet Report Generator</div>
+                <div class="solver-status">Export Health Summary</div>
+            </div>
+        </div>
+
+        <!-- Bookmarks/Favorites (when you build it) -->
+        <div class="solver-item" onclick="window.location.href='bookmarks.html'">
+            <div class="solver-icon">🔖</div>
+            <div class="solver-info">
+                <div class="solver-name">Bookmarks</div>
+                <div class="solver-status">Saved Guides & Tips</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='room-setup-advisor.html'">
+            <div class="solver-icon">🏠</div>
+            <div class="solver-info">
+                <div class="solver-name">Room Setup Advisor</div>
+                <div class="solver-status">Optimize your home</div>
+            </div>
+        </div>
+
+        <!-- Community Feed (when you build it) -->
+        <div class="solver-item" onclick="window.location.href='community.html'">
+            <div class="solver-icon">👥</div>
+            <div class="solver-info">
+                <div class="solver-name">Community</div>
+                <div class="solver-status">Photos & Success Stories</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='ask-the-expert.html'">
+            <div class="solver-icon">👨‍⚕️</div>
+            <div class="solver-info">
+                <div class="solver-name">Ask the Expert</div>
+                <div class="solver-status">Premium Q&A Service</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='multi-cat-compatibility.html'">
+            <div class="solver-icon">🐈🐈‍⬛🐈</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Compatibility</div>
+                <div class="solver-status">Should I get a 2nd cat?</div>
+            </div>
+        </div>
+
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Quick Actions
+            </div>
+        </div>
+
+        <div class="bookmark-action" id="sidebarBookmarkBtn" onclick="toggleSidebarBookmark()">
+            <div class="bookmark-icon">🔖</div>
+            <div class="bookmark-text">
+                <div class="bookmark-title" id="bookmarkBtnTitle">Bookmark This Page</div>
+                <div class="bookmark-subtitle" id="bookmarkBtnSubtitle">Save for quick access</div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    <!-- END KNOWLEDGE LIBRARY SECTION -->
+
+        <!-- TOOLS & FEATURES SECTION (NO COLLAPSE NEEDED) -->
+        <div style="padding: 12px 16px; margin-top: 0; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Features & Tools
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="solver-item" onclick="window.location.href='profile.html'">
+            <div class="solver-icon">🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Profile</div>
+                <div class="solver-status">Manage Your Cat(s)</div>
+            </div>
+        </div>
+
+        <!-- Health & Wellness Tracker -->
+        <div class="solver-item" onclick="window.location.href='health-wellness-tracker.html'">
+            <div class="solver-icon">❤️</div>
+            <div class="solver-info">
+                <div class="solver-name">Health & Wellness</div>
+                <div class="solver-status">Weight, Vet Visits, Meds</div>
+            </div>
+        </div>
+
+        <!-- Vet Report Generator -->
+        <div class="solver-item" onclick="window.location.href='vet-report.html'">
+            <div class="solver-icon">📄</div>
+            <div class="solver-info">
+                <div class="solver-name">Vet Report Generator</div>
+                <div class="solver-status">Export Health Summary</div>
+            </div>
+        </div>
+
+        <!-- Bookmarks/Favorites -->
+        <div class="solver-item" onclick="window.location.href='bookmarks.html'">
+            <div class="solver-icon">🔖</div>
+            <div class="solver-info">
+                <div class="solver-name">Bookmarks</div>
+                <div class="solver-status">Saved Guides & Tips</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='room-setup-advisor.html'">
+            <div class="solver-icon">🏠</div>
+            <div class="solver-info">
+                <div class="solver-name">Room Setup Advisor</div>
+                <div class="solver-status">Optimize your home</div>
+            </div>
+        </div>
+
+        <!-- Community Feed -->
+        <div class="solver-item" onclick="window.location.href='community.html'">
+            <div class="solver-icon">👥</div>
+            <div class="solver-info">
+                <div class="solver-name">Community</div>
+                <div class="solver-status">Photos & Success Stories</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='ask-the-expert.html'">
+            <div class="solver-icon">👨‍⚕️</div>
+            <div class="solver-info">
+                <div class="solver-name">Ask the Expert</div>
+                <div class="solver-status">Premium Q&A Service</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='multi-cat-compatibility.html'">
+            <div class="solver-icon">🐈🐈‍⬛🐈</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Compatibility</div>
+                <div class="solver-status">Should I get a 2nd cat?</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Quick Actions
+            </div>
+        </div>
+
+        <div class="bookmark-action" id="sidebarBookmarkBtn" onclick="toggleSidebarBookmark()">
+            <div class="bookmark-icon">🔖</div>
+            <div class="bookmark-text">
+                <div class="bookmark-title" id="bookmarkBtnTitle">Bookmark This Page</div>
+                <div class="bookmark-subtitle" id="bookmarkBtnSubtitle">Save for quick access</div>
+            </div>
+        </div>
+
+        <div class="menu-footer">
+            <p class="roadmap-text">🗺️ Building a comprehensive cat care ecosystem</p>
+        </div>
+    </div>
+</div>
+<!-- END SIDEBAR -->
+
+        
+    
+
+    <!-- Menu Overlay (NEW) -->
+    <div class="menu-overlay" id="menuOverlay" onclick="app.closeMenu()"></div>
+
+    <!-- Search Modal (NEW) -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon-input" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search problem solvers..." 
+                        oninput="app.searchSolvers(this.value)"
+                        autocomplete="off"
+                    >
+                </div>
+                <button class="search-close" onclick="app.closeSearch()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="search-results" id="searchResults">
+                <!-- Initial state -->
+                <div class="search-empty">
+                    <div class="search-empty-icon">🔍</div>
+                    <p>Search for cat problems like "vomiting", "scratching", or "sleep"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Landing Screen -->
+        <div class="screen active" id="landingScreen">
+            <div class="landing-content">
+                <div class="brand-logo">Catalyst</div>
+                <p class="tagline">Smart solutions for cat litter problems</p>
+                
+                <div class="hero-icon" onclick="app.startAssessment()">
+                    🏠
+                </div>
+                
+                <p class="cta-text">Let's solve this together</p>
+                <p class="sub-text">Answer a few quick questions to get a personalized solution</p>
+            </div>
+        </div>
+
+        <!-- Quiz Screen (Question 1) -->
+        <div class="screen" id="assessmentScreen">
+            <div class="question-header">
+                <span class="question-icon" id="questionIcon">🚨</span>
+                <h2 class="question-title" id="questionTitle">Is your cat showing any of these urgent signs?</h2>
+                <p class="question-subtitle" id="questionSubtitle">These symptoms require immediate veterinary attention</p>
+            </div>
+            <div class="answers" id="answersContainer">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Emergency Vet Screen -->
+        <div class="screen" id="emergencyScreen">
+            <div class="card emergency-top-card">
+                <div class="emergency-header">
+                    <div class="emergency-icon-circle">🚨</div>
+                    <h2 class="emergency-title">Immediate Veterinary Care Needed</h2>
+                    <p class="emergency-subtitle">Your cat's symptoms require urgent medical attention. Please act quickly.</p>
+                </div>
+            </div>
+
+            <!-- 24/7 Hotlines -->
+            <div class="card">
+                <div class="section-title">📞 24/7 Emergency Hotlines</div>
+                <a href="tel:8557647661" class="emergency-phone-link">
+                    <div class="emergency-phone-card">
+                        <div class="emergency-phone-icon">🐾</div>
+                        <div class="emergency-phone-info">
+                            <div class="emergency-phone-name">Pet Poison Helpline</div>
+                            <div class="emergency-phone-number">(855) 764-7661</div>
+                        </div>
+                        <div class="emergency-phone-tap">Tap to Call</div>
+                    </div>
+                </a>
+                <a href="tel:8884264711" class="emergency-phone-link">
+                    <div class="emergency-phone-card">
+                        <div class="emergency-phone-icon">🏥</div>
+                        <div class="emergency-phone-info">
+                            <div class="emergency-phone-name">ASPCA Poison Control</div>
+                            <div class="emergency-phone-number">(888) 426-4711</div>
+                        </div>
+                        <div class="emergency-phone-tap">Tap to Call</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Find Vet Near Me -->
+            <div class="card">
+                <div class="section-title">📍 Find Emergency Vet</div>
+                <p style="font-size: 14px; color: var(--gray-600); margin-bottom: var(--space-4);">
+                    Locate the nearest 24/7 emergency veterinarian in your area.
+                </p>
+                <button class="btn btn-primary" onclick="app.findNearbyVets()">
+                    📍 Find Vets Near Me
+                </button>
+            </div>
+
+            <!-- Warning Signs -->
+            <div class="card">
+                <div class="section-title">⚠️ Critical Warning Signs</div>
+                <p style="font-size: 14px; color: var(--gray-600); margin-bottom: var(--space-4);">
+                    If your cat shows ANY of these, go to an emergency vet immediately — do not wait:
+                </p>
+                <div class="warning-sign-item">
+                    <div class="warning-sign-dot"></div>
+                    <span>Blood in urine or stool</span>
+                </div>
+                <div class="warning-sign-item">
+                    <div class="warning-sign-dot"></div>
+                    <span>Straining without producing anything</span>
+                </div>
+                <div class="warning-sign-item">
+                    <div class="warning-sign-dot"></div>
+                    <span>Not eating or drinking for 24+ hours</span>
+                </div>
+                <div class="warning-sign-item">
+                    <div class="warning-sign-dot"></div>
+                    <span>Extreme lethargy or hiding</span>
+                </div>
+                <div class="warning-sign-item">
+                    <div class="warning-sign-dot"></div>
+                    <span>Difficulty breathing or open-mouth breathing</span>
+                </div>
+                <div class="warning-sign-item">
+                    <div class="warning-sign-dot"></div>
+                    <span>Vomiting or diarrhea that won't stop</span>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="card">
+                <div class="emergency-disclaimer">
+                    <div class="emergency-disclaimer-icon">📜</div>
+                    <p>
+                        <strong>Disclaimer:</strong> Catalyst is not a substitute for professional veterinary care. 
+                        This information is for guidance only. If your cat is in distress, please contact a 
+                        licensed veterinarian or emergency animal hospital immediately. We are not liable for 
+                        any decisions made based on this information.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <button class="btn btn-secondary" onclick="app.goBack()">
+                ← Back to Assessment
+            </button>
+        </div>
+
+        <!-- Assessment Complete -->
+   <div class="screen" id="assessmentCompleteScreen">
+       <h1 class="brand">Catalyst</h1>
+       
+       <div class="card unlock-card">
+           <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+           <h2 style="margin-bottom: 1rem; font-size: 1.8rem;">Your personalized solution is ready!</h2>
+           <div class="archetype-badge" id="archetypeBadge">Understanding Seeker</div>
+           
+           <p style="margin-bottom: 2rem; color: var(--text-secondary); line-height: 1.6;">
+               Based on your assessment, we've created a complete step-by-step solution 
+               tailored to your situation and problem-solving style.
+           </p>
+           
+           <div style="background: var(--primary-bg); border-radius: 12px; padding: 1rem; margin-bottom: 2rem; text-align: left;">
+               <div style="font-weight: 600; margin-bottom: 0.5rem;">What you get:</div>
+               <ul style="margin-left: 1rem; color: var(--text-secondary);">
+                   <li>Complete personalized implementation guide</li>
+                   <li>Progress tracking dashboard</li>
+                   <li>Check-in reminders and milestone tracking</li>
+                   <li>Backup solutions if primary doesn't work</li>
+                   <li>Cat profile storage and management</li>
+               </ul>
+           </div>
+           
+           <button class="btn btn-premium" onclick="app.showPayment()">
+               Unlock Complete Solution - $2.99
+           </button>
+           
+           <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 1rem;">
+               One-time purchase • No subscription • Instant access
+           </p>
+       </div>
+       
+       <button class="btn btn-secondary" onclick="app.showFreeSolution()">
+           Continue with Basic Solution (Free)
+       </button>
+   </div>
+
+   <!-- Payment Screen -->
+   <div class="screen" id="paymentScreen">
+       <h1 class="brand">Catalyst</h1>
+       
+       <div class="card">
+           <h2 style="margin-bottom: 1.5rem; text-align: center;">Complete Your Purchase</h2>
+           
+           <div class="form-group">
+               <label class="form-label" for="email">Email Address</label>
+               <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+           </div>
+           
+           <div class="form-group">
+               <label class="form-label" for="password">Create Password</label>
+               <div class="password-input-wrapper">
+                   <input type="password" id="password" class="form-input" placeholder="Choose a secure password" required oninput="app.validatePasswordLive()">
+                   <button class="password-toggle-btn" onclick="app.togglePasswordVisibility()" aria-label="Toggle password visibility">
+                       <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                           <circle cx="12" cy="12" r="3"></circle>
+                       </svg>
+                   </button>
+               </div>
+               <!-- Password Rules Checklist -->
+               <div class="password-rules" id="passwordRules">
+                   <div class="password-rule" id="ruleLengthCheck">
+                       <span class="rule-icon">○</span>
+                       <span>At least 8 characters</span>
+                   </div>
+                   <div class="password-rule" id="ruleUpperCheck">
+                       <span class="rule-icon">○</span>
+                       <span>One uppercase letter (A-Z)</span>
+                   </div>
+                   <div class="password-rule" id="ruleLowerCheck">
+                       <span class="rule-icon">○</span>
+                       <span>One lowercase letter (a-z)</span>
+                   </div>
+                   <div class="password-rule" id="ruleNumberCheck">
+                       <span class="rule-icon">○</span>
+                       <span>One number (0-9)</span>
+                   </div>
+                   <div class="password-rule" id="ruleSpecialCheck">
+                       <span class="rule-icon">○</span>
+                       <span>One special character (!@#$%^&*)</span>
+                   </div>
+               </div>
+           </div>
+           
+           <div class="form-group">
+               <label class="form-label" for="catName">Your Cat's Name (Optional)</label>
+               <input type="text" id="catName" class="form-input" placeholder="What's your cat's name?">
+           </div>
+
+            <button class="btn btn-premium" onclick="app.processPayment()">
+               Complete Purchase - $2.99
+           </button>
+           
+           <button class="btn btn-secondary" onclick="app.showScreen('assessmentCompleteScreen')">
+               ← Back
+           </button>
+           
+           <div style="text-align: center; margin-top: var(--space-4);">
+               <p style="font-size: 14px; color: var(--gray-600);">
+                   Already have an account? 
+                   <a href="#" class="login-link" onclick="app.showLogin(); return false;">
+                       Sign in
+                   </a>
+               </p>
+           </div>
+       </div>
+   </div>
+
+   <!-- Login Screen (NEW) -->
+   <div class="screen" id="loginScreen">
+       <h1 class="brand">Catalyst</h1>
+       
+       <div class="card">
+           <h2 style="margin-bottom: var(--space-2); text-align: center;">Welcome Back</h2>
+           <p style="text-align: center; color: var(--gray-600); margin-bottom: var(--space-6);">
+               Sign in to access your personalized solutions
+           </p>
+           
+           <div class="form-group">
+               <label class="form-label" for="loginEmail">Email Address</label>
+               <input type="email" id="loginEmail" class="form-input" placeholder="your@email.com" required>
+           </div>
+           
+           <div class="form-group">
+               <label class="form-label" for="loginPassword">Password</label>
+               <div class="password-input-wrapper">
+                   <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                   <button class="password-toggle-btn" onclick="app.toggleLoginPasswordVisibility()" aria-label="Toggle password visibility">
+                       <svg id="loginEyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                           <circle cx="12" cy="12" r="3"></circle>
+                       </svg>
+                   </button>
+               </div>
+               <div style="text-align: right; margin-top: var(--space-2);">
+                   <a href="#" class="forgot-password-link" onclick="app.showForgotPassword(); return false;">
+                       Forgot password?
+                   </a>
+               </div>
+           </div>
+           
+           <button class="btn btn-primary" onclick="app.processLogin()">
+               Sign In
+           </button>
+           
+           <button class="btn btn-secondary" onclick="app.showScreen('landingScreen')">
+               ← Back
+           </button>
+       </div>
+   </div>
+
+   <!-- Forgot Password Screen (NEW) -->
+   <div class="screen" id="forgotPasswordScreen">
+       <h1 class="brand">Catalyst</h1>
+       
+       <div class="card">
+           <div style="text-align: center; margin-bottom: var(--space-6);">
+               <div style="font-size: 48px; margin-bottom: var(--space-3);">🔑</div>
+               <h2 style="margin-bottom: var(--space-2);">Reset Password</h2>
+               <p style="color: var(--gray-600);">
+                   Enter your email and we'll send you a reset link
+               </p>
+           </div>
+           
+           <div class="form-group">
+               <label class="form-label" for="resetEmail">Email Address</label>
+               <input type="email" id="resetEmail" class="form-input" placeholder="your@email.com" required>
+           </div>
+           
+           <button class="btn btn-primary" onclick="app.sendPasswordReset()">
+               Send Reset Link
+           </button>
+           
+           <button class="btn btn-secondary" onclick="app.showLogin()">
+               ← Back to Login
+           </button>
+       </div>
+   </div>
+
+   <!-- Reset Password Confirmation Screen (NEW) -->
+   <div class="screen" id="resetSentScreen">
+       <h1 class="brand">Catalyst</h1>
+       
+       <div class="card">
+           <div style="text-align: center;">
+               <div style="font-size: 64px; margin-bottom: var(--space-4);">✉️</div>
+               <h2 style="margin-bottom: var(--space-2);">Check Your Email</h2>
+               <p style="color: var(--gray-600); margin-bottom: var(--space-6);">
+                   We've sent a password reset link to <strong id="resetEmailDisplay"></strong>
+               </p>
+               <p style="font-size: 14px; color: var(--gray-500); margin-bottom: var(--space-6);">
+                   Didn't receive it? Check your spam folder or try again in a few minutes.
+               </p>
+               
+               <button class="btn btn-primary" onclick="app.showLogin()">
+                   Back to Login
+               </button>
+           </div>
+       </div>
+   </div>
+
+   <!-- Personalized Solution Screen -->
+   <div class="screen" id="solutionScreen">
+       <h1 class="brand" style="text-align: center;">Catalyst</h1>
+       
+       <div class="card">
+           <div style="text-align: center; margin-bottom: 2rem;">
+               <div class="archetype-badge" id="solutionArchetype">Understanding Seeker</div>
+               <h2 style="margin-bottom: 0.5rem;" id="solutionTitle">Your Personalized Solution</h2>
+               <p style="color: var(--text-secondary);" id="solutionSubtitle">Tailored to your cat's specific needs</p>
+           </div>
+           
+           <div class="solution-content" id="solutionContent">
+               <!-- Dynamic content -->
+           </div>
+           
+           <div style="text-align: center; margin-top: 2rem;">
+               <button class="btn btn-primary" onclick="app.showDashboard()">
+                   📊 Track Progress
+               </button>
+           </div>
+       </div>
+   </div>
+
+        <!-- My Solution Screen (NEW) -->
+        <div class="screen" id="mySolutionScreen">
+            <div class="solution-header">
+                <div class="archetype-badge" id="mySolutionArchetype">Understanding Seeker</div>
+                <h1 id="mySolutionTitle">Your Personalized Solution</h1>
+                <p id="mySolutionSubtitle" style="color: var(--gray-600); margin-bottom: var(--space-6);">
+                    Tailored to your cat's specific needs
+                </p>
+            </div>
+
+            <!-- Solution Tabs -->
+            <div class="solution-tabs">
+                <button class="solution-tab active" id="primaryTab" onclick="app.switchSolutionTab('primary')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Primary Solution
+                </button>
+                <button class="solution-tab" id="backupTab" onclick="app.switchSolutionTab('backup')" style="display: none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"></path>
+                    </svg>
+                    Backup Solution
+                </button>
+            </div>
+
+            <!-- Primary Solution Content -->
+            <div class="solution-tab-content active" id="primarySolutionContent">
+                <div class="card">
+                    <div id="primarySolutionText">
+                        <!-- Content will be injected by JavaScript -->
+                        <p style="text-align: center; color: var(--gray-500); padding: var(--space-8);">
+                            Complete an assessment to receive your personalized solution.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="solution-actions">
+                    <button class="btn btn-secondary" onclick="app.printSolution()">
+                        🖨️ Print Solution
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.emailSolution()">
+                        📧 Email to Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- Backup Solution Content -->
+            <div class="solution-tab-content" id="backupSolutionContent">
+                <div class="card">
+                    <div class="backup-info-box">
+                        <h3>🔄 When to Use Backup Solution</h3>
+                        <p>If you've followed the primary solution for 7-10 days without significant improvement, the backup solution offers alternative approaches that may work better for your specific situation.</p>
+                    </div>
+                    
+                    <div id="backupSolutionText">
+                        <!-- Backup content will be extracted from solution -->
+                        <p style="text-align: center; color: var(--gray-500); padding: var(--space-8);">
+                            Backup solution will appear here after 7+ days if primary solution needs adjustment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Free Solution Screen -->
+        <div class="screen" id="freeSolutionScreen">
+            <div class="card">
+                <div style="text-align: center; margin-bottom: var(--space-6);">
+                    <div class="archetype-badge">Quick Tips</div>
+                    <h2 style="margin-bottom: var(--space-2);">Here's what we recommend</h2>
+                    <p style="color: var(--gray-600);">General guidance based on your situation</p>
+                </div>
+
+                <div class="section-title">🎯 General Steps</div>
+                <p style="margin-bottom: var(--space-4);"><strong>1. Clean thoroughly:</strong> Use enzyme cleaner on all accident areas</p>
+                <p style="margin-bottom: var(--space-4);"><strong>2. Try different litter:</strong> Switch to unscented, clumping clay litter</p>
+                <p style="margin-bottom: var(--space-4);"><strong>3. Add more boxes:</strong> One per cat plus one extra</p>
+                <p style="margin-bottom: var(--space-4);"><strong>4. Check with vet:</strong> Rule out medical issues</p>
+
+                <div class="premium-box">
+                    <p class="premium-title">Want a personalized solution?</p>
+                    <p class="premium-text">Get specific steps tailored to your cat's behavior and your situation for just $2.99</p>
+                </div>
+
+                <button class="btn btn-premium" onclick="app.showPayment()">
+                    Upgrade to Personalized Solution
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div class="screen" id="dashboardScreen">
+            <div class="card">
+                <h2 style="margin-bottom: var(--space-6); text-align: center;">Progress Dashboard</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="daysActive">0</div>
+                        <div class="stat-label">Days Active</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="checkInsCount">0</div>
+                        <div class="stat-label">Check-ins</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="trendStatus" style="font-size: 16px; color: var(--gray-500);">Just Started</div>
+                        <div class="stat-label">Trend</div>
+                    </div>
+                </div>
+
+                <div style="background: var(--primary-bg); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-6); border: 2px solid var(--primary-light);">
+                    <h3 style="margin-bottom: var(--space-4); color: var(--gray-900);">Timeline</h3>
+                    <div id="timelineContainer">
+                        <div class="timeline-empty">
+                            <p style="text-align: center; color: var(--gray-500); padding: var(--space-4);">
+                                No check-ins yet. Complete your first daily check-in below!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="app.showCheckIn()">
+                    📋 Daily Check-in
+                </button>
+                
+                <!-- Backup Solution Alert (hidden by default) -->
+                <div id="backupSolutionAlert" style="display: none; margin-top: var(--space-4);">
+                    <div style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: white; padding: var(--space-4); border-radius: var(--radius-md); text-align: center;">
+                        <div style="font-size: 24px; margin-bottom: var(--space-2);">🔄</div>
+                        <h3 style="margin-bottom: var(--space-2);">Time for Backup Solution</h3>
+                        <p style="margin-bottom: var(--space-3); font-size: 14px;">We've noticed the primary solution hasn't fully resolved the issue yet. We have a backup approach ready.</p>
+                        <button class="btn" style="background: white; color: #D97706; border: none;" onclick="app.viewBackupSolution()">
+                            View Backup Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cat Profile Screen (NEW) -->
+        <div class="screen" id="catProfileScreen">
+            <div class="profile-header">
+                <div class="cat-avatar-container">
+                    <div class="cat-avatar-selector" onclick="app.showAvatarPicker()">
+                        <img id="catAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23C0A0E5'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='white'%3E🐱%3C/text%3E%3C/svg%3E" alt="Cat Avatar">
+                        <div class="avatar-edit">✏️</div>
+                    </div>
+                    <h2 id="catProfileName">Your Cat</h2>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="section-title">📋 Basic Information</div>
+                <div class="profile-field">
+                    <label>Name</label>
+                    <span id="profileCatName">Your Cat</span>
+                </div>
+                <div class="profile-field">
+                    <label>Age</label>
+                    <span id="profileAge">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Personality</label>
+                    <span id="profilePersonality">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Spayed/Neutered</label>
+                    <span id="profileSpayed">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Litter Box Type</label>
+                    <span id="profileBoxType">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Problem Started</label>
+                    <span id="profileProblemStart">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Other Pets</label>
+                    <span id="profileOtherPets">Not set</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🏠 Living Situation (Optional)</div>
+                <select class="form-input" id="livingSituation" onchange="app.updateCatProfile()">
+                    <option value="">Select...</option>
+                    <option value="bedroom_only">Bedroom Only</option>
+                    <option value="one_story">One-Story House/Apartment</option>
+                    <option value="two_story">Two-Story House</option>
+                    <option value="multi_level">Multi-Level (3+ floors)</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <div class="section-title">⚠️ Stress Triggers (Optional)</div>
+                <p style="font-size: 14px; color: var(--gray-600); margin-bottom: 1rem;">Select all that apply:</p>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="unknown_cats" onchange="app.updateStressTriggers()">
+                        <span>Unknown Cats Outside</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="new_guests" onchange="app.updateStressTriggers()">
+                        <span>New Guests/Visitors</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="loud_noises" onchange="app.updateStressTriggers()">
+                        <span>Loud Noises (vacuum, fireworks)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="schedule_changes" onchange="app.updateStressTriggers()">
+                        <span>Schedule Changes</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="moving_furniture" onchange="app.updateStressTriggers()">
+                        <span>Moving Furniture/Redecorating</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="car_rides" onchange="app.updateStressTriggers()">
+                        <span>Car Rides/Vet Visits</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🩺 Vet Information</div>
+                <button class="btn btn-secondary" onclick="app.exportVetReport()">
+                    📄 Export Vet Report (PDF)
+                </button>
+                <p style="font-size: 14px; color: var(--gray-500); margin-top: 0.5rem;">
+                    Generate a detailed summary to bring to your veterinarian
+                </p>
+            </div>
+
+            <!-- Multiple Cats Section (only for paid users) -->
+            <div class="card" id="multipleCatsSection" style="display: none;">
+                <div class="section-title">🐱 Your Cats</div>
+                <div id="catsList">
+                    <!-- Dynamic cat cards will go here -->
+                </div>
+                <button class="btn btn-secondary" onclick="app.addNewCat()">
+                    + Add Another Cat
+                </button>
+            </div>
+        </div>
+
+        <!-- Avatar Picker Modal (NEW) -->
+        <div class="avatar-modal" id="avatarModal">
+            <div class="avatar-modal-content">
+                <div class="avatar-modal-header">
+                    <h3>Choose Avatar</h3>
+                    <button class="close-modal" onclick="app.closeAvatarPicker()">×</button>
+                </div>
+                <div class="avatar-grid" id="avatarGrid">
+                    <!-- Avatars will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Check-in Screen -->
+        <div class="screen" id="checkinScreen">
+            <div class="card">
+                <!-- Already Checked In Today Message (hidden by default) -->
+                <div id="alreadyCheckedIn" style="display: none;">
+                    <div style="text-align: center; padding: var(--space-8);">
+                        <div style="font-size: 64px; margin-bottom: var(--space-4);">✅</div>
+                        <h2 style="margin-bottom: var(--space-2);">You've Already Checked In Today!</h2>
+                        <p style="color: var(--gray-600); margin-bottom: var(--space-6);">Come back tomorrow to log your next update.</p>
+                        <button class="btn btn-secondary" onclick="app.showDashboard()">
+                            Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Regular Check-in Form -->
+                <div id="checkInForm">
+                    <div style="text-align: center; margin-bottom: var(--space-6);">
+                        <div style="font-size: 48px; margin-bottom: var(--space-3);">📋</div>
+                        <h2 style="margin-bottom: var(--space-2);"><span id="checkInDayNumber">Day 1</span> Check-in</h2>
+                        <p style="color: var(--gray-600);">How is your cat responding to the solution?</p>
+                    </div>
+
+                    <h3 style="margin-bottom: var(--space-4);">Is your cat using the litter box more consistently?</h3>
+
+                    <button class="answer-option" onclick="app.selectImprovement('yes', event)">
+                        <div style="font-weight: 600; margin-bottom: 4px;">✅ Yes, much better!</div>
+                        <div style="font-size: 14px; color: var(--gray-500);">Significant improvement in litter box usage</div>
+                    </button>
+
+                    <button class="answer-option" onclick="app.selectImprovement('somewhat', event)">
+                        <div style="font-weight: 600; margin-bottom: 4px;">📈 Some improvement</div>
+                        <div style="font-size: 14px; color: var(--gray-500);">Better than before, but not completely resolved</div>
+                    </button>
+
+                    <button class="answer-option" onclick="app.selectImprovement('no', event)">
+                        <div style="font-weight: 600; margin-bottom: 4px;">❌ No change</div>
+                        <div style="font-size: 14px; color: var(--gray-500);">About the same as when we started</div>
+                    </button>
+
+                    <div style="margin: var(--space-6) 0;">
+                        <label class="form-label">Any notes about what's working or not working? (Optional)</label>
+                        <textarea 
+                        class="form-input"
+                        style="height: 80px; resize: vertical;" 
+                        placeholder="Share any observations or challenges..." 
+                        id="checkinNotes">
+                        </textarea>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="app.submitCheckIn()" id="submitCheckinBtn" disabled>
+                        Submit Check-in
+                    </button>
+                </div>
+            </div>
+        </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" id="bottomNav">
+        <div class="nav-container">
+            <a class="nav-item" href="dashboard.html">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Dashboard</div>
+            </a>
+            <a class="nav-item" href="my-solutions.html">
+                <div class="nav-icon">📋</div>
+                <div class="nav-label">My Solutions</div>
+            </a>
+            <a class="nav-item" href="library.html">
+                <div class="nav-icon">📚</div>
+                <div class="nav-label">Library</div>
+            </a>
+            <a class="nav-item" href="community.html">
+                <div class="nav-icon">👥</div>
+                <div class="nav-label">Community</div>
+            </a>
+            <a class="nav-item" href="profile.html">
+                <div class="nav-icon">🐱</div>
+                <div class="nav-label">Profile</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+// ══════════════════════════════════════════════════════════════
+// SIDEBAR COLLAPSIBLE SECTIONS
+// ══════════════════════════════════════════════════════════════
+
+function toggleSection(sectionId) {
+    const content = document.getElementById(sectionId + 'Content');
+    const header = event.currentTarget;
+    
+    if (content.classList.contains('collapsed')) {
+        // Expand
+        content.classList.remove('collapsed');
+        header.classList.remove('collapsed');
+    } else {
+        // Collapse
+        content.classList.add('collapsed');
+        header.classList.add('collapsed');
+    }
+}
+
+// ══════════════════════════════════════════════════════════════
+// SIDEBAR BOOKMARK FUNCTIONALITY
+// ══════════════════════════════════════════════════════════════
+
+// Database of all your pages (update this as you add more content)
+const PAGE_DATABASE = {
+    // SOLVERS
+    'index.html': { name: 'Litter Box Best Practices', type: 'Solver', category: 'solver', icon: '🚽' },
+    'solvers/scratching/index.html': { name: 'Furniture Scratching', type: 'Solver', category: 'solver', icon: '🛋️' },
+    'solvers/aggression/index.html': { name: 'Aggression & Biting', type: 'Solver', category: 'solver', icon: '😾' },
+    'solvers/excessive-vocalization/index.html': { name: 'Excessive Vocalization', type: 'Solver', category: 'solver', icon: '🔊' },
+    'solvers/sleep-disruption/index.html': { name: 'Sleep Disruption', type: 'Solver', category: 'solver', icon: '😴' },
+    'solvers/anxiety/index.html': { name: 'Anxiety & Stress', type: 'Solver', category: 'solver', icon: '😰' },
+    
+    // CARERS (GUIDES)
+    'carers/training-basics.html': { name: 'Training Basics', type: 'Guide', category: 'guide', icon: '🎓' },
+    'carers/medication-administration.html': { name: 'Medication Administration', type: 'Guide', category: 'guide', icon: '💊' },
+    'carers/common-illnesses.html': { name: 'Common Illnesses', type: 'Guide', category: 'guide', icon: '🩺' },
+    'carers/end-of-life-care.html': { name: 'End-of-Life Care', type: 'Guide', category: 'guide', icon: '💔' },
+    'carers/multi-pet-intro.html': { name: 'Multi-Pet Introduction', type: 'Guide', category: 'guide', icon: '🐱🐶' },
+    'carers/travel-boarding.html': { name: 'Travel & Boarding', type: 'Guide', category: 'guide', icon: '✈️' },
+    'carers/cat-communication.html': { name: 'Cat Communication', type: 'Guide', category: 'guide', icon: '💬' },
+    'carers/cat-behavior-psychology.html': { name: 'Cat Behavior Psychology', type: 'Guide', category: 'guide', icon: '🧠' },
+    'carers/special-diets.html': { name: 'Special Diets', type: 'Guide', category: 'guide', icon: '🥘' },
+    'carers/emergency-preparedness.html': { name: 'Emergency Preparedness', type: 'Guide', category: 'guide', icon: '🆘' },
+    'carers/cat-sleep-patterns.html': { name: 'Cat Sleep Patterns', type: 'Guide', category: 'guide', icon: '😴' },
+    
+    // FEATURES
+    'health.html': { name: 'Health & Wellness Tracker', type: 'Feature', category: 'feature', icon: '❤️' },
+    'profile.html': { name: 'Cat Profile', type: 'Feature', category: 'feature', icon: '🐱' },
+    'vet-report.html': { name: 'Vet Report Generator', type: 'Feature', category: 'feature', icon: '📄' },
+    'dashboard.html': { name: 'Dashboard', type: 'Feature', category: 'feature', icon: '📊' },
+    'search.html': { name: 'Search', type: 'Feature', category: 'feature', icon: '🔍' }
+};
+
+// Get current page info
+function getCurrentPageInfo() {
+    const path = window.location.pathname;
+    
+    // Extract relative path (remove leading slashes and domain)
+    let relativePath = path;
+    if (relativePath.startsWith('/')) {
+        relativePath = relativePath.substring(1);
+    }
+    
+    // Try exact match first
+    if (PAGE_DATABASE[relativePath]) {
+        return { ...PAGE_DATABASE[relativePath], href: relativePath };
+    }
+    
+    // Try matching just the filename
+    const filename = path.split('/').pop();
+    for (const [key, value] of Object.entries(PAGE_DATABASE)) {
+        if (key.endsWith(filename)) {
+            return { ...value, href: key };
+        }
+    }
+    
+    // Fallback: try to detect from page title
+    const title = document.title;
+    for (const [key, value] of Object.entries(PAGE_DATABASE)) {
+        if (title.includes(value.name)) {
+            return { ...value, href: key };
+        }
+    }
+    
+    return null;
+}
+
+// Load bookmarks from localStorage
+function loadBookmarks() {
+    return JSON.parse(localStorage.getItem('catalyst_bookmarks') || '[]');
+}
+
+// Save bookmarks to localStorage
+function saveBookmarks(bookmarks) {
+    localStorage.setItem('catalyst_bookmarks', JSON.stringify(bookmarks));
+}
+
+// Check if current page is bookmarked
+function isCurrentPageBookmarked() {
+    const pageInfo = getCurrentPageInfo();
+    if (!pageInfo) return false;
+    
+    const bookmarks = loadBookmarks();
+    return bookmarks.some(b => b.href === pageInfo.href);
+}
+
+// Toggle bookmark for current page
+function toggleSidebarBookmark() {
+    const pageInfo = getCurrentPageInfo();
+    
+    if (!pageInfo) {
+        showToast('❌ Cannot bookmark this page');
+        return;
+    }
+    
+    const bookmarks = loadBookmarks();
+    const btn = document.getElementById('sidebarBookmarkBtn');
+    const title = document.getElementById('bookmarkBtnTitle');
+    const subtitle = document.getElementById('bookmarkBtnSubtitle');
+    
+    const isBookmarked = bookmarks.some(b => b.href === pageInfo.href);
+    
+    if (isBookmarked) {
+        // Remove bookmark
+        const filtered = bookmarks.filter(b => b.href !== pageInfo.href);
+        saveBookmarks(filtered);
+        
+        btn.classList.remove('bookmarked');
+        title.textContent = 'Bookmark This Page';
+        subtitle.textContent = 'Save for quick access';
+        
+        showToast('🗑️ Removed from bookmarks');
+    } else {
+        // Add bookmark
+        const bookmark = {
+            id: 'bookmark_' + Date.now(),
+            ...pageInfo,
+            savedAt: new Date().toISOString()
+        };
+        bookmarks.push(bookmark);
+        saveBookmarks(bookmarks);
+        
+        btn.classList.add('bookmarked');
+        title.textContent = 'Bookmarked!';
+        subtitle.textContent = 'Click to remove';
+        
+        showToast('✅ Saved to bookmarks!');
+    }
+}
+
+// Update bookmark button state on page load
+function updateSidebarBookmarkButton() {
+    const pageInfo = getCurrentPageInfo();
+    const btn = document.getElementById('sidebarBookmarkBtn');
+    const title = document.getElementById('bookmarkBtnTitle');
+    const subtitle = document.getElementById('bookmarkBtnSubtitle');
+    
+    if (!pageInfo) {
+        // Hide bookmark button on non-bookmarkable pages
+        if (btn) btn.style.display = 'none';
+        return;
+    }
+    
+    if (btn) btn.style.display = 'flex';
+    
+    if (isCurrentPageBookmarked()) {
+        btn.classList.add('bookmarked');
+        title.textContent = 'Bookmarked!';
+        subtitle.textContent = 'Click to remove';
+    } else {
+        btn.classList.remove('bookmarked');
+        title.textContent = 'Bookmark This Page';
+        subtitle.textContent = 'Save for quick access';
+    }
+}
+
+// Show toast notification
+function showToast(message) {
+    // Remove existing toast if any
+    const existingToast = document.getElementById('catalogToast');
+    if (existingToast) {
+        existingToast.remove();
+    }
+    
+    const toast = document.createElement('div');
+    toast.id = 'catalogToast';
+    toast.style.cssText = `
+        position: fixed; 
+        bottom: 100px; 
+        left: 50%; 
+        transform: translateX(-50%);
+        background: #1F2937; 
+        color: white; 
+        padding: 12px 24px;
+        border-radius: 999px; 
+        font-size: 14px; 
+        font-weight: 600;
+        z-index: 10000; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        opacity: 0;
+        transition: opacity 0.3s;
+    `;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    // Fade in
+    setTimeout(() => toast.style.opacity = '1', 10);
+    
+    // Fade out and remove
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, 2700);
+}
+
+// Initialize on page load
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateSidebarBookmarkButton);
+} else {
+    updateSidebarBookmarkButton();
+}
+</script>
+
+    <!-- STEP 1: Load solution databases first -->
+    <script src="js/database/solutions-behavioral.js"></script>
+    <script src="js/database/solutions-environmental.js"></script>
+    <script src="js/database/solutions-age-specific.js"></script>
+
+    <!-- Medical Disclaimer Popup -->
+    <div id="medicalDisclaimer" class="disclaimer-overlay" style="display: none;">
+        <div class="disclaimer-popup">
+            <div class="disclaimer-icon">⚕️</div>
+            <h2 class="disclaimer-title">Medical Disclaimer</h2>
+            <div class="disclaimer-content">
+                <p><strong>Important Notice:</strong> The information provided by Catalyst is for educational and informational purposes only.</p>
+                <p>Catalyst is <strong>not a substitute for professional veterinary advice, diagnosis, or treatment.</strong> Always consult with a qualified veterinarian regarding any questions or concerns about your cat's health and behavior.</p>
+                <p>If your cat is experiencing a medical emergency or showing signs of severe distress, contact your veterinarian or emergency veterinary clinic immediately.</p>
+                <p>By using Catalyst, you acknowledge that you have read and understood this disclaimer.</p>
+            </div>
+            <button id="disclaimerAccept" class="disclaimer-accept-btn">
+                I Understand
+            </button>
+        </div>
+    </div>
+
+    <style>
+        .disclaimer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .disclaimer-popup {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 28px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease-out;
+            border: 3px solid var(--primary);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .disclaimer-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .disclaimer-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .disclaimer-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--gray-700);
+            margin-bottom: 24px;
+        }
+
+        .disclaimer-content p {
+            margin-bottom: 14px;
+        }
+
+        .disclaimer-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .disclaimer-content strong {
+            color: var(--gray-900);
+            font-weight: 600;
+        }
+
+        .disclaimer-accept-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(192, 160, 229, 0.4);
+        }
+
+        .disclaimer-accept-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192, 160, 229, 0.5);
+        }
+
+        .disclaimer-accept-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+
+    <script>
+        // Medical Disclaimer Logic
+        (function() {
+            const DISCLAIMER_KEY = 'catalyst_disclaimer_accepted';
+            const disclaimerOverlay = document.getElementById('medicalDisclaimer');
+            const acceptBtn = document.getElementById('disclaimerAccept');
+
+            function showDisclaimer() {
+                const hasAccepted = localStorage.getItem(DISCLAIMER_KEY);
+                
+                if (!hasAccepted) {
+                    // Show disclaimer 1 second after page load
+                    setTimeout(() => {
+                        disclaimerOverlay.style.display = 'flex';
+                    }, 1000);
+                }
+            }
+
+            function acceptDisclaimer() {
+                localStorage.setItem(DISCLAIMER_KEY, 'true');
+                disclaimerOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    disclaimerOverlay.style.display = 'none';
+                }, 300);
+            }
+
+            acceptBtn.addEventListener('click', acceptDisclaimer);
+            
+            // Show on page load
+            showDisclaimer();
+        })();
+    </script>
+
+    <!-- STEP 2: Combine databases -->
+    <script src="js/database/solutions-index.js"></script>
+
+    <!-- STEP 3: Load decision logic -->
+    <script src="js/decision-tree.js"></script>
+    <script src="js/modifiers.js"></script>
+
+    <!-- STEP 4: Load main app -->
+    <script src="js/app.js"></script>
+</body>
+</html>

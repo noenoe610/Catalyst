@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grooming Guide - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">✂️</div>
+        <h1 class="carer-title">Complete Cat Grooming Guide</h1>
+        <p class="carer-subtitle">Step-by-step instructions for brushing, nail trimming, dental care, and more</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Grooming Frequency Checklist -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📅</span>
+                <h2 class="section-title">Grooming Schedule: What & When</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Different grooming tasks have different frequencies. Use this checklist to stay on track:</p>
+                
+                <div class="key-points">
+                    <h4>✅ Daily (Short-Haired Cats)</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">🪮 Quick brush or pet to check for mats/lumps</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">👀 Eye check (discharge, squinting)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">👂 Ear check (scratching, odor)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>✅ Daily (Long-Haired Cats)</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">🪮 Thorough brushing (10-15 minutes)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">✂️ Check for mats under arms, behind ears, belly</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">🧼 Sanitary trim check (butt area clean)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>✅ Weekly</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">💅 Nail trim (if very active, every 2 weeks)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">🦷 Dental check (breath smell, gum color)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">👂 Ear cleaning (if prone to wax buildup)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>✅ Monthly</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">🛁 Bath (only if truly needed - most cats don't need baths!)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">⚖️ Weight check</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text">🔍 Full body inspection (lumps, skin issues)</span>
+                    </div>
+                </div>
+                
+                <p><em>Source: Dr. Bruce Fogle (Complete Cat Care Manual), Pam Johnson-Bennett (Think Like a Cat)</em></p>
+            </div>
+        </div>
+        
+        <!-- Brushing Guide -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🪮</span>
+                <h2 class="section-title">How to Brush Your Cat</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Regular brushing removes loose fur, prevents hairballs, distributes natural oils, and gives you bonding time. Here's how to do it right:</p>
+                
+                <h4>📋 Step-by-Step Brushing</h4>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Choose the Right Brush</h4>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Coat Type</th>
+                                    <th>Best Brush</th>
+                                    <th>Why</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Short-haired</strong></td>
+                                    <td>Rubber curry brush or soft bristle brush</td>
+                                    <td>Removes loose fur without scratching skin</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Long-haired</strong></td>
+                                    <td>Metal comb + slicker brush</td>
+                                    <td>Gets through undercoat, prevents mats</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hairless (Sphynx)</strong></td>
+                                    <td>Soft cloth or chamois</td>
+                                    <td>Removes oil buildup on skin</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Start with Petting</h4>
+                        <p>Begin with gentle pets along their back and head — areas cats naturally enjoy. This helps them relax before brushing.</p>
+                        <p><strong>Pro tip:</strong> Brush when your cat is already calm (after eating, during nap time).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Brush in the Direction of Fur Growth</h4>
+                        <p><strong>Order:</strong> Head → Back → Sides → Chest → Legs → Tail (if tolerated)</p>
+                        <ul>
+                            <li><strong>Short strokes</strong> following the fur direction</li>
+                            <li><strong>Gentle pressure</strong> — don't press hard into skin</li>
+                            <li><strong>Avoid sensitive areas</strong> initially (belly, paws)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Check for Mats (Long-Haired Cats)</h4>
+                        <p><strong>Common mat locations:</strong> Behind ears, armpits, belly, base of tail</p>
+                        <p><strong>If you find a mat:</strong></p>
+                        <ul>
+                            <li><strong>Small mat:</strong> Gently work it out with a metal comb, starting at the edges</li>
+                            <li><strong>Large/tight mat:</strong> Use mat splitter or scissors (carefully!) — or see a groomer</li>
+                            <li><strong>⚠️ Never pull hard</strong> — mats are close to skin and pulling hurts!</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>End with Praise & Treats</h4>
+                        <p>Finish on a positive note! Give a treat and calm praise. Keep sessions short (5-10 minutes) if your cat is new to brushing.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚫 Stop Immediately If:</h4>
+                    <ul>
+                        <li>Cat becomes aggressive (hissing, biting, ears pinned back)</li>
+                        <li>Tail starts thrashing rapidly</li>
+                        <li>Cat tries to escape or hide</li>
+                    </ul>
+                    <p><strong>Solution:</strong> Try again later. Some cats need gradual desensitization — start with just 1-2 minutes and increase over weeks.</p>
+                </div>
+                
+                <p><em>Source: Pam Johnson-Bennett (Think Like a Cat), ASPCA Grooming Guidelines</em></p>
+            </div>
+        </div>
+        
+        <!-- Nail Trimming Guide -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💅</span>
+                <h2 class="section-title">How to Trim Cat Nails</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Trimming your cat's nails prevents painful overgrowth, reduces furniture damage, and protects you from scratches. Most cats need trims every 1-2 weeks.</p>
+                
+                <h4>📋 Step-by-Step Nail Trimming</h4>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Get the Right Tools</h4>
+                        <p><strong>Cat nail clippers:</strong> Use guillotine-style or scissor-style clippers designed for cats. Human nail clippers can splinter the nail.</p>
+                        <p><strong>Styptic powder:</strong> Keep on hand in case you accidentally cut the quick (blood vessel inside nail).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Choose a Calm Moment</h4>
+                        <p>Trim nails when your cat is sleepy or relaxed — never when they're playful or agitated.</p>
+                        <p><strong>Pro tip:</strong> Some cats tolerate nail trims better while being gently held in a towel (burrito wrap), leaving one paw out at a time.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Expose the Nail</h4>
+                        <p>Gently press the paw pad to extend the claws. You'll see:</p>
+                        <ul>
+                            <li><strong>Clear/white part:</strong> Safe to trim</li>
+                            <li><strong>Pink part (the "quick"):</strong> ⚠️ DO NOT CUT — this contains blood vessels and nerves</li>
+                        </ul>
+                        <p><strong>Rule:</strong> Cut only the sharp, curved tip — leave at least 2mm before the pink quick.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Make the Cut</h4>
+                        <p><strong>Angle:</strong> Cut straight across or at a slight angle (following the natural curve)</p>
+                        <p><strong>One paw at a time:</strong> Don't rush. If your cat gets stressed, do 1-2 nails and finish later.</p>
+                        <p><strong>Don't forget dewclaws!</strong> These are the "thumb" nails on the inside of the front legs — they don't wear down naturally and can grow into the paw pad if ignored.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Reward Immediately</h4>
+                        <p>Give a high-value treat after each paw (or even each nail for anxious cats). Positive association = easier trims over time.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ If You Cut the Quick (Bleeding Nail)</h4>
+                    <p><strong>Don't panic!</strong> It looks scary but it's not life-threatening. Here's what to do:</p>
+                    <ol>
+                        <li>Apply styptic powder or cornstarch to the nail tip</li>
+                        <li>Apply gentle pressure for 1-2 minutes</li>
+                        <li>Bleeding should stop within 5 minutes</li>
+                        <li>Give your cat extra treats and apologize profusely (for bonding, not medical reasons 😊)</li>
+                    </ol>
+                    <p><strong>Prevention:</strong> Cut less next time. When in doubt, trim less — you can always take off more later.</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 Can't Get Your Cat to Cooperate?</h4>
+                    <p><strong>Training method (works for most cats):</strong></p>
+                    <ol>
+                        <li><strong>Day 1-3:</strong> Just touch their paws while giving treats. No clippers.</li>
+                        <li><strong>Day 4-7:</strong> Press paw pads to extend nails. Treat immediately.</li>
+                        <li><strong>Day 8-10:</strong> Bring clippers near (don't cut). Treat.</li>
+                        <li><strong>Day 11+:</strong> Trim ONE nail. Treat like crazy. Gradually increase.</li>
+                    </ol>
+                    <p><strong>Alternative:</strong> Ask your vet or groomer to trim during routine visits. Most do it for $10-15.</p>
+                </div>
+                
+                <p><em>Source: ASPCA, Dr. Marty Becker (Your Cat: The Owner's Manual)</em></p>
+            </div>
+        </div>
+        
+        <!-- Dental Care -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🦷</span>
+                <h2 class="section-title">Dental Care at Home</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Dental disease affects 70% of cats by age 3. Daily brushing (or at least 3x/week) prevents painful gum disease, tooth loss, and infections.</p>
+                
+                <h4>📋 How to Brush Your Cat's Teeth</h4>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Use Cat-Safe Products</h4>
+                        <p><strong>✅ Use:</strong></p>
+                        <ul>
+                            <li>Cat toothpaste (poultry or seafood flavored)</li>
+                            <li>Cat toothbrush (small, soft bristles) OR finger brush</li>
+                        </ul>
+                        <p><strong>🚫 NEVER use human toothpaste</strong> — contains xylitol and fluoride which are toxic to cats!</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Gradual Introduction (Week 1-2)</h4>
+                        <ul>
+                            <li><strong>Days 1-3:</strong> Let cat lick toothpaste off your finger (they usually love the flavor)</li>
+                            <li><strong>Days 4-7:</strong> Rub toothpaste on gums with finger</li>
+                            <li><strong>Days 8-10:</strong> Introduce toothbrush (let them lick paste off it first)</li>
+                            <li><strong>Days 11+:</strong> Start gentle brushing</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Brushing Technique</h4>
+                        <p><strong>Focus on outer surfaces</strong> — plaque builds up along the gum line, especially on back molars.</p>
+                        <ol>
+                            <li>Gently lift lip on one side</li>
+                            <li>Brush in small circular motions at a 45° angle to the gum line</li>
+                            <li>Focus on back teeth (molars) where tartar builds up most</li>
+                            <li>Aim for 30 seconds per side</li>
+                        </ol>
+                        <p><strong>You don't need to brush inner surfaces</strong> — cats' tongues naturally clean the inside.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 If Your Cat Won't Tolerate Brushing</h4>
+                    <p><strong>Alternative options (less effective but better than nothing):</strong></p>
+                    <ul>
+                        <li><strong>Dental treats:</strong> VOHC-approved brands (look for the seal)</li>
+                        <li><strong>Dental water additives:</strong> Added to drinking water, reduces plaque</li>
+                        <li><strong>Dental wipes:</strong> Easier than brushing, wipe along gum line</li>
+                        <li><strong>Raw bones (with vet approval):</strong> Some cats enjoy raw chicken necks (supervise closely)</li>
+                        <li><strong>Dental chew toys:</strong> Rubber toys designed for cats</li>
+                    </ul>
+                    <p><strong>Important:</strong> None of these replace professional dental cleanings. Most cats need vet dental cleaning every 1-3 years.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚨 Signs of Dental Problems — See Vet</h4>
+                    <ul>
+                        <li><strong>Bad breath</strong> (worse than typical "cat breath")</li>
+                        <li><strong>Red, swollen gums</strong> or bleeding when eating</li>
+                        <li><strong>Drooling</strong> or pawing at mouth</li>
+                        <li><strong>Difficulty eating</strong> — drops food, eats on one side only</li>
+                        <li><strong>Yellow/brown tartar</strong> buildup on teeth</li>
+                        <li><strong>Loose or missing teeth</strong></li>
+                    </ul>
+                    <p><strong>Action:</strong> Schedule a vet dental exam. Dental disease is painful and can lead to heart/kidney problems if bacteria enters the bloodstream.</p>
+                </div>
+                
+                <p><em>Source: VOHC (Veterinary Oral Health Council), Dr. Bruce Fogle (Complete Cat Care Manual)</em></p>
+            </div>
+        </div>
+        
+        <!-- Ear Cleaning -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">👂</span>
+                <h2 class="section-title">Ear Cleaning (When Needed)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p><strong>Good news:</strong> Most cats never need ear cleaning — their ears are self-cleaning. Only clean if your vet recommends it or you notice buildup.</p>
+                
+                <h4>🔍 When to Clean Ears</h4>
+                <ul>
+                    <li>Visible wax buildup (light brown, not smelly)</li>
+                    <li>Your vet recommended it due to ear anatomy (folded ears, narrow canals)</li>
+                    <li>After ear mite treatment (to remove debris)</li>
+                </ul>
+                
+                <h4>🚫 When NOT to Clean</h4>
+                <ul>
+                    <li><strong>Dark, coffee-ground substance:</strong> Likely ear mites — see vet, don't clean</li>
+                    <li><strong>Foul odor:</strong> Infection — see vet immediately</li>
+                    <li><strong>Redness, swelling, discharge:</strong> Vet visit needed</li>
+                    <li><strong>Cat is head-shaking or scratching ears:</strong> Vet visit needed</li>
+                </ul>
+                
+                <h4>📋 How to Clean (If Needed)</h4>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Use Vet-Approved Ear Cleaner</h4>
+                        <p><strong>✅ Safe:</strong> Cat ear cleaning solution from vet or pet store</p>
+                        <p><strong>🚫 NEVER use:</strong> Water, hydrogen peroxide, alcohol, vinegar, Q-tips deep in ear canal</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Apply Cleaner</h4>
+                        <ol>
+                            <li>Hold ear flap up gently</li>
+                            <li>Squeeze a few drops of cleaner into ear canal</li>
+                            <li>Massage base of ear (you'll hear a squishing sound) for 20-30 seconds</li>
+                            <li>Let cat shake their head — this brings debris to outer ear</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Wipe Away Debris</h4>
+                        <p>Use cotton ball or gauze to gently wipe visible debris from <strong>outer ear only</strong>. Never insert anything deep into the ear canal.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Important Safety Rules</h4>
+                    <ul>
+                        <li><strong>Don't use Q-tips inside the ear</strong> — you can damage the eardrum or push debris deeper</li>
+                        <li><strong>Only clean what you can see</strong> — don't go deep into the canal</li>
+                        <li><strong>If ears need frequent cleaning,</strong> see your vet — there may be an underlying issue</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: AAHA (American Animal Hospital Association), Dr. Marty Becker</em></p>
+            </div>
+        </div>
+        
+        <!-- Bathing -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛁</span>
+                <h2 class="section-title">Bathing (Rarely Needed)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p><strong>Truth:</strong> Most cats never need baths. They're self-cleaning experts! Only bathe if absolutely necessary.</p>
+                
+                <h4>✅ When Bathing Is Necessary</h4>
+                <ul>
+                    <li><strong>Got into something toxic or sticky</strong> (oil, paint, chemicals)</li>
+                    <li><strong>Flea infestation</strong> (with vet-approved flea shampoo)</li>
+                    <li><strong>Medical condition</strong> — vet recommended (skin issues, obesity preventing self-grooming)</li>
+                    <li><strong>Show cats</strong> — before competitions</li>
+                    <li><strong>Hairless breeds (Sphynx)</strong> — monthly baths to remove oil buildup</li>
+                </ul>
+                
+                <h4>🚫 Don't Bathe Just Because</h4>
+                <p>Over-bathing strips natural oils, causes dry skin, and stresses cats. Regular brushing handles shedding and dander better than baths.</p>
+                
+                <h4>📋 How to Bathe (If Needed)</h4>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Preparation</h4>
+                        <ul>
+                            <li><strong>Trim nails first</strong> — you will get scratched otherwise</li>
+                            <li><strong>Brush thoroughly</strong> — removes loose fur (wet mats are impossible to remove)</li>
+                            <li><strong>Use cat shampoo only</strong> — human/dog shampoo is too harsh for cat skin pH</li>
+                            <li><strong>Have towels ready</strong> — lots of them</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>The Bath</h4>
+                        <ol>
+                            <li><strong>Use sink or tub</strong> with 3-4 inches of lukewarm water (test with elbow — should feel neutral)</li>
+                            <li><strong>Place rubber mat</strong> at bottom so cat has traction</li>
+                            <li><strong>Wet cat gradually</strong> — use cup or handheld sprayer (not directly on face)</li>
+                            <li><strong>Apply shampoo</strong> — work into lather, avoiding eyes, ears, nose, mouth</li>
+                            <li><strong>Rinse thoroughly</strong> — leftover shampoo causes skin irritation</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Drying</h4>
+                        <ul>
+                            <li><strong>Towel dry immediately</strong> — wrap in warm towel, gently squeeze (don't rub vigorously)</li>
+                            <li><strong>Keep cat warm</strong> — close windows, warm room</li>
+                            <li><strong>Air dry in most cases</strong> — cats groom themselves dry</li>
+                            <li><strong>Blow dryer (optional):</strong> Low heat, held far away. Most cats hate this — skip unless necessary (long-haired breeds in winter)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Never Force a Terrified Cat</h4>
+                    <p>If your cat is screaming, thrashing violently, or hyperventilating, STOP. Severe stress can trigger heart problems or cause injury. For extreme cases:</p>
+                    <ul>
+                        <li>Ask your vet for sedative options (for medically necessary baths)</li>
+                        <li>Use professional groomer experienced with difficult cats</li>
+                        <li>Consider waterless shampoo (foam/powder alternatives)</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Pam Johnson-Bennett (Starting from Scratch), ASPCA</em></p>
+            </div>
+        </div>
+        
+        <!-- Common Grooming Mistakes -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚫</span>
+                <h2 class="section-title">Common Grooming Mistakes to Avoid</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>❌ Mistake</th>
+                            <th>Why It's Bad</th>
+                            <th>✅ Do This Instead</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Shaving long-haired cats in summer</strong></td>
+                            <td>Their coat regulates temperature AND protects from sunburn. Shaving removes this protection.</td>
+                            <td>Brush more frequently to prevent overheating. Only shave if medically necessary (severe matting).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Using human nail clippers</strong></td>
+                            <td>Can splinter or crush the nail instead of cutting cleanly</td>
+                            <td>Use cat-specific nail clippers (guillotine or scissor style)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bathing too frequently</strong></td>
+                            <td>Strips natural oils, causes dry/flaky skin</td>
+                            <td>Bathe only when truly necessary (1-2 times per YEAR for most cats)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring mats until they're huge</strong></td>
+                            <td>Large mats pull skin, cause pain, restrict movement. Can hide skin infections underneath.</td>
+                            <td>Brush daily (long-haired cats). Remove small mats immediately.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Punishing cat for resisting grooming</strong></td>
+                            <td>Creates fear and makes future grooming impossible</td>
+                            <td>Use positive reinforcement (treats, praise). Go slow. End on a good note.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Declawing</strong></td>
+                            <td>This is amputation of toe bones — causes chronic pain, behavioral issues, is illegal in many places</td>
+                            <td>Regular nail trims + scratching posts. NEVER declaw.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Using Q-tips in ears</strong></td>
+                            <td>Can rupture eardrum or push debris deeper</td>
+                            <td>Only wipe visible outer ear with cotton ball/gauze</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- When to See a Professional -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">👨‍⚕️</span>
+                <h2 class="section-title">When to See a Professional Groomer</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Some situations require professional help:</p>
+                
+                <div class="key-points">
+                    <h4>🏥 See a Groomer For:</h4>
+                    <ul>
+                        <li><strong>Severe matting</strong> — especially if mats are tight against skin</li>
+                        <li><strong>Lion cuts or breed-specific trims</strong> (Persian, Himalayan)</li>
+                        <li><strong>Sanitary trims</strong> — fur around butt/genitals (long-haired cats)</li>
+                        <li><strong>Cats who bite/scratch during grooming</strong> — groomers have restraint techniques</li>
+                        <li><strong>Nail trim if you're too nervous</strong> — most groomers charge $10-20</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🩺 See a Vet For:</h4>
+                    <ul>
+                        <li><strong>Skin issues</strong> — redness, sores, excessive scratching</li>
+                        <li><strong>Hair loss</strong> — bald patches, over-grooming</li>
+                        <li><strong>Ear problems</strong> — odor, discharge, head shaking</li>
+                        <li><strong>Dental disease</strong> — bad breath, red gums, difficulty eating</li>
+                        <li><strong>Overgrown nails growing into paw pads</strong></li>
+                    </ul>
+                </div>
+                
+                <p><strong>Tip:</strong> Ask your vet for groomer recommendations — they know which groomers are gentle and experienced with anxious cats.</p>
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Brushing:</strong> Daily for long-haired cats, weekly for short-haired. Prevents hairballs and matting.</li>
+                        <li><strong>Nail trimming:</strong> Every 1-2 weeks. Cut only the clear tip, never the pink quick.</li>
+                        <li><strong>Dental care:</strong> Brush 3-7x per week with cat toothpaste. Prevents painful gum disease.</li>
+                        <li><strong>Bathing:</strong> Rarely needed! Only for toxic substances, fleas, or medical reasons.</li>
+                        <li><strong>Positive reinforcement:</strong> Treats, praise, short sessions. Never punish resistance.</li>
+                        <li><strong>Start young:</strong> Kittens accept grooming more easily — but adult cats can learn too!</li>
+                        <li><strong>Watch for problems:</strong> Grooming time is perfect for spotting lumps, skin issues, or dental disease early.</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border-left: 4px solid #C0A0E5;">
+                    <strong>💡 Remember:</strong> Grooming is bonding time! Keep it positive, go at your cat's pace, and celebrate small wins. A well-groomed cat is a healthier, happier cat.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Johnson-Bennett, Pam. <em>Think Like a Cat: How to Raise a Well-Adjusted Cat—Not a Sour Puss</em>. Penguin Books, 2011.</li>
+            <li>Johnson-Bennett, Pam. <em>Starting from Scratch: How to Correct Behavior Problems in Your Adult Cat</em>. Penguin Books, 2007.</li>
+            <li>Becker, Dr. Marty & Spadafori, Gina. <em>Your Cat: The Owner's Manual</em>. Grand Central Life & Style, 2012.</li>
+            <li>Fogle, Dr. Bruce. <em>The Complete Cat Care Manual</em>. DK Publishing, 2006.</li>
+            <li>ASPCA. "Cat Grooming Tips." <em>ASPCA Professional Resources</em>, 2023.</li>
+            <li>American Animal Hospital Association (AAHA). "Dental Care Guidelines for Dogs and Cats." 2019.</li>
+            <li>Veterinary Oral Health Council (VOHC). "Accepted Products for Cats." <em>VOHC.org</em>, 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+    // Save to localStorage (optional)
+    saveChecklistProgress();
+}
+
+function saveChecklistProgress() {
+    const checkedItems = document.querySelectorAll('.checklist-item.checked').length;
+    const totalItems = document.querySelectorAll('.checklist-item').length;
+    localStorage.setItem('grooming_checklist_progress', JSON.stringify({
+        checked: checkedItems,
+        total: totalItems
+    }));
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_grooming') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_grooming');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_grooming', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_grooming') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Complete Cat Grooming Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+
+<style>
+/* Visual Step Styling */
+.visual-step {
+    display: flex;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary);
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-content h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--primary-darker);
+}
+
+.step-content ul,
+.step-content ol {
+    margin-left: 20px;
+}
+
+.step-content p:last-child {
+    margin-bottom: 0;
+}
+</style>
+</body>
+</html>

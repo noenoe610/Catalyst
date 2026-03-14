@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Report - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .back-btn, .download-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s; font-size: 22px;
+        }
+        .back-btn:hover, .download-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Report Preview ── */
+        .report-preview {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: var(--space-6); margin-bottom: var(--space-4);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+
+        .preview-header {
+            text-align: center; padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--gray-200); margin-bottom: var(--space-4);
+        }
+        .preview-title {
+            font-size: 24px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-1);
+        }
+        .preview-subtitle {
+            font-size: 14px; color: var(--gray-500); font-weight: 500;
+        }
+
+        /* ── Cat Info Section ── */
+        .report-section {
+            margin-bottom: var(--space-6);
+        }
+        .section-title {
+            font-size: 16px; font-weight: 700; color: var(--primary-darker);
+            margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);
+        }
+        .info-row {
+            display: grid; grid-template-columns: 140px 1fr; gap: var(--space-2);
+            padding: var(--space-2) 0; border-bottom: 1px solid var(--gray-100);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label {
+            font-size: 13px; font-weight: 600; color: var(--gray-600);
+        }
+        .info-value {
+            font-size: 13px; color: var(--gray-900);
+        }
+
+        /* ── Data Tables ── */
+        .data-table {
+            width: 100%; border-collapse: collapse; margin-top: var(--space-2);
+        }
+        .data-table th {
+            background: var(--gray-50); padding: var(--space-2);
+            text-align: left; font-size: 12px; font-weight: 600;
+            color: var(--gray-700); border-bottom: 2px solid var(--gray-200);
+        }
+        .data-table td {
+            padding: var(--space-2); font-size: 12px;
+            color: var(--gray-800); border-bottom: 1px solid var(--gray-100);
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        /* ── Empty State ── */
+        .empty-state {
+            text-align: center; padding: var(--space-4);
+            color: var(--gray-400); font-size: 12px; font-style: italic;
+        }
+
+        /* ── Action Buttons ── */
+        .action-buttons {
+            display: flex; gap: var(--space-3); margin-bottom: var(--space-4);
+        }
+        .btn {
+            flex: 1; padding: 14px; border-radius: var(--radius-full);
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            font-family: inherit; transition: all 0.2s; border: none;
+        }
+        .btn-primary {
+            background: var(--primary); border: 2px solid var(--primary-dark);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary {
+            background: var(--white); border: 2px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+        .btn-secondary:hover { background: var(--gray-100); }
+
+        /* ── Options Card ── */
+        .options-card {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            border-radius: var(--radius-lg); padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .options-title {
+            font-size: 14px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-3);
+        }
+        .checkbox-item {
+            display: flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-2); cursor: pointer;
+        }
+        .checkbox-item input {
+            width: 20px; height: 20px; cursor: pointer;
+        }
+        .checkbox-label {
+            font-size: 14px; color: var(--gray-700); font-weight: 500;
+        }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+
+        /* ── Print Styles ── */
+        @media print {
+            body { background: white; }
+            .top-bar, .bottom-nav, .action-buttons, .options-card { display: none !important; }
+            .container { padding: 20px; max-width: 100%; }
+            .report-preview { border: none; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <button class="back-btn" onclick="window.location.href='profile.html'">←</button>
+    <div class="top-bar-title">Vet Report</div>
+    <button class="download-btn" onclick="window.print()">📥</button>
+</div>
+
+<!-- Container -->
+<div class="container">
+    
+    <!-- Options -->
+    <div class="options-card">
+        <div class="options-title">📋 Include in Report</div>
+        <label class="checkbox-item">
+            <input type="checkbox" id="includeBasicInfo" checked onchange="generateReport()">
+            <span class="checkbox-label">Basic Information</span>
+        </label>
+        <label class="checkbox-item">
+            <input type="checkbox" id="includeWeight" checked onchange="generateReport()">
+            <span class="checkbox-label">Weight History</span>
+        </label>
+        <label class="checkbox-item">
+            <input type="checkbox" id="includeVets" checked onchange="generateReport()">
+            <span class="checkbox-label">Vet Visit History</span>
+        </label>
+        <label class="checkbox-item">
+            <input type="checkbox" id="includeMeds" checked onchange="generateReport()">
+            <span class="checkbox-label">Current Medications</span>
+        </label>
+        <label class="checkbox-item">
+            <input type="checkbox" id="includeCheckins" checked onchange="generateReport()">
+            <span class="checkbox-label">Recent Wellness Check-ins</span>
+        </label>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn btn-secondary" onclick="copyToClipboard()">📋 Copy Text</button>
+    </div>
+
+    <!-- Report Preview -->
+    <div class="report-preview" id="reportContent">
+        <div class="preview-header">
+            <div class="preview-title" id="reportTitle">Veterinary Health Report</div>
+            <div class="preview-subtitle" id="reportSubtitle">Generated on [Date]</div>
+        </div>
+
+        <div id="reportBody">
+            <!-- Content will be generated by JavaScript -->
+        </div>
+
+        <div style="margin-top: 32px; padding-top: 16px; border-top: 2px solid var(--gray-200); text-align: center;">
+            <div style="font-size: 11px; color: var(--gray-400);">
+                Generated by Catalyst Cat Care · For veterinary use only
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a href="library.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a href="community.html" class="nav-item">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a href="profile.html" class="nav-item active">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ── Storage Keys ──
+    const STORAGE_KEYS = {
+        cats: 'catalyst_cats',
+        weights: 'catalyst_health_weights',
+        vets: 'catalyst_health_vets',
+        meds: 'catalyst_health_meds',
+        checkins: 'catalyst_health_checkins'
+    };
+
+    // ── Get Current Cat ──
+    let currentCat = null;
+
+    function init() {
+        // Get cat from URL parameter or use first cat
+        const params = new URLSearchParams(window.location.search);
+        const catId = params.get('catId');
+        
+        const cats = JSON.parse(localStorage.getItem(STORAGE_KEYS.cats) || '[]');
+        if (catId) {
+            currentCat = cats.find(c => c.id === catId) || cats[0];
+        } else {
+            currentCat = cats[0];
+        }
+
+        if (!currentCat) {
+            alert('No cat profile found. Please create a cat profile first.');
+            window.location.href = 'profile.html';
+            return;
+        }
+
+        generateReport();
+    }
+
+    // ── Generate Report ──
+    function generateReport() {
+        if (!currentCat) return;
+
+        const includeBasicInfo = document.getElementById('includeBasicInfo').checked;
+        const includeWeight = document.getElementById('includeWeight').checked;
+        const includeVets = document.getElementById('includeVets').checked;
+        const includeMeds = document.getElementById('includeMeds').checked;
+        const includeCheckins = document.getElementById('includeCheckins').checked;
+
+        // Update header
+        document.getElementById('reportTitle').textContent = 
+            `Veterinary Health Report: ${currentCat.name}`;
+        document.getElementById('reportSubtitle').textContent = 
+            `Generated on ${formatDate(new Date().toISOString())}`;
+
+        let html = '';
+
+        // Basic Information
+        if (includeBasicInfo) {
+            html += `
+                <div class="report-section">
+                    <div class="section-title">🐱 Basic Information</div>
+                    <div class="info-row">
+                        <div class="info-label">Name</div>
+                        <div class="info-value">${currentCat.name}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Breed</div>
+                        <div class="info-value">${currentCat.breed || 'Unknown'}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Sex</div>
+                        <div class="info-value">${currentCat.sex || 'Unknown'}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">${currentCat.birthday ? formatDate(currentCat.birthday) : 'Unknown'}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Age</div>
+                        <div class="info-value">${calculateAge(currentCat.birthday)}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Current Weight</div>
+                        <div class="info-value">${currentCat.weight ? currentCat.weight + ' lbs' : 'Not recorded'}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Color/Markings</div>
+                        <div class="info-value">${currentCat.color || 'Not recorded'}</div>
+                    </div>
+                    ${currentCat.microchip ? `
+                        <div class="info-row">
+                            <div class="info-label">Microchip ID</div>
+                            <div class="info-value">${currentCat.microchip}</div>
+                        </div>
+                    ` : ''}
+                    ${currentCat.notes ? `
+                        <div class="info-row">
+                            <div class="info-label">Notes</div>
+                            <div class="info-value">${currentCat.notes}</div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Weight History
+        if (includeWeight) {
+            const allWeights = JSON.parse(localStorage.getItem(STORAGE_KEYS.weights) || '{}');
+            const weights = (allWeights[currentCat.id] || []).sort((a, b) => 
+                new Date(b.date) - new Date(a.date)
+            ).slice(0, 10);
+
+            html += `
+                <div class="report-section">
+                    <div class="section-title">⚖️ Weight History (Last 10 Entries)</div>
+            `;
+
+            if (weights.length > 0) {
+                html += `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Weight</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${weights.map(w => `
+                                <tr>
+                                    <td>${formatDate(w.date)}</td>
+                                    <td>${w.weight} lbs</td>
+                                    <td>${w.notes || '—'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                html += `<div class="empty-state">No weight entries recorded</div>`;
+            }
+
+            html += `</div>`;
+        }
+
+        // Vet Visit History
+        if (includeVets) {
+            const allVets = JSON.parse(localStorage.getItem(STORAGE_KEYS.vets) || '{}');
+            const vets = (allVets[currentCat.id] || []).sort((a, b) => 
+                new Date(b.date) - new Date(a.date)
+            );
+
+            html += `
+                <div class="report-section">
+                    <div class="section-title">🏥 Veterinary Visit History</div>
+            `;
+
+            if (vets.length > 0) {
+                html += `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Clinic/Vet</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${vets.map(v => `
+                                <tr>
+                                    <td>${formatDate(v.date)}</td>
+                                    <td>${v.type}</td>
+                                    <td>${v.clinic || '—'}</td>
+                                    <td>${v.notes || '—'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                html += `<div class="empty-state">No vet visits recorded</div>`;
+            }
+
+            html += `</div>`;
+        }
+
+        // Current Medications
+        if (includeMeds) {
+            const allMeds = JSON.parse(localStorage.getItem(STORAGE_KEYS.meds) || '{}');
+            const allMedsForCat = allMeds[currentCat.id] || [];
+            const activeMeds = allMedsForCat.filter(m => 
+                !m.endDate || new Date(m.endDate) >= new Date()
+            );
+            const pastMeds = allMedsForCat.filter(m => 
+                m.endDate && new Date(m.endDate) < new Date()
+            );
+
+            html += `
+                <div class="report-section">
+                    <div class="section-title">💊 Current Medications</div>
+            `;
+
+            if (activeMeds.length > 0) {
+                html += `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dosage</th>
+                                <th>Frequency</th>
+                                <th>Start Date</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${activeMeds.map(m => `
+                                <tr>
+                                    <td><strong>${m.name}</strong></td>
+                                    <td>${m.dosage || '—'}</td>
+                                    <td>${m.frequency || '—'}</td>
+                                    <td>${formatDate(m.startDate)}</td>
+                                    <td>${m.notes || '—'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                html += `<div class="empty-state">No current medications</div>`;
+            }
+
+            // Past Medications
+            if (pastMeds.length > 0) {
+                html += `
+                    <div style="margin-top: 16px;">
+                        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 8px;">
+                            Past Medications
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${pastMeds.map(m => `
+                                    <tr>
+                                        <td>${m.name}</td>
+                                        <td>${m.dosage || '—'}</td>
+                                        <td>${formatDate(m.startDate)} to ${formatDate(m.endDate)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+        }
+
+        // Recent Wellness Check-ins
+        if (includeCheckins) {
+            const allCheckins = JSON.parse(localStorage.getItem(STORAGE_KEYS.checkins) || '{}');
+            const catCheckins = allCheckins[currentCat.id] || {};
+            const checkinEntries = Object.entries(catCheckins)
+                .sort((a, b) => new Date(b[0]) - new Date(a[0]))
+                .slice(0, 14); // Last 14 days
+
+            html += `
+                <div class="report-section">
+                    <div class="section-title">😊 Recent Daily Wellness Check-ins (Last 14 Days)</div>
+            `;
+
+            if (checkinEntries.length > 0) {
+                html += `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Mood/Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${checkinEntries.map(([date, mood]) => `
+                                <tr>
+                                    <td>${formatDateShort(new Date(date))}</td>
+                                    <td>${getMoodEmoji(mood)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                html += `<div class="empty-state">No wellness check-ins recorded</div>`;
+            }
+
+            html += `</div>`;
+        }
+
+        document.getElementById('reportBody').innerHTML = html;
+    }
+
+    // ── Copy to Clipboard ──
+    function copyToClipboard() {
+        const reportContent = document.getElementById('reportContent');
+        const textContent = reportContent.innerText;
+        
+        navigator.clipboard.writeText(textContent).then(() => {
+            alert('✅ Report copied to clipboard!');
+        }).catch(() => {
+            // Fallback for older browsers
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            alert('✅ Report copied to clipboard!');
+        });
+    }
+
+    // ── Utilities ──
+    function calculateAge(birthday) {
+        if (!birthday) return 'Age unknown';
+        const today = new Date();
+        const birth = new Date(birthday);
+        let years = today.getFullYear() - birth.getFullYear();
+        let months = today.getMonth() - birth.getMonth();
+        
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+        
+        if (years === 0) {
+            return months === 1 ? '1 month' : `${months} months`;
+        } else if (years === 1 && months === 0) {
+            return '1 year';
+        } else if (months === 0) {
+            return `${years} years`;
+        } else {
+            return `${years} years, ${months} months`;
+        }
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '—';
+        const date = new Date(dateStr);
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+    }
+
+    function formatDateShort(date) {
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return `${months[date.getMonth()]} ${date.getDate()}`;
+    }
+
+    function getMoodEmoji(mood) {
+        const map = { 
+            great: '😊 Great', 
+            good: '🙂 Good', 
+            okay: '😐 Okay', 
+            concerning: '😟 Concerning', 
+            vet: '🚨 Needs vet attention' 
+        };
+        return map[mood] || mood;
+    }
+
+    // ── Init ──
+    init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Safety & Cat-Proofing - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../carer-menu.html" class="back-link">← Back to All Carers</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🏠</div>
+        <h1 class="carer-title">Home Safety & Cat-Proofing Guide</h1>
+        <p class="carer-subtitle">Room-by-room checklist to prevent accidents, injuries, and emergencies</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print Checklist
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Introduction -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📖</span>
+                <h2 class="section-title">Why Cat-Proofing Matters</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats are curious, agile, and surprisingly good at finding trouble. Even "indoor-only" homes contain hidden dangers — from toxic plants to electrical cords to open windows.</p>
+                
+                <div class="key-points">
+                    <h4>🚨 Most Common Cat Emergencies at Home</h4>
+                    <ul>
+                        <li><strong>Toxin ingestion:</strong> Lilies, human medications, cleaning products, essential oils</li>
+                        <li><strong>String/linear foreign bodies:</strong> Thread, yarn, tinsel, rubber bands (intestinal blockage)</li>
+                        <li><strong>High-rise syndrome:</strong> Falls from open windows, balconies</li>
+                        <li><strong>Burns:</strong> Stovetops, candles, space heaters</li>
+                        <li><strong>Electrocution:</strong> Chewing electrical cords</li>
+                        <li><strong>Drowning:</strong> Toilets, bathtubs, washing machines</li>
+                        <li><strong>Entrapment:</strong> Dryers, recliners, appliances</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Good news:</strong> Most accidents are preventable with simple precautions. Use this room-by-room checklist to identify and eliminate hazards.</p>
+                
+                <p><em>Source: ASPCA Animal Poison Control, Pet Poison Helpline</em></p>
+            </div>
+        </div>
+        
+        <!-- Kitchen -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🍳</span>
+                <h2 class="section-title">Kitchen Safety Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🔥 Cooking Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Never leave stovetop unattended</strong> when burners are on (cats jump on hot surfaces)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Remove stove knobs</strong> when not in use (cats can turn on gas burners)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Keep cats away during cooking</strong> — close door or use baby gate</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Turn pot handles inward</strong> on stove (prevents cats from knocking pots over)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🗑️ Trash & Food Storage</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Trash can has secure lid</strong> or is in locked cabinet (prevents ingestion of spoiled food, bones, packaging)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No toxic foods accessible:</strong> Onions, garlic, chocolate, grapes, raisins, xylitol (artificial sweetener)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Food stored in sealed containers</strong> — not left out on counters</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Raw yeast dough stored safely</strong> (expands in stomach, produces alcohol)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🧴 Cleaning Products & Chemicals</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>All cleaners in locked cabinet</strong> or high shelf cats can't reach</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dishwasher detergent pods secured</strong> (highly toxic if chewed)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No surface cleaners with phenols or pine oil</strong> (toxic to cats — check labels)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Clean spills immediately</strong> (cats walk through then lick paws)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>⚠️ Other Kitchen Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Knife block secured</strong> (can't be knocked over)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Plastic bags stored out of reach</strong> (suffocation risk)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Rubber bands, twist ties, bread clips in drawer</strong> (intestinal blockage if swallowed)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dishwasher checked before closing</strong> (cats hide inside warm appliances!)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No dangling appliance cords</strong> (chewing risk — use cord organizers)</span>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚨 TOXIC FOODS - NEVER FEED</h4>
+                    <ul>
+                        <li><strong>Onions, garlic, chives, leeks</strong> — Destroy red blood cells (even small amounts!)</li>
+                        <li><strong>Chocolate</strong> — Contains theobromine (dark chocolate most toxic)</li>
+                        <li><strong>Grapes & raisins</strong> — Cause kidney failure</li>
+                        <li><strong>Xylitol</strong> (sugar-free gum, candy, peanut butter) — Liver failure, FATAL</li>
+                        <li><strong>Alcohol</strong> — Even small amounts cause severe intoxication</li>
+                        <li><strong>Caffeinated beverages</strong> — Heart problems, seizures</li>
+                        <li><strong>Raw yeast dough</strong> — Expands in stomach, produces alcohol</li>
+                        <li><strong>Cooked bones</strong> — Splinter, cause intestinal perforation</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: ASPCA Animal Poison Control, Pet Poison Helpline</em></p>
+            </div>
+        </div>
+        
+        <!-- Bathroom -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚿</span>
+                <h2 class="section-title">Bathroom Safety Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🚽 Toilet & Water Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Toilet lid ALWAYS closed</strong> (drowning risk, ingestion of toilet bowl cleaner)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No automatic toilet bowl cleaners</strong> (toxic if cat drinks from toilet)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Bathtub drained immediately after use</strong> (drowning risk for kittens/curious cats)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Sink faucets turned off completely</strong> (cats can turn on lever handles)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💊 Medications & Personal Care</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>All medications in locked cabinet or high shelf</strong> — even vitamins!</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No pills left on counter</strong> (cats bat them onto floor and eat them)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Makeup, lotions, perfumes secured</strong> (especially anything containing xylitol or essential oils)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dental floss in closed container</strong> (linear foreign body = emergency surgery)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Razors stored safely</strong> (cats knock items into sink/floor)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🧼 Cleaning Products</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Bathroom cleaners in locked cabinet</strong></span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No essential oil diffusers</strong> (many oils toxic: tea tree, citrus, pine, eucalyptus, peppermint)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Toilet brush stored securely</strong> (contains cleaning chemicals)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>⚡ Other Bathroom Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Hair ties, Q-tips, cotton balls in closed drawer</strong> (choking/intestinal blockage)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Washing machine & dryer checked before use</strong> (ALWAYS check — cats nap in warm laundry!)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Hair dryer, curling iron unplugged when not in use</strong> (burn risk)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Shower curtain weighted or secured</strong> (cats climb and get tangled)</span>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚨 NEVER Give Human Medications to Cats</h4>
+                    <p><strong>Extremely toxic (even one pill can be fatal):</strong></p>
+                    <ul>
+                        <li><strong>Acetaminophen (Tylenol)</strong> — Destroys red blood cells, liver failure</li>
+                        <li><strong>Ibuprofen (Advil, Motrin)</strong> — Kidney failure, stomach ulcers</li>
+                        <li><strong>Naproxen (Aleve)</strong> — Kidney/liver damage</li>
+                        <li><strong>Aspirin</strong> — Toxic in most doses (only use if vet prescribes)</li>
+                        <li><strong>Antidepressants</strong> — Neurological damage</li>
+                        <li><strong>ADHD medications</strong> — Heart problems, seizures, death</li>
+                    </ul>
+                    <p><strong>If ingested:</strong> Call Pet Poison Helpline (855-764-7661) or emergency vet IMMEDIATELY.</p>
+                </div>
+                
+                <p><em>Source: Pet Poison Helpline, ASPCA</em></p>
+            </div>
+        </div>
+        
+        <!-- Living Room -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛋️</span>
+                <h2 class="section-title">Living Room Safety Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>⚡ Electrical Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Electrical cords hidden or covered</strong> (use cord protectors, cable organizers, or bitter spray)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Surge protectors out of reach</strong> (chewing risk)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Lamps secured</strong> (can't be knocked over — use museum putty for bases)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Phone/laptop chargers unplugged when not in use</strong> (thin cords = high chewing risk)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🪟 Windows & Blinds</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Window screens secure</strong> (can't be pushed out — test by pressing on them)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Blind cords tied up high</strong> (strangulation risk — use cordless blinds if possible)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No open windows on upper floors</strong> (high-rise syndrome — cats fall even from 2nd floor)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Furniture away from windows</strong> (prevents using it as launch pad to push screens)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🌿 Plants</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>All toxic plants removed or out of reach:</strong> Lilies, pothos, philodendron, sago palm, dieffenbachia, aloe</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Cat grass provided</strong> as safe alternative for cats who like to chew plants</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Fertilizers/plant food stored securely</strong> (toxic if ingested)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🔥 Fire Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Candles never left unattended</strong> — use LED candles instead</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Fireplace has secure screen</strong> (prevents burns, sparks)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Space heaters out of reach</strong> or have automatic shut-off if tipped</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🪑 Furniture & Decor</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Breakable items secured</strong> (vases, picture frames — use museum putty)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Recliners/fold-out furniture checked before using</strong> (cats hide underneath — crushing risk)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Bookshelves anchored to wall</strong> (prevents tipping when cats climb)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No small choking hazards accessible:</strong> Coins, buttons, paper clips, small toys, batteries</span>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚨 HIGH-RISE SYNDROME</h4>
+                    <p>Cats have a "righting reflex" but <strong>do NOT always land on their feet</strong>. Falls from ANY height (even 2nd floor) cause:</p>
+                    <ul>
+                        <li>Broken jaws, legs, pelvis</li>
+                        <li>Internal bleeding</li>
+                        <li>Lung/chest trauma</li>
+                        <li>Death</li>
+                    </ul>
+                    <p><strong>Prevention:</strong> Secure ALL window screens. Never leave windows open without screens. Don't rely on cats' "instincts" — they miscalculate jumps when chasing birds/bugs.</p>
+                </div>
+                
+                <p><em>Source: ASPCA, American Veterinary Medical Association</em></p>
+            </div>
+        </div>
+        
+        <!-- Bedroom -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛏️</span>
+                <h2 class="section-title">Bedroom Safety Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🧵 String & Sewing Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Sewing supplies in closed container:</strong> Thread, needles, pins, buttons</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No yarn, ribbon, string accessible</strong> (linear foreign body = life-threatening)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Hair ties secured</strong> (cats love to eat them — intestinal blockage)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dental floss in drawer</strong> (can wrap around intestines)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>👕 Clothing & Accessories</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Jewelry in closed box</strong> (choking, intestinal blockage)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Shoes stored in closet</strong> (some cats chew laces — blockage risk)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Plastic dry cleaning bags discarded immediately</strong> (suffocation)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🛏️ Bed & Furniture</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Check under bed before sitting</strong> (cats hide under beds, can be injured by bed frames)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dresser drawers closed</strong> (cats climb inside, can get stuck)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Tall furniture anchored to wall</strong> (prevents tipping)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 Other Bedroom Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Essential oil diffusers removed</strong> (toxic to cats)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Medications in nightstand drawer or high shelf</strong></span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Heating pad cords protected</strong> (chewing risk)</span>
+                    </div>
+                </div>
+                
+                <p><em>Source: Kitten Lady, ASPCA</em></p>
+            </div>
+        </div>
+        
+        <!-- Laundry Room / Garage -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🧺</span>
+                <h2 class="section-title">Laundry Room & Garage Safety</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🌀 Appliance Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>ALWAYS check washer/dryer before starting</strong> (cats nap in warm appliances — COMMON cause of death)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Keep washer/dryer doors closed</strong> when not in use</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Laundry detergent pods in locked cabinet</strong> (highly toxic if chewed)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Dryer lint trap cleaned</strong> (fire prevention)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🧴 Chemicals & Automotive</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Antifreeze in LOCKED cabinet or garage cats can't access</strong> (sweet taste, FATAL even in tiny amounts)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Motor oil, windshield fluid, gasoline secured</strong></span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Pesticides, herbicides, fertilizers locked up</strong></span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Rodent poison/traps out of cat's reach</strong> (secondary poisoning if cat eats poisoned mouse)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Paint, paint thinner, solvents in sealed containers</strong></span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🚗 Garage Specific</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Check car engine before starting</strong> (cats hide in warm engines — bang on hood first)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Garage door automatic sensors working</strong> (prevents closing on cat)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Tools stored securely</strong> (sharp objects, power tools)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Nails, screws, small hardware in containers</strong> (choking/ingestion)</span>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚨 ANTIFREEZE IS DEADLY</h4>
+                    <p><strong>Ethylene glycol (antifreeze) kills more cats than any other poison.</strong></p>
+                    <ul>
+                        <li>Sweet taste = cats drink it willingly</li>
+                        <li>Less than 1 teaspoon is FATAL</li>
+                        <li>Symptoms: Stumbling, vomiting, seizures within 30 min - 2 hours</li>
+                        <li>Death within 24-72 hours if untreated</li>
+                    </ul>
+                    <p><strong>If ingested:</strong> EMERGENCY — every minute counts. Drive to vet IMMEDIATELY. Treatment only works if given within hours of ingestion.</p>
+                    <p><strong>Prevention:</strong> Store in LOCKED cabinet. Clean spills immediately. Consider pet-safe antifreeze (propylene glycol — still not ideal but less toxic).</p>
+                </div>
+                
+                <p><em>Source: Pet Poison Helpline, ASPCA</em></p>
+            </div>
+        </div>
+        
+        <!-- General Home Safety -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏡</span>
+                <h2 class="section-title">Whole-Home Safety Measures</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🚪 Doors & Access</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Check before closing doors</strong> (cats dart in/out — can trap paws, tails)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Exterior doors kept closed</strong> (prevent escapes)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Microchip + collar with ID tags</strong> (in case cat escapes)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Balconies enclosed or cat-proofed</strong> (netting, barriers — cats fall from balconies)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🎄 Holiday Hazards</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>NO TINSEL</strong> — #1 holiday danger (intestinal blockage, surgery, death)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Christmas tree secured</strong> (anchor to ceiling or wall — cats climb and tip trees)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Shatterproof ornaments low on tree</strong> (glass breaks = cuts)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Electrical light cords protected</strong> (bitter spray, cord covers)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Tree water covered</strong> (contains fertilizer, bacteria)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>No toxic plants:</strong> Poinsettias, mistletoe, holly, amaryllis, lilies</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>📦 Moving & Deliveries</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Secure cat during deliveries/movers</strong> (in closed room to prevent escape)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Check boxes before breaking down</strong> (cats hide in shipping boxes)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Packing peanuts/bubble wrap secured</strong> (ingestion risk)</span>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🔥 Fire & Emergency Prep</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Smoke detectors installed and tested</strong> monthly</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Pet emergency stickers on windows</strong> (alert firefighters to pets inside)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Carrier accessible near exit</strong> (for quick evacuation)</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Emergency vet number saved in phone</strong></span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <span class="item-text"><strong>Pet Poison Helpline number posted:</strong> 855-764-7661</span>
+                    </div>
+                </div>
+                
+                <p><em>Source: ASPCA, American Red Cross</em></p>
+            </div>
+        </div>
+        
+        <!-- Emergency Numbers -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📞</span>
+                <h2 class="section-title">Emergency Contacts & Resources</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>🆘 Save These Numbers NOW</h4>
+                    <ul>
+                        <li><strong>Your Regular Vet:</strong> _____________</li>
+                        <li><strong>24-Hour Emergency Vet:</strong> _____________</li>
+                        <li><strong>Pet Poison Helpline:</strong> 855-764-7661 (fee applies, $75 but available 24/7)</li>
+                        <li><strong>ASPCA Animal Poison Control:</strong> 888-426-4435 (fee applies, $95)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🩹 First Aid Kit for Cats</h4>
+                    <p>Keep these items in a labeled box:</p>
+                    <ul>
+                        <li>Vet's phone number + emergency vet number</li>
+                        <li>Cat's medical records (copies)</li>
+                        <li>Gauze pads and rolls</li>
+                        <li>Vet wrap (self-adhesive bandage)</li>
+                        <li>Styptic powder (stops bleeding from nail trim accidents)</li>
+                        <li>Hydrogen peroxide 3% (ONLY use if vet instructs you to induce vomiting)</li>
+                        <li>Digital thermometer</li>
+                        <li>Tweezers</li>
+                        <li>Towels (for restraint/transport)</li>
+                        <li>Carrier</li>
+                        <li>Benadryl (ask vet for correct dosage for your cat's weight)</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: American Red Cross, AVMA</em></p>
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Most cat emergencies are preventable</strong> with simple precautions</li>
+                        <li><strong>String/linear objects = #1 cause of emergency surgery</strong> (thread, yarn, tinsel, rubber bands)</li>
+                        <li><strong>Antifreeze is DEADLY</strong> — less than 1 tsp kills. Lock it up.</li>
+                        <li><strong>Human medications are toxic</strong> — Tylenol, Advil are FATAL to cats</li>
+                        <li><strong>Check appliances EVERY TIME</strong> — cats hide in washers, dryers, recliners</li>
+                        <li><strong>ALL lilies are FATAL</strong> — no lilies in the house, ever</li>
+                        <li><strong>High-rise syndrome is real</strong> — secure ALL window screens</li>
+                        <li><strong>Tinsel = death trap</strong> — never use tinsel with cats in the home</li>
+                        <li><strong>Toilet lids closed</strong> — prevents drowning and toxin ingestion</li>
+                        <li><strong>Essential oils are toxic</strong> — no diffusers (tea tree, citrus, pine, peppermint)</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border-left: 4px solid #C0A0E5;">
+                    <strong>💡 Print this checklist and walk through your home room by room.</strong> You'll likely find hazards you never noticed. A few minutes of cat-proofing can prevent a lifetime of regret.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>ASPCA Animal Poison Control Center. "Top Cat Poisons." <em>ASPCA.org</em>, 2024.</li>
+            <li>Pet Poison Helpline. "Top 10 Cat Toxins." <em>PetPoisonHelpline.com</em>, 2024.</li>
+            <li>American Veterinary Medical Association (AVMA). "Household Hazards." <em>AVMA.org</em>, 2023.</li>
+            <li>American Red Cross. "Pet First Aid." <em>RedCross.org</em>, 2023.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+}
+
+// Progress tracking
+function updateProgress() {
+    // Could add progress bar showing % of items checked
+    const totalItems = document.querySelectorAll('.checklist-item').length;
+    const checkedItems = document.querySelectorAll('.checklist-item.checked').length;
+    const percentage = Math.round((checkedItems / totalItems) * 100);
+    
+    // Save to localStorage
+    localStorage.setItem('homesafety_progress', JSON.stringify({
+        checked: checkedItems,
+        total: totalItems,
+        percentage: percentage
+    }));
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_homesafety') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_homesafety');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_homesafety', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_homesafety') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Home Safety & Cat-Proofing Checklist - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

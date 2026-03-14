@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonding & Trust Building - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">💕</div>
+        <h1 class="carer-title">Bonding & Trust Building with Your Cat</h1>
+        <p class="carer-subtitle">Build a strong, loving relationship through patience, respect, and understanding</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Introduction -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📖</span>
+                <h2 class="section-title">Understanding the Cat-Human Bond</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats bond differently than dogs. They're not pack animals seeking a leader — they're solitary hunters who choose their companions. This means your cat's affection is earned, not automatic. The good news? A cat who trusts you is deeply loyal and affectionate.</p>
+                
+                <div class="key-points">
+                    <h4>🧠 How Cats Bond</h4>
+                    <ul>
+                        <li><strong>Consent-based relationship:</strong> Cats bond with people who respect their boundaries and let them initiate contact</li>
+                        <li><strong>Security over submission:</strong> Cats don't want a boss; they want a safe, predictable environment</li>
+                        <li><strong>Communication through body language:</strong> Cats "talk" with tail position, ear angle, pupil dilation, vocalizations</li>
+                        <li><strong>Positive associations:</strong> Cats bond with people who provide food, play, comfort without forcing interaction</li>
+                        <li><strong>Time and patience:</strong> Trust builds slowly, especially with shy or traumatized cats (weeks to months, not days)</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Common Bonding Mistakes</h4>
+                    <ul>
+                        <li><strong>Forcing interaction:</strong> Chasing, grabbing, holding against their will = breaks trust</li>
+                        <li><strong>Overwhelming shy cats:</strong> Staring, loud voices, sudden movements = triggers fear</li>
+                        <li><strong>Inconsistent routines:</strong> Unpredictable schedules = stressed, anxious cats</li>
+                        <li><strong>Punishment:</strong> Yelling, spray bottles, physical correction = fear, not respect</li>
+                        <li><strong>Ignoring body language:</strong> Petting when cat shows "stop" signals = teaches you can't be trusted</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: John Bradshaw (Cat Sense), Pam Johnson-Bennett (Think Like a Cat)</em></p>
+            </div>
+        </div>
+        
+        <!-- Reading Body Language -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🎭</span>
+                <h2 class="section-title">Reading Your Cat's Body Language</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Trust builds when you understand what your cat is communicating. Learn to read their signals to know when they want interaction vs. space.</p>
+                
+                <h4>😊 Relaxed & Happy Signals</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Slow blink:</strong> The ultimate "I love you." Slow blink back to reciprocate.</li>
+                        <li><strong>Tail up with slight curve at tip:</strong> Happy greeting, confident</li>
+                        <li><strong>Kneading with paws:</strong> Contentment (leftover nursing behavior from kittenhood)</li>
+                        <li><strong>Purring + relaxed body:</strong> Happy and comfortable (note: some cats purr when stressed, watch overall body language)</li>
+                        <li><strong>Showing belly:</strong> Ultimate trust (but NOT always an invitation to touch — many cats hate belly rubs!)</li>
+                        <li><strong>Head bunting (bonking you):</strong> Scent-marking you as "theirs" — major sign of affection</li>
+                        <li><strong>Soft eyes, forward ears:</strong> Calm, interested, open to interaction</li>
+                    </ul>
+                </div>
+                
+                <h4>😟 Stressed or Uncomfortable Signals</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Tail lashing/thumping:</strong> Annoyed, overstimulated — stop petting NOW</li>
+                        <li><strong>Ears back/flattened:</strong> Scared, defensive, or irritated</li>
+                        <li><strong>Dilated pupils (big black eyes):</strong> Aroused, excited, scared, or about to pounce/attack</li>
+                        <li><strong>Tense, crouched body:</strong> Fearful, ready to flee or fight</li>
+                        <li><strong>Hissing, growling, spitting:</strong> Clear "back off" warning</li>
+                        <li><strong>Swishing tail:</strong> Building irritation (vs. gentle sway = relaxed)</li>
+                        <li><strong>Staring without blinking:</strong> Challenge, threat, or intense focus (predatory)</li>
+                    </ul>
+                </div>
+                
+                <h4>🛑 "Stop Petting Me" Signals (Petting-Induced Aggression)</h4>
+                <div class="warning-box">
+                    <p>Many cats have a petting threshold. They enjoy it briefly, then suddenly bite. Watch for these warnings:</p>
+                    <ul>
+                        <li>Tail starts swishing or thumping</li>
+                        <li>Ears rotate back</li>
+                        <li>Skin ripples along back</li>
+                        <li>Body tenses</li>
+                        <li>Stops purring</li>
+                        <li>Looks at your hand or turns head toward it</li>
+                    </ul>
+                    <p><strong>What to do:</strong> Stop petting immediately. Let cat move away. Don't reach for them again. Over time, they'll trust you respect their limits and may tolerate longer petting sessions.</p>
+                </div>
+                
+                <p><em>For more details, see: <a href="cat-body-language.html" style="color: var(--primary-darker); font-weight: 600;">Understanding Cat Body Language</a></em></p>
+                
+                <p><em>Source: AVCVB (Decoding Your Cat), Pam Johnson-Bennett</em></p>
+            </div>
+        </div>
+        
+        <!-- Building Trust with New/Shy Cats -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐱</span>
+                <h2 class="section-title">Building Trust with New or Shy Cats</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Whether you've just adopted a cat or have a long-time scaredy-cat, these techniques build confidence and trust.</p>
+                
+                <h4>🏠 First Few Days: Let Them Adjust</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Start in one small room:</strong> Bedroom or bathroom. Too much space = overwhelming. Include litter box, food/water (separate corners), hiding spots (cardboard box, carrier with door open).</li>
+                        <li><strong>Don't force interaction:</strong> Let cat explore on their timeline. Sit quietly in room reading/on phone. Ignore cat completely at first.</li>
+                        <li><strong>Talk softly:</strong> Narrate what you're doing in gentle voice. "I'm just checking your water bowl." Gets them used to your voice.</li>
+                        <li><strong>Slow blink:</strong> If cat looks at you, slow blink (close eyes slowly, open slowly). Cat language for "I'm not a threat."</li>
+                        <li><strong>Let them come to you:</strong> Sit on floor (less intimidating than standing). Extend one finger for sniffing. Don't reach for them.</li>
+                    </ul>
+                </div>
+                
+                <h4>🍗 Food = Fastest Bond Builder</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Hand-feeding treats:</strong> Sit a few feet from cat. Toss treat toward them. Each day, toss treat closer to you. Eventually, offer from hand. Associates you with good things.</li>
+                        <li><strong>Meal schedule:</strong> Feed at same times daily. Sit nearby while they eat (not hovering, just present). You become associated with food = positive association.</li>
+                        <li><strong>High-value treats:</strong> Freeze-dried chicken, tuna, Churu lickable treats. Save these for bonding sessions only (makes them extra special).</li>
+                        <li><strong>Feed before play:</strong> Reverses the natural hunt-catch-eat cycle. Instead: bond (you) → food (you provide) → play (you initiate) → rest. You're now part of their survival routine.</li>
+                    </ul>
+                </div>
+                
+                <h4>🎮 Play Builds Confidence</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Interactive toys (wand toys):</strong> Lets cat "hunt" while you control the prey. Builds positive association with you. 10-15 minutes, 2x daily.</li>
+                        <li><strong>Mimic prey movement:</strong> Make toy move AWAY from cat (prey flees). Dart, pause, flutter. Let cat "catch" it every few minutes (success = confidence boost).</li>
+                        <li><strong>End on success:</strong> Always let cat catch and "kill" toy at end of session. Walk away while they're still interested (leaves them wanting more).</li>
+                        <li><strong>Shy cats:</strong> Start with toy far from you. Each day, reel toy in closer to your body. Eventually, cat associates you with fun, not just the toy.</li>
+                    </ul>
+                </div>
+                
+                <h4>⏰ Patience & Consistency</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Timeline:</strong> Confident cats may warm up in days. Shy/traumatized cats may take weeks or months. Don't rush.</li>
+                        <li><strong>Daily routine:</strong> Cats feel secure with predictability. Feed at same times, play at same times, quiet time at same times.</li>
+                        <li><strong>Respect hiding:</strong> Never drag cat out of hiding spot. Hiding = coping mechanism. Remove hiding spot = removes security.</li>
+                        <li><strong>No punishment:</strong> Never yell, spray, hit. Cats don't understand punishment. They just learn to fear you.</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Pam Johnson-Bennett (Starting from Scratch), Jackson Galaxy</em></p>
+            </div>
+        </div>
+        
+        <!-- Strengthening Existing Bonds -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💪</span>
+                <h2 class="section-title">Strengthening an Existing Bond</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Already have a good relationship? Make it even stronger with these techniques.</p>
+                
+                <h4>🗣️ Talk to Your Cat</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Use their name positively:</strong> Say their name before good things (meals, play, treats). Never yell their name in anger.</li>
+                        <li><strong>Narrate your actions:</strong> "I'm getting your dinner now." "Let's play!" Cats learn to associate words with actions.</li>
+                        <li><strong>Respond to vocalizations:</strong> If cat meows at you, acknowledge them. "Yes, I hear you." Even if you don't understand, response = validation.</li>
+                        <li><strong>Tone matters more than words:</strong> High, soft voice = friendly. Low, harsh = threatening. Use baby talk if you want — cats respond to tone!</li>
+                    </ul>
+                </div>
+                
+                <h4>👁️ The Slow Blink</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Cat "kiss":</strong> When cat looks at you, close your eyes slowly for 2-3 seconds, then open. This is how cats say "I trust you / I love you."</li>
+                        <li><strong>Scientific proof:</strong> Studies show cats respond more positively to humans who slow blink at them. It signals non-aggression.</li>
+                        <li><strong>Use it often:</strong> Across the room, before approaching, during petting. Strengthens bond without physical touch.</li>
+                    </ul>
+                </div>
+                
+                <h4>🛏️ Respect Their Space</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Let them initiate contact:</strong> Cat rubs against you? Pet them. Cat walks away? Let them go. Forced affection = resentment.</li>
+                        <li><strong>Stop when they ask:</strong> Watch for tail-swishing, ear-back signals. Stop petting before they bite or swat.</li>
+                        <li><strong>Never corner them:</strong> Always leave escape route. Cat should feel they can leave at any time.</li>
+                        <li><strong>Don't wake them:</strong> Respect sleep. Cats sleep 16+ hours daily. Disturbing sleep = stress.</li>
+                    </ul>
+                </div>
+                
+                <h4>🎁 Learn Their Preferences</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Petting zones:</strong> Most cats like: cheeks, chin, forehead, base of ears. Avoid: belly, paws, tail, base of tail (sensitive for many).</li>
+                        <li><strong>Play style:</strong> Does your cat like chase toys? Pounce toys? Puzzle toys? Provide what THEY enjoy, not what you think is fun.</li>
+                        <li><strong>Treat preferences:</strong> Try different flavors/textures. Some cats love freeze-dried meat, others prefer soft treats, some like catnip.</li>
+                        <li><strong>Cuddle style:</strong> Some cats are lap cats. Some prefer sitting next to you. Some show affection by being in the same room. All are valid!</li>
+                    </ul>
+                </div>
+                
+                <h4>⏱️ Quality Time</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Daily play sessions:</strong> 10-15 minutes, 2x daily minimum. Bonding + exercise + mental stimulation.</li>
+                        <li><strong>Grooming sessions:</strong> Brush gently (if they enjoy it). Bonding + prevents matting + reduces hairballs.</li>
+                        <li><strong>Parallel play:</strong> You do your thing (read, work), cat does theirs (groom, nap) in same room. Comfortable silence = strong bond.</li>
+                        <li><strong>Bedtime routine:</strong> Many cats love bedtime rituals. Play → Treat → Settle on bed together = predictable, comforting.</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: John Bradshaw & Sarah Ellis (The Trainable Cat), Jackson Galaxy</em></p>
+            </div>
+        </div>
+        
+        <!-- Repairing Broken Trust -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔧</span>
+                <h2 class="section-title">Repairing Broken Trust</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Did something scare your cat? Accidentally step on their tail? Took them to the vet (traumatic!)? Here's how to rebuild trust.</p>
+                
+                <div class="key-points">
+                    <h4>🩹 Steps to Repair Trust</h4>
+                    <ul>
+                        <li><strong>Give space immediately:</strong> Don't chase or try to comfort right away. Let them retreat to safe spot.</li>
+                        <li><strong>Bribery works:</strong> After 10-30 minutes, bring high-value treat. Leave it near them, walk away. Don't force interaction.</li>
+                        <li><strong>Return to basics:</strong> Let THEM approach YOU. Sit on floor, offer treat from hand, slow blink. Back to trust-building 101.</li>
+                        <li><strong>Positive associations:</strong> For vet-related trauma: Give treat in carrier daily for a week. Associate carrier with good things again.</li>
+                        <li><strong>Be patient:</strong> May take days to weeks depending on severity of scare. Cats remember, but they also forgive when you prove you're safe.</li>
+                        <li><strong>Never punish fear:</strong> If cat hisses/swats after trauma, they're scared, not "bad." Punishment worsens fear.</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ When to Get Help</h4>
+                    <p>If cat won't come out of hiding after 24-48 hours, refuses food, or shows extreme fear (urinating/defecating from fear, constant hiding), consult your vet. May need:</p>
+                    <ul>
+                        <li>Medical check (pain/illness can cause behavior changes)</li>
+                        <li>Anti-anxiety medication (short-term, to help reset)</li>
+                        <li>Certified cat behaviorist (IAABC or similar credentials)</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Pam Johnson-Bennett, Certified Animal Behaviorists</em></p>
+            </div>
+        </div>
+        
+        <!-- Signs of a Strong Bond -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">✅</span>
+                <h2 class="section-title">Signs You Have a Strong Bond</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Wondering if your cat truly loves you? Here's how bonded cats show affection:</p>
+                
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Slow blinks directed at you:</strong> Cat "kisses" = deep affection</li>
+                        <li><strong>Following you room to room:</strong> Wants to be near you, not just food</li>
+                        <li><strong>Head bunting/cheek rubbing:</strong> Scent-marking you as family</li>
+                        <li><strong>Kneading on you:</strong> Regression to kitten behavior (comfort, security)</li>
+                        <li><strong>Bringing you "gifts":</strong> Toys (or, uh, dead mice) = sharing prey, ultimate trust</li>
+                        <li><strong>Showing belly:</strong> Vulnerable position = trusts you completely (even if they don't want belly rubs!)</li>
+                        <li><strong>Grooming you:</strong> Licking your hair, hands = treating you like family</li>
+                        <li><strong>Sleeping on/near you:</strong> Cats are vulnerable when sleeping. Choosing to sleep near you = trust.</li>
+                        <li><strong>Greeting you at door:</strong> Excited to see you return = bonded</li>
+                        <li><strong>Vocalizing with you:</strong> Meowing, chirping, trilling when you talk to them = conversation</li>
+                        <li><strong>"Making biscuits" with paws:</strong> Kneading = contentment, regression to nursing kittenhood</li>
+                        <li><strong>Sitting with you (even without touch):</strong> Parallel sitting = comfortable companionship</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 20px; font-style: italic; color: var(--gray-700);">Remember: Not all cats are lap cats or cuddly. Some show love by being in the same room, slow blinking from across the room, or bringing you toys. Every cat has their own "love language."</p>
+                
+                <p><em>Source: John Bradshaw (Cat Sense), Jackson Galaxy</em></p>
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Cats bond through choice, not submission</strong> — respect their autonomy</li>
+                        <li><strong>Let them initiate contact</strong> — forced affection breaks trust</li>
+                        <li><strong>Read body language</strong> — stop petting when they signal "enough"</li>
+                        <li><strong>Food + play = fastest bonding</strong> — positive associations with you</li>
+                        <li><strong>Slow blink = "I love you"</strong> — use it often</li>
+                        <li><strong>Patience with shy cats</strong> — trust builds slowly (weeks to months)</li>
+                        <li><strong>Consistency builds security</strong> — predictable routines reduce stress</li>
+                        <li><strong>Never punish</strong> — cats don't understand punishment, only fear you</li>
+                        <li><strong>Respect their space</strong> — let them approach, leave escape routes</li>
+                        <li><strong>Not all cats are lap cats</strong> — love comes in many forms</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border-left: 4px solid #C0A0E5;">
+                    <strong>💡 Bottom line:</strong> A strong cat-human bond is built on mutual respect, patience, and understanding. Your cat chooses to love you — and that makes their affection all the more meaningful.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Bradshaw, John. <em>Cat Sense: How the New Feline Science Can Make You a Better Friend to Your Pet.</em> Basic Books, 2013.</li>
+            <li>Bradshaw, John & Sarah Ellis. <em>The Trainable Cat: A Practical Guide to Making Life Happier for You and Your Cat.</em> Basic Books, 2016.</li>
+            <li>Johnson-Bennett, Pam. <em>Think Like a Cat: How to Raise a Well-Adjusted Cat—Not a Sour Puss.</em> Penguin Books, 2011.</li>
+            <li>Johnson-Bennett, Pam. <em>Starting from Scratch: How to Correct Behavior Problems in Your Adult Cat.</em> Penguin Books, 2007.</li>
+            <li>Galaxy, Jackson. <em>Total Cat Mojo: The Ultimate Guide to Life with Your Cat.</em> TarcherPerigee, 2017.</li>
+            <li>American College of Veterinary Behaviorists (ACVB). <em>Decoding Your Cat.</em> Mariner Books, 2020.</li>
+            <li>Humphrey, T., et al. "The role of cat eye narrowing movements in cat-human communication." <em>Scientific Reports</em>, 2020; 10: 16503.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_bonding') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_bonding');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_bonding', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_bonding') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Bonding & Trust Building Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

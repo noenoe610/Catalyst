@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .back-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s;
+            font-size: 22px; text-decoration: none;
+        }
+        .back-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Permission Banner ── */
+        .permission-banner {
+            background: var(--warning); color: white;
+            padding: var(--space-4); border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4); display: flex;
+            align-items: center; gap: var(--space-3);
+        }
+        .permission-icon { font-size: 32px; }
+        .permission-content { flex: 1; }
+        .permission-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .permission-text { font-size: 13px; opacity: 0.95; }
+        .permission-btn {
+            background: white; color: var(--warning);
+            border: none; padding: 10px 20px; border-radius: var(--radius-full);
+            font-size: 13px; font-weight: 700; cursor: pointer;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        .card-title {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            display: flex; align-items: center; gap: var(--space-2);
+        }
+
+        /* ── Reminder Item ── */
+        .reminder-item {
+            padding: var(--space-4); background: var(--gray-50);
+            border-radius: var(--radius-md); margin-bottom: var(--space-3);
+            border: 2px solid var(--gray-200); transition: all 0.2s;
+        }
+        .reminder-item.enabled {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .reminder-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: var(--space-2);
+        }
+        .reminder-info { flex: 1; }
+        .reminder-name {
+            font-size: 15px; font-weight: 600; color: var(--gray-900);
+            display: flex; align-items: center; gap: var(--space-2);
+        }
+        .reminder-desc {
+            font-size: 13px; color: var(--gray-600); margin-top: 2px;
+        }
+        .reminder-toggle {
+            width: 52px; height: 28px; background: var(--gray-300);
+            border-radius: 14px; position: relative; cursor: pointer;
+            transition: all 0.2s; border: none;
+        }
+        .reminder-toggle.on {
+            background: var(--primary);
+        }
+        .reminder-toggle::after {
+            content: ''; position: absolute; left: 2px; top: 2px;
+            width: 24px; height: 24px; background: white;
+            border-radius: 50%; transition: all 0.2s;
+        }
+        .reminder-toggle.on::after {
+            left: 26px;
+        }
+        .reminder-settings {
+            display: none; margin-top: var(--space-3);
+            padding-top: var(--space-3); border-top: 1px solid var(--gray-200);
+        }
+        .reminder-settings.visible { display: block; }
+        .setting-row {
+            display: flex; align-items: center; gap: var(--space-2);
+            margin-bottom: var(--space-2);
+        }
+        .setting-label {
+            font-size: 13px; color: var(--gray-700); font-weight: 600;
+            min-width: 100px;
+        }
+        .setting-input {
+            flex: 1; padding: 8px 12px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md); font-size: 14px; font-family: inherit;
+        }
+        .setting-input:focus {
+            outline: none; border-color: var(--primary);
+        }
+
+        /* ── Info Box ── */
+        .info-box {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            border-radius: var(--radius-lg); padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .info-title {
+            font-size: 14px; font-weight: 700; color: var(--primary-darker);
+            margin-bottom: var(--space-2); display: flex; align-items: center;
+            gap: var(--space-2);
+        }
+        .info-text {
+            font-size: 13px; color: var(--gray-700); line-height: 1.6;
+        }
+
+        /* ── Custom Reminder List ── */
+        .custom-list {
+            display: flex; flex-direction: column; gap: var(--space-2);
+        }
+        .custom-item {
+            background: var(--gray-50); padding: var(--space-3);
+            border-radius: var(--radius-md); display: flex;
+            justify-content: space-between; align-items: center;
+            border: 2px solid var(--gray-200);
+        }
+        .custom-item-info { flex: 1; }
+        .custom-item-title {
+            font-size: 14px; font-weight: 600; color: var(--gray-900);
+        }
+        .custom-item-time {
+            font-size: 12px; color: var(--gray-500); margin-top: 2px;
+        }
+        .custom-item-delete {
+            background: var(--error); border: none; color: white;
+            padding: 6px 12px; border-radius: var(--radius-full);
+            font-size: 12px; font-weight: 600; cursor: pointer;
+        }
+
+        .add-custom-btn {
+            width: 100%; padding: 12px; background: var(--primary);
+            border: 2px solid var(--primary-dark); color: white;
+            border-radius: var(--radius-full); font-size: 14px;
+            font-weight: 600; cursor: pointer;
+        }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); z-index: 1000;
+            display: none; align-items: flex-end; justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: white; border-radius: 20px 20px 0 0;
+            width: 100%; max-width: 600px; padding: var(--space-6);
+            max-height: 80vh; overflow-y: auto;
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: var(--space-6);
+        }
+        .modal-title {
+            font-size: 20px; font-weight: 700; color: var(--gray-900);
+        }
+        .modal-close {
+            width: 32px; height: 32px; border: none; background: var(--gray-100);
+            border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--gray-600);
+        }
+        .form-group {
+            margin-bottom: var(--space-4);
+        }
+        .form-label {
+            display: block; font-size: 13px; font-weight: 600;
+            color: var(--gray-700); margin-bottom: var(--space-2);
+        }
+        .form-input {
+            width: 100%; padding: 12px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md); font-size: 15px; font-family: inherit;
+        }
+        .form-input:focus {
+            outline: none; border-color: var(--primary);
+        }
+        .btn-primary {
+            width: 100%; padding: 14px; background: var(--primary);
+            border: 2px solid var(--primary-dark); color: white;
+            border-radius: var(--radius-full); font-size: 15px; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div class="top-bar-title">Reminders & Notifications</div>
+    <div style="width:40px"></div>
+</div>
+
+<!-- Container -->
+<div class="container">
+    
+    <!-- Permission Banner -->
+    <div class="permission-banner" id="permissionBanner" style="display:none;">
+        <div class="permission-icon">🔔</div>
+        <div class="permission-content">
+            <div class="permission-title">Enable Notifications</div>
+            <div class="permission-text">Allow notifications to receive reminders</div>
+        </div>
+        <button class="permission-btn" onclick="requestPermission()">Enable</button>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box">
+        <div class="info-title">💡 How Reminders Work</div>
+        <div class="info-text">
+            Set up reminders for medications, vet appointments, and daily check-ins. 
+            You'll get browser notifications at the times you choose. Make sure notifications are enabled!
+        </div>
+    </div>
+
+    <!-- Daily Reminders -->
+    <div class="card">
+        <div class="card-title">⏰ Daily Reminders</div>
+        
+        <div class="reminder-item" id="checkin-reminder">
+            <div class="reminder-header">
+                <div class="reminder-info">
+                    <div class="reminder-name">😊 Daily Check-in</div>
+                    <div class="reminder-desc">Remind me to log how my cat is doing</div>
+                </div>
+                <button class="reminder-toggle" onclick="toggleReminder('checkin')"></button>
+            </div>
+            <div class="reminder-settings" id="checkin-settings">
+                <div class="setting-row">
+                    <span class="setting-label">Time:</span>
+                    <input type="time" class="setting-input" id="checkin-time" value="09:00" onchange="saveReminderSettings('checkin')">
+                </div>
+            </div>
+        </div>
+
+        <div class="reminder-item" id="weight-reminder">
+            <div class="reminder-header">
+                <div class="reminder-info">
+                    <div class="reminder-name">⚖️ Weekly Weight Log</div>
+                    <div class="reminder-desc">Remind me to log my cat's weight</div>
+                </div>
+                <button class="reminder-toggle" onclick="toggleReminder('weight')"></button>
+            </div>
+            <div class="reminder-settings" id="weight-settings">
+                <div class="setting-row">
+                    <span class="setting-label">Day:</span>
+                    <select class="setting-input" id="weight-day" onchange="saveReminderSettings('weight')">
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                        <option value="0" selected>Sunday</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">Time:</span>
+                    <input type="time" class="setting-input" id="weight-time" value="10:00" onchange="saveReminderSettings('weight')">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medication Reminders -->
+    <div class="card">
+        <div class="card-title">💊 Medication Reminders</div>
+        <div id="medReminders">
+            <p style="font-size:13px;color:var(--gray-500);text-align:center;padding:20px;">
+                No active medications. Add medications in Health Tracker to get reminders.
+            </p>
+        </div>
+    </div>
+
+    <!-- Vet Appointment Reminders -->
+    <div class="card">
+        <div class="card-title">🏥 Vet Appointment Reminders</div>
+        
+        <div class="reminder-item" id="vet-reminder">
+            <div class="reminder-header">
+                <div class="reminder-info">
+                    <div class="reminder-name">🏥 Upcoming Appointments</div>
+                    <div class="reminder-desc">Get reminded 1 week and 1 day before vet visits</div>
+                </div>
+                <button class="reminder-toggle on" onclick="toggleReminder('vet')"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Reminders -->
+    <div class="card">
+        <div class="card-title">⏰ Custom Reminders</div>
+        <div class="custom-list" id="customList">
+            <p style="font-size:13px;color:var(--gray-500);text-align:center;padding:20px;">
+                No custom reminders yet
+            </p>
+        </div>
+        <button class="add-custom-btn" onclick="openCustomModal()">+ Add Custom Reminder</button>
+    </div>
+    
+</div>
+
+<!-- Custom Reminder Modal -->
+<div class="modal-overlay" id="customModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Add Custom Reminder</div>
+            <button class="modal-close" onclick="closeCustomModal()">✕</button>
+        </div>
+        <form onsubmit="saveCustomReminder(event)">
+            <div class="form-group">
+                <label class="form-label">Reminder Title</label>
+                <input type="text" class="form-input" id="custom-title" placeholder="e.g., Give flea medication" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-input" id="custom-date" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Time</label>
+                <input type="time" class="form-input" id="custom-time" value="09:00" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Repeat</label>
+                <select class="form-input" id="custom-repeat">
+                    <option value="once">Once</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">Save Reminder</button>
+        </form>
+    </div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a href="library.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a href="community.html" class="nav-item">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // REMINDER SYSTEM
+    // ══════════════════════════════════════════════════════════════
+    
+    const STORAGE_KEY = 'catalyst_reminders';
+    let reminders = {
+        checkin: { enabled: false, time: '09:00' },
+        weight: { enabled: false, day: 0, time: '10:00' },
+        vet: { enabled: true },
+        custom: []
+    };
+
+    // ── Initialize ──
+    function init() {
+        loadReminders();
+        checkNotificationPermission();
+        renderMedReminders();
+        renderCustomReminders();
+        updateUI();
+        startReminderChecker();
+    }
+
+    // ── Load Reminders ──
+    function loadReminders() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            reminders = { ...reminders, ...JSON.parse(stored) };
+        }
+    }
+
+    // ── Save Reminders ──
+    function saveReminders() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
+    }
+
+    // ── Check Notification Permission ──
+    function checkNotificationPermission() {
+        if (!('Notification' in window)) {
+            return;
+        }
+
+        if (Notification.permission === 'default') {
+            document.getElementById('permissionBanner').style.display = 'flex';
+        } else if (Notification.permission === 'granted') {
+            document.getElementById('permissionBanner').style.display = 'none';
+        }
+    }
+
+    // ── Request Permission ──
+    async function requestPermission() {
+        if (!('Notification' in window)) {
+            alert('Your browser doesn\'t support notifications');
+            return;
+        }
+
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+            document.getElementById('permissionBanner').style.display = 'none';
+            showNotification('✅ Notifications Enabled!', 'You\'ll now receive reminders from Catalyst');
+        }
+    }
+
+    // ── Toggle Reminder ──
+    function toggleReminder(type) {
+        reminders[type].enabled = !reminders[type].enabled;
+        saveReminders();
+        updateUI();
+
+        if (reminders[type].enabled) {
+            showToast(`✅ ${type.charAt(0).toUpperCase() + type.slice(1)} reminder enabled`);
+        }
+    }
+
+    // ── Save Reminder Settings ──
+    function saveReminderSettings(type) {
+        if (type === 'checkin') {
+            reminders.checkin.time = document.getElementById('checkin-time').value;
+        } else if (type === 'weight') {
+            reminders.weight.day = parseInt(document.getElementById('weight-day').value);
+            reminders.weight.time = document.getElementById('weight-time').value;
+        }
+        saveReminders();
+        showToast('💾 Settings saved');
+    }
+
+    // ── Update UI ──
+    function updateUI() {
+        // Update checkin reminder
+        const checkinItem = document.getElementById('checkin-reminder');
+        const checkinToggle = checkinItem.querySelector('.reminder-toggle');
+        const checkinSettings = document.getElementById('checkin-settings');
+        
+        if (reminders.checkin.enabled) {
+            checkinItem.classList.add('enabled');
+            checkinToggle.classList.add('on');
+            checkinSettings.classList.add('visible');
+            document.getElementById('checkin-time').value = reminders.checkin.time;
+        } else {
+            checkinItem.classList.remove('enabled');
+            checkinToggle.classList.remove('on');
+            checkinSettings.classList.remove('visible');
+        }
+
+        // Update weight reminder
+        const weightItem = document.getElementById('weight-reminder');
+        const weightToggle = weightItem.querySelector('.reminder-toggle');
+        const weightSettings = document.getElementById('weight-settings');
+        
+        if (reminders.weight.enabled) {
+            weightItem.classList.add('enabled');
+            weightToggle.classList.add('on');
+            weightSettings.classList.add('visible');
+            document.getElementById('weight-day').value = reminders.weight.day;
+            document.getElementById('weight-time').value = reminders.weight.time;
+        } else {
+            weightItem.classList.remove('enabled');
+            weightToggle.classList.remove('on');
+            weightSettings.classList.remove('visible');
+        }
+
+        // Update vet reminder
+        const vetToggle = document.getElementById('vet-reminder').querySelector('.reminder-toggle');
+        if (reminders.vet.enabled) {
+            vetToggle.classList.add('on');
+        } else {
+            vetToggle.classList.remove('on');
+        }
+    }
+
+    // ── Render Med Reminders ──
+    function renderMedReminders() {
+        const meds = JSON.parse(localStorage.getItem('catalyst_health_meds') || '{}');
+        const cats = JSON.parse(localStorage.getItem('catalyst_cats') || '[]');
+        
+        let activeMeds = [];
+        cats.forEach(cat => {
+            const catMeds = meds[cat.id] || [];
+            catMeds.forEach(med => {
+                if (!med.endDate || new Date(med.endDate) >= new Date()) {
+                    activeMeds.push({ ...med, catName: cat.name });
+                }
+            });
+        });
+
+        const container = document.getElementById('medReminders');
+        
+        if (activeMeds.length === 0) {
+            container.innerHTML = `<p style="font-size:13px;color:var(--gray-500);text-align:center;padding:20px;">
+                No active medications. Add medications in Health Tracker to get reminders.
+            </p>`;
+            return;
+        }
+
+        container.innerHTML = activeMeds.map(med => `
+            <div class="reminder-item enabled">
+                <div class="reminder-header">
+                    <div class="reminder-info">
+                        <div class="reminder-name">💊 ${med.name}</div>
+                        <div class="reminder-desc">${med.catName} • ${med.frequency}</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ── Custom Reminders ──
+    function renderCustomReminders() {
+        const container = document.getElementById('customList');
+        
+        if (!reminders.custom || reminders.custom.length === 0) {
+            container.innerHTML = `<p style="font-size:13px;color:var(--gray-500);text-align:center;padding:20px;">
+                No custom reminders yet
+            </p>`;
+            return;
+        }
+
+        container.innerHTML = reminders.custom.map((rem, index) => `
+            <div class="custom-item">
+                <div class="custom-item-info">
+                    <div class="custom-item-title">${rem.title}</div>
+                    <div class="custom-item-time">
+                        ${rem.date} at ${rem.time} ${rem.repeat !== 'once' ? '• Repeats ' + rem.repeat : ''}
+                    </div>
+                </div>
+                <button class="custom-item-delete" onclick="deleteCustomReminder(${index})">Delete</button>
+            </div>
+        `).join('');
+    }
+
+    function openCustomModal() {
+        document.getElementById('customModal').classList.add('open');
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('custom-date').value = tomorrow.toISOString().split('T')[0];
+    }
+
+    function closeCustomModal() {
+        document.getElementById('customModal').classList.remove('open');
+    }
+
+    function saveCustomReminder(e) {
+        e.preventDefault();
+        
+        const custom = {
+            id: Date.now(),
+            title: document.getElementById('custom-title').value,
+            date: document.getElementById('custom-date').value,
+            time: document.getElementById('custom-time').value,
+            repeat: document.getElementById('custom-repeat').value
+        };
+
+        reminders.custom.push(custom);
+        saveReminders();
+        renderCustomReminders();
+        closeCustomModal();
+        showToast('✅ Custom reminder added');
+        
+        e.target.reset();
+    }
+
+    function deleteCustomReminder(index) {
+        if (!confirm('Delete this reminder?')) return;
+        reminders.custom.splice(index, 1);
+        saveReminders();
+        renderCustomReminders();
+        showToast('🗑️ Reminder deleted');
+    }
+
+    // ── Reminder Checker ──
+    function startReminderChecker() {
+        // Check every minute
+        setInterval(checkReminders, 60000);
+        checkReminders(); // Check immediately
+    }
+
+    function checkReminders() {
+        const now = new Date();
+        const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        const currentDay = now.getDay();
+
+        // Check daily check-in
+        if (reminders.checkin.enabled && reminders.checkin.time === currentTime) {
+            const cats = JSON.parse(localStorage.getItem('catalyst_cats') || '[]');
+            const catName = cats[0]?.name || 'your cat';
+            showNotification(`😊 Daily Check-in`, `How's ${catName} doing today?`, 'health.html');
+        }
+
+        // Check weekly weight
+        if (reminders.weight.enabled && reminders.weight.day === currentDay && reminders.weight.time === currentTime) {
+            showNotification('⚖️ Weekly Weight Log', 'Time to log your cat\'s weight!', 'health.html');
+        }
+
+        // Check custom reminders
+        reminders.custom.forEach(rem => {
+            const remDate = new Date(rem.date);
+            if (remDate.toDateString() === now.toDateString() && rem.time === currentTime) {
+                showNotification('⏰ Reminder', rem.title);
+            }
+        });
+    }
+
+    // ── Show Notification ──
+    function showNotification(title, body, url) {
+        if (Notification.permission !== 'granted') return;
+
+        const notification = new Notification(title, {
+            body: body,
+            icon: '🐱',
+            badge: '🔔',
+            tag: 'catalyst-reminder'
+        });
+
+        if (url) {
+            notification.onclick = function() {
+                window.focus();
+                window.location.href = url;
+                notification.close();
+            };
+        }
+    }
+
+    // ── Toast ──
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+            background: #1F2937; color: white; padding: 12px 24px;
+            border-radius: 999px; font-size: 14px; font-weight: 600;
+            z-index: 10000; opacity: 0; transition: opacity 0.3s;
+        `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => toast.style.opacity = '1', 10);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => document.body.removeChild(toast), 300);
+        }, 2700);
+    }
+
+    // ── Initialize ──
+    init();
+</script>
+
+</body>
+</html>

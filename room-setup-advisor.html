@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Setup Advisor - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .back-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s;
+            font-size: 22px; text-decoration: none;
+        }
+        .back-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Info Box ── */
+        .info-box {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            border-radius: var(--radius-lg); padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .info-title {
+            font-size: 14px; font-weight: 700; color: var(--primary-darker);
+            margin-bottom: var(--space-2);
+        }
+        .info-text {
+            font-size: 13px; color: var(--gray-700); line-height: 1.6;
+        }
+
+        /* ── Room Selector ── */
+        .room-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3); margin-bottom: var(--space-6);
+        }
+        .room-card {
+            background: var(--white); border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg); padding: var(--space-5);
+            text-align: center; cursor: pointer; transition: all 0.2s;
+        }
+        .room-card:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .room-card.selected {
+            background: var(--primary); border-color: var(--primary-dark);
+        }
+        .room-icon {
+            font-size: 48px; margin-bottom: var(--space-2);
+        }
+        .room-name {
+            font-size: 15px; font-weight: 700; color: var(--gray-900);
+        }
+        .room-card.selected .room-name { color: white; }
+
+        /* ── Analysis Section ── */
+        .analysis-section {
+            display: none;
+        }
+        .analysis-section.active {
+            display: block;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4); border: 2px solid var(--primary-light);
+        }
+        .card-title {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-4); display: flex; align-items: center;
+            gap: var(--space-2);
+        }
+
+        /* ── Checklist ── */
+        .checklist {
+            display: flex; flex-direction: column; gap: var(--space-2);
+        }
+        .checklist-item {
+            display: flex; align-items: center; gap: var(--space-3);
+            padding: var(--space-3); background: var(--gray-50);
+            border: 2px solid var(--gray-200); border-radius: var(--radius-md);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .checklist-item:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .checklist-item.checked {
+            background: #D1FAE5; border-color: var(--success);
+        }
+        .checkbox {
+            width: 24px; height: 24px; border: 2px solid var(--gray-300);
+            border-radius: 6px; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; background: white;
+        }
+        .checklist-item.checked .checkbox {
+            background: var(--success); border-color: var(--success);
+            color: white;
+        }
+        .checklist-label {
+            flex: 1; font-size: 14px; color: var(--gray-900);
+            font-weight: 500;
+        }
+
+        /* ── Recommendations ── */
+        .recommendation {
+            padding: var(--space-4); background: var(--gray-50);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-md); margin-bottom: var(--space-3);
+        }
+        .recommendation.warning {
+            background: #FEF3C7; border-color: var(--warning);
+        }
+        .recommendation.success {
+            background: #D1FAE5; border-color: var(--success);
+        }
+        .recommendation-title {
+            font-size: 15px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .recommendation-text {
+            font-size: 14px; color: var(--gray-700); line-height: 1.6;
+        }
+
+        /* ── Safety Warnings ── */
+        .safety-list {
+            display: flex; flex-direction: column; gap: var(--space-3);
+        }
+        .safety-item {
+            display: flex; gap: var(--space-3); padding: var(--space-3);
+            background: #FEE2E2; border: 2px solid var(--error);
+            border-radius: var(--radius-md);
+        }
+        .safety-icon {
+            font-size: 24px; flex-shrink: 0;
+        }
+        .safety-content {
+            flex: 1;
+        }
+        .safety-title {
+            font-size: 14px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .safety-desc {
+            font-size: 13px; color: var(--gray-700);
+        }
+
+        /* ── Score ── */
+        .score-card {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg); padding: var(--space-6);
+            text-align: center; margin-bottom: var(--space-4);
+        }
+        .score-number {
+            font-size: 64px; font-weight: 900; color: var(--primary-darker);
+            margin-bottom: var(--space-2);
+        }
+        .score-label {
+            font-size: 16px; font-weight: 600; color: var(--gray-700);
+        }
+        .score-desc {
+            font-size: 14px; color: var(--gray-600); margin-top: var(--space-2);
+        }
+
+        /* ── Action Button ── */
+        .btn-primary {
+            width: 100%; padding: 14px; background: var(--primary);
+            border: 2px solid var(--primary-dark); color: white;
+            border-radius: var(--radius-full); font-size: 15px; font-weight: 600;
+            cursor: pointer; font-family: inherit; margin-top: var(--space-4);
+        }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div class="top-bar-title">Room Setup Advisor</div>
+    <div style="width:40px"></div>
+</div>
+
+<!-- Container -->
+<div class="container">
+
+    <!-- Info Box -->
+    <div class="info-box">
+        <div class="info-title">🏠 Optimize Your Home for Your Cat</div>
+        <div class="info-text">
+            Select a room type to get personalized setup recommendations, safety tips, and a checklist of essential items.
+        </div>
+    </div>
+
+    <!-- Room Selection -->
+    <div class="card">
+        <div class="card-title">📍 Select Room Type</div>
+        <div class="room-grid">
+            <div class="room-card" onclick="selectRoom('bedroom', this)">
+                <div class="room-icon">🛏️</div>
+                <div class="room-name">Bedroom</div>
+            </div>
+            <div class="room-card" onclick="selectRoom('bathroom', this)">
+                <div class="room-icon">🚿</div>
+                <div class="room-name">Bathroom</div>
+            </div>
+            <div class="room-card" onclick="selectRoom('kitchen', this)">
+                <div class="room-icon">🍽️</div>
+                <div class="room-name">Kitchen</div>
+            </div>
+            <div class="room-card" onclick="selectRoom('living', this)">
+                <div class="room-icon">🛋️</div>
+                <div class="room-name">Living Room</div>
+            </div>
+            <div class="room-card" onclick="selectRoom('catroom', this)">
+                <div class="room-icon">🐱</div>
+                <div class="room-name">Cat Room</div>
+            </div>
+            <div class="room-card" onclick="selectRoom('office', this)">
+                <div class="room-icon">💻</div>
+                <div class="room-name">Home Office</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis Results -->
+    <div class="analysis-section" id="analysisSection">
+
+        <!-- Score -->
+        <div class="score-card">
+            <div class="score-number" id="scoreNumber">0</div>
+            <div class="score-label" id="scoreLabel">Cat-Friendly Score</div>
+            <div class="score-desc" id="scoreDesc">Check items below to improve your score</div>
+        </div>
+
+        <!-- What You Have -->
+        <div class="card">
+            <div class="card-title">✓ What's in This Room?</div>
+            <div class="checklist" id="checklist">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Safety Warnings -->
+        <div class="card">
+            <div class="card-title">⚠️ Safety Watch-Outs</div>
+            <div class="safety-list" id="safetyList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="card">
+            <div class="card-title">💡 Recommendations</div>
+            <div id="recommendations">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <button class="btn-primary" onclick="analyzeAnother()">Analyze Another Room</button>
+
+    </div>
+
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a href="library.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a href="community.html" class="nav-item">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // ROOM SETUP ADVISOR
+    // ══════════════════════════════════════════════════════════════
+
+    const ROOM_DATA = {
+        bedroom: {
+            name: 'Bedroom',
+            icon: '🛏️',
+            checklist: [
+                { id: 'bed_access', label: 'Access to bed or high sleeping spot' },
+                { id: 'window_perch', label: 'Window perch or view' },
+                { id: 'hiding_spot', label: 'Hiding spot (under bed, closet, box)' },
+                { id: 'scratch_post', label: 'Scratching post or mat' },
+                { id: 'quiet_zone', label: 'Quiet, low-traffic sleeping area' },
+                { id: 'night_light', label: 'Night light for visibility' }
+            ],
+            safety: [
+                { icon: '⚠️', title: 'Window blind cords', desc: 'Can cause strangulation - tie up or use cordless blinds' },
+                { icon: '🚫', title: 'Under-bed storage', desc: 'Ensure safe access or block completely to prevent hiding-related stress' },
+                { icon: '💡', title: 'Electrical cords', desc: 'Cover or hide lamp and charger cords to prevent chewing' },
+                { icon: '🌿', title: 'Toxic plants', desc: 'Remove lilies, pothos, and other toxic bedroom plants' }
+            ],
+            ideal: [
+                'Elevated sleeping spots near windows',
+                'Multiple hiding options for security',
+                'Scratching surfaces to mark territory',
+                'Quiet space away from household activity'
+            ],
+            tips: [
+                'Place cat bed on nightstand or dresser for elevated sleep',
+                'Leave closet door cracked for safe hiding access',
+                'Add vertical space with wall-mounted shelves',
+                'Use blackout curtains if cat wakes you at dawn'
+            ]
+        },
+        bathroom: {
+            name: 'Bathroom',
+            icon: '🚿',
+            checklist: [
+                { id: 'litter_box', label: 'Litter box (quiet, private location)' },
+                { id: 'water_source', label: 'Fresh water bowl or fountain' },
+                { id: 'ventilation', label: 'Good ventilation (fan or window)' },
+                { id: 'privacy', label: 'Door can stay cracked for access' },
+                { id: 'mat', label: 'Litter mat to catch tracking' }
+            ],
+            safety: [
+                { icon: '🚽', title: 'Toilet lid', desc: 'Keep closed - cats can fall in and drown' },
+                { icon: '🧴', title: 'Cleaning products', desc: 'Store in locked cabinet - many are toxic' },
+                { icon: '🪒', title: 'Small objects', desc: 'Keep razors, cotton swabs, hair ties secured - choking hazards' },
+                { icon: '💊', title: 'Medications', desc: 'Never leave pills out - even one can be fatal' }
+            ],
+            ideal: [
+                'Private, quiet litter box placement',
+                'Easy access 24/7 (door ajar or cat door)',
+                'Good air flow to reduce odors',
+                'Separate water source from litter'
+            ],
+            tips: [
+                'Place litter box away from loud appliances',
+                'Use a night light so they can find it',
+                'Keep door cracked at night with doorstop',
+                'Add exhaust fan or open window after cleaning'
+            ]
+        },
+        kitchen: {
+            name: 'Kitchen',
+            icon: '🍽️',
+            checklist: [
+                { id: 'food_station', label: 'Designated feeding station' },
+                { id: 'water_away', label: 'Water bowl separate from food' },
+                { id: 'elevated_bowls', label: 'Elevated bowls (optional for seniors)' },
+                { id: 'easy_clean', label: 'Easy-to-clean feeding area' },
+                { id: 'no_traffic', label: 'Low-traffic feeding spot' }
+            ],
+            safety: [
+                { icon: '🔥', title: 'Stovetop', desc: 'Never leave unattended - cats can jump on hot burners' },
+                { icon: '🗑️', title: 'Trash access', desc: 'Use locking lid - prevents ingestion of dangerous foods' },
+                { icon: '🍫', title: 'Toxic foods', desc: 'Secure chocolate, onions, garlic, grapes, xylitol products' },
+                { icon: '🔪', title: 'Sharp objects', desc: 'Store knives safely - cats can knock them off counters' }
+            ],
+            ideal: [
+                'Quiet corner for stress-free eating',
+                'Water placed away from food (natural preference)',
+                'No proximity to litter box',
+                'Non-slip mats under bowls'
+            ],
+            tips: [
+                'Feed in corner away from foot traffic',
+                'Use puzzle feeders to slow fast eaters',
+                'Place water in multiple locations',
+                'Clean feeding area daily to prevent ants'
+            ]
+        },
+        living: {
+            name: 'Living Room',
+            icon: '🛋️',
+            checklist: [
+                { id: 'cat_tree', label: 'Cat tree or vertical space' },
+                { id: 'scratch_furniture', label: 'Scratching posts near furniture' },
+                { id: 'window_access', label: 'Window perch or access' },
+                { id: 'toys', label: 'Toy storage/rotation system' },
+                { id: 'cozy_spot', label: 'Cozy spot on couch or chair' },
+                { id: 'hideaway', label: 'Hideaway or tunnel' }
+            ],
+            safety: [
+                { icon: '🪴', title: 'Houseplants', desc: 'Remove toxic varieties (lilies, sago palm, dieffenbachia)' },
+                { icon: '🔌', title: 'TV/device cords', desc: 'Secure all cables - electrocution and strangulation risk' },
+                { icon: '🕯️', title: 'Candles', desc: 'Never leave unattended - tails can catch fire' },
+                { icon: '🎄', title: 'Decorative items', desc: 'Secure breakables - falling objects can injure cats' }
+            ],
+            ideal: [
+                'Multiple levels of vertical space',
+                'Scratching options near favorite spots',
+                'Window access for entertainment',
+                'Clear pathways for zooming'
+            ],
+            tips: [
+                'Place cat tree near window for bird watching',
+                'Put scratching post next to couch corners',
+                'Rotate toys weekly to maintain interest',
+                'Create "highway" routes along walls and furniture'
+            ]
+        },
+        catroom: {
+            name: 'Dedicated Cat Room',
+            icon: '🐱',
+            checklist: [
+                { id: 'multi_litter', label: 'Multiple litter boxes (N+1 rule)' },
+                { id: 'cat_tree_large', label: 'Large cat tree or climbing wall' },
+                { id: 'toys_variety', label: 'Variety of toys and puzzles' },
+                { id: 'feeding_station', label: 'Feeding and water station' },
+                { id: 'perches', label: 'Multiple perches at different heights' },
+                { id: 'hideaways', label: 'Multiple hideaways and tunnels' },
+                { id: 'scratch_options', label: 'Scratching posts/pads (3+)' },
+                { id: 'enrichment', label: 'Rotating enrichment activities' }
+            ],
+            safety: [
+                { icon: '🪟', title: 'Window screens', desc: 'Ensure all screens are secure - prevent falls' },
+                { icon: '🚪', title: 'Door safety', desc: 'Prevent accidental lock-ins - remove interior locks' },
+                { icon: '🧵', title: 'String toys', desc: 'Supervise string/ribbon toys - intestinal blockage risk' },
+                { icon: '📦', title: 'Small spaces', desc: 'Check cats aren\'t trapped before closing doors' }
+            ],
+            ideal: [
+                'Floor-to-ceiling vertical options',
+                'Litter boxes in separate area from food/play',
+                'Multiple "zones" (sleep, play, eat, eliminate)',
+                'Enrichment rotation system'
+            ],
+            tips: [
+                'Install cat shelves in a "highway" pattern',
+                'Use room dividers to create zones',
+                'Add cardboard scratchers throughout',
+                'Set up bird feeder outside window for TV'
+            ]
+        },
+        office: {
+            name: 'Home Office',
+            icon: '💻',
+            checklist: [
+                { id: 'cat_bed_desk', label: 'Cat bed near or on desk' },
+                { id: 'perch_view', label: 'Window perch or shelf' },
+                { id: 'scratch_post_office', label: 'Scratching post' },
+                { id: 'safe_cables', label: 'Cable management system' },
+                { id: 'quiet_hideaway', label: 'Quiet hideaway for naps' }
+            ],
+            safety: [
+                { icon: '🖥️', title: 'Monitor stability', desc: 'Secure monitors - cats knock them over' },
+                { icon: '🔌', title: 'Cable hazards', desc: 'All cables in protective sleeves - chewing risk' },
+                { icon: '📎', title: 'Office supplies', desc: 'Secure rubber bands, paper clips, thumbtacks - ingestion hazards' },
+                { icon: '☕', title: 'Hot beverages', desc: 'Use spill-proof mugs - burn risk from knocked drinks' }
+            ],
+            ideal: [
+                'Desk-adjacent cat bed for companionship',
+                'Window view for stimulation during calls',
+                'Scratch post to redirect desk scratching',
+                'Closed storage to prevent "helping"'
+            ],
+            tips: [
+                'Place heated pad in cat bed during winter',
+                'Give cat a "desk job" with own cardboard box',
+                'Use cable raceways for all cords',
+                'Keep office door closed during important calls'
+            ]
+        }
+    };
+
+    let selectedRoom = null;
+    let checkedItems = new Set();
+
+    // ── Select Room ──
+    function selectRoom(roomType, element) {
+        selectedRoom = roomType;
+        checkedItems.clear();
+
+        // Update UI
+        document.querySelectorAll('.room-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+        
+        // Select the clicked element
+        if (element) {
+            element.classList.add('selected');
+        }
+
+        // Show analysis section
+        document.getElementById('analysisSection').classList.add('active');
+
+        // Render room analysis
+        renderAnalysis();
+
+        // Scroll to analysis
+        document.getElementById('analysisSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── Render Analysis ──
+    function renderAnalysis() {
+        const room = ROOM_DATA[selectedRoom];
+        
+        // Render checklist
+        renderChecklist(room.checklist);
+        
+        // Render safety
+        renderSafety(room.safety);
+        
+        // Render recommendations
+        renderRecommendations(room);
+        
+        // Update score
+        updateScore(room.checklist.length);
+    }
+
+    // ── Render Checklist ──
+    function renderChecklist(items) {
+        const container = document.getElementById('checklist');
+        
+        container.innerHTML = items.map(item => `
+            <div class="checklist-item" onclick="toggleChecklistItem('${item.id}')">
+                <div class="checkbox" id="check-${item.id}"></div>
+                <div class="checklist-label">${item.label}</div>
+            </div>
+        `).join('');
+    }
+
+    // ── Toggle Checklist Item ──
+    function toggleChecklistItem(itemId) {
+        if (checkedItems.has(itemId)) {
+            checkedItems.delete(itemId);
+        } else {
+            checkedItems.add(itemId);
+        }
+
+        const checkbox = document.getElementById(`check-${itemId}`);
+        const item = checkbox.closest('.checklist-item');
+        
+        if (checkedItems.has(itemId)) {
+            item.classList.add('checked');
+            checkbox.textContent = '✓';
+        } else {
+            item.classList.remove('checked');
+            checkbox.textContent = '';
+        }
+
+        updateScore(ROOM_DATA[selectedRoom].checklist.length);
+        renderRecommendations(ROOM_DATA[selectedRoom]);
+    }
+
+    // ── Update Score ──
+    function updateScore(total) {
+        const score = Math.round((checkedItems.size / total) * 100);
+        document.getElementById('scoreNumber').textContent = score;
+        
+        let label = '';
+        let desc = '';
+        
+        if (score >= 80) {
+            label = '🌟 Excellent Setup!';
+            desc = 'This room is very cat-friendly';
+        } else if (score >= 60) {
+            label = '👍 Good Setup';
+            desc = 'A few improvements would make it even better';
+        } else if (score >= 40) {
+            label = '⚠️ Needs Improvement';
+            desc = 'Several important items are missing';
+        } else {
+            label = '❌ Basic Setup';
+            desc = 'This room needs significant cat-friendly additions';
+        }
+        
+        document.getElementById('scoreLabel').textContent = label;
+        document.getElementById('scoreDesc').textContent = desc;
+    }
+
+    // ── Render Safety ──
+    function renderSafety(items) {
+        const container = document.getElementById('safetyList');
+        
+        container.innerHTML = items.map(item => `
+            <div class="safety-item">
+                <div class="safety-icon">${item.icon}</div>
+                <div class="safety-content">
+                    <div class="safety-title">${item.title}</div>
+                    <div class="safety-desc">${item.desc}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ── Render Recommendations ──
+    function renderRecommendations(room) {
+        const container = document.getElementById('recommendations');
+        let html = '';
+
+        // Check what's missing
+        const missing = room.checklist.filter(item => !checkedItems.has(item.id));
+        
+        if (checkedItems.size === room.checklist.length) {
+            html = `
+                <div class="recommendation success">
+                    <div class="recommendation-title">🎉 Perfect Setup!</div>
+                    <div class="recommendation-text">
+                        You have all the essential items for a cat-friendly ${room.name.toLowerCase()}. 
+                        Great job creating a comfortable space for your cat!
+                    </div>
+                </div>
+            `;
+        } else if (missing.length > 0) {
+            // Priority recommendations based on missing items
+            html += `
+                <div class="recommendation warning">
+                    <div class="recommendation-title">🔧 Missing Essentials</div>
+                    <div class="recommendation-text">
+                        Consider adding: ${missing.slice(0, 3).map(m => m.label.toLowerCase()).join(', ')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add room-specific tips
+        room.tips.forEach(tip => {
+            html += `
+                <div class="recommendation">
+                    <div class="recommendation-title">💡 Pro Tip</div>
+                    <div class="recommendation-text">${tip}</div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // ── Analyze Another Room ──
+    function analyzeAnother() {
+        selectedRoom = null;
+        checkedItems.clear();
+        
+        document.querySelectorAll('.room-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+        
+        document.getElementById('analysisSection').classList.remove('active');
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

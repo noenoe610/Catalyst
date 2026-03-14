@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breed-Specific Health Concerns - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../carer-menu.html" class="back-link">← Back to All Carers</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🧬</div>
+        <h1 class="carer-title">Breed-Specific Health Concerns</h1>
+        <p class="carer-subtitle">Search by breed to learn common health issues and preventive care</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Search & Filter -->
+        <div style="margin-bottom: 32px;">
+            <div style="position: relative; margin-bottom: 16px;">
+                <input 
+                    type="text" 
+                    id="breedSearch" 
+                    placeholder="Search for your cat's breed..." 
+                    onkeyup="filterBreeds()"
+                    style="width: 100%; padding: 14px 16px; border: 2px solid var(--gray-300); border-radius: 12px; font-size: 16px; font-family: inherit; outline: none;"
+                    onfocus="this.style.borderColor='var(--primary)'"
+                    onblur="this.style.borderColor='var(--gray-300)'"
+                >
+                <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--gray-400);">🔍</span>
+            </div>
+            
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="filter-btn active" onclick="filterByCategory('all')">All Breeds</button>
+                <button class="filter-btn" onclick="filterByCategory('flat-faced')">Flat-Faced</button>
+                <button class="filter-btn" onclick="filterByCategory('hairless')">Hairless</button>
+                <button class="filter-btn" onclick="filterByCategory('long-haired')">Long-Haired</button>
+                <button class="filter-btn" onclick="filterByCategory('large')">Large Breeds</button>
+                <button class="filter-btn" onclick="filterByCategory('common')">Most Common</button>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📖</span>
+                <h2 class="section-title">Understanding Breed-Specific Health Risks</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Purebred cats are more likely to have genetic health conditions than mixed-breed cats. Selective breeding for specific traits (flat faces, folded ears, hairlessness) can unintentionally concentrate genetic diseases.</p>
+                
+                <div class="key-points">
+                    <h4>💡 Key Points</h4>
+                    <ul>
+                        <li><strong>Mixed-breed (domestic shorthair/longhair) cats are generally healthier</strong> due to genetic diversity</li>
+                        <li><strong>Knowing your breed's risks</strong> helps you catch problems early</li>
+                        <li><strong>Not every cat will develop these conditions</strong> — this is about increased risk, not certainty</li>
+                        <li><strong>Regular vet checkups</strong> + breed-aware screening = early detection</li>
+                        <li><strong>Reputable breeders test for genetic diseases</strong> — ask for health clearances</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ A Note on "Designer" Breeds</h4>
+                    <p>Some breeds are created specifically for appearance, despite known health problems:</p>
+                    <ul>
+                        <li><strong>Scottish Fold</strong> — Folded ears come from cartilage defect; ALL have painful arthritis</li>
+                        <li><strong>Munchkin</strong> — Short legs from bone deformity; increased spinal issues</li>
+                        <li><strong>Extreme Persians</strong> — Ultra-flat faces cause breathing, eye, dental issues</li>
+                    </ul>
+                    <p><strong>Consider:</strong> Adopting breeds without deliberately bred deformities. Many vets and animal welfare groups oppose breeding cats with known health-compromising traits.</p>
+                </div>
+                
+                <p><em>Source: UC Davis Veterinary Genetics Laboratory, International Cat Care</em></p>
+            </div>
+        </div>
+        
+        <!-- Breed Database -->
+        <div id="breedDatabase">
+            <!-- Breeds will be filtered/displayed here by JavaScript -->
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>UC Davis Veterinary Genetics Laboratory. "Feline Genetic Disease Database." <em>vgl.ucdavis.edu</em>, 2024.</li>
+            <li>International Cat Care. "Inherited Disorders in Cats." <em>icatcare.org</em>, 2023.</li>
+            <li>Cornell Feline Health Center. "Breed-Related Health Issues." <em>Cornell University</em>, 2024.</li>
+            <li>Lyons, L.A. "Feline Genetics: Clinical Applications and Genetic Testing." <em>Topics in Companion Animal Medicine</em>, 2010.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My breed wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<style>
+.filter-btn {
+    padding: 8px 16px;
+    background: var(--white);
+    border: 2px solid var(--gray-300);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.filter-btn:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: var(--white);
+}
+
+.breed-card {
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+}
+
+.breed-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.breed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.breed-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-darker);
+}
+
+.breed-category {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--primary-bg);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-darker);
+}
+
+.breed-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.breed-content.expanded {
+    max-height: 2000px;
+}
+
+.health-risk {
+    background: var(--gray-50);
+    border-left: 4px solid var(--warning);
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+.health-risk h4 {
+    margin: 0 0 8px 0;
+    color: var(--gray-900);
+    font-size: 16px;
+}
+
+.health-risk p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gray-700);
+}
+
+.expand-breed-icon {
+    font-size: 18px;
+    color: var(--gray-500);
+    transition: transform 0.3s;
+}
+
+.breed-header.expanded .expand-breed-icon {
+    transform: rotate(180deg);
+}
+</style>
+
+<script>
+// Breed Database
+const breeds = [
+    {
+        name: "Persian",
+        categories: ["flat-faced", "long-haired", "common"],
+        risks: [
+            {
+                condition: "Polycystic Kidney Disease (PKD)",
+                description: "Genetic kidney disease affecting 30-40% of Persians. Cysts develop in kidneys, leading to kidney failure by middle age. Genetic test available - ask breeder for PKD-negative parents.",
+                screening: "Annual bloodwork, ultrasound if family history"
+            },
+            {
+                condition: "Brachycephalic Airway Syndrome",
+                description: "Flat face causes breathing difficulties, snoring, heat intolerance, dental crowding. 'Ultra-flat' Persians most affected.",
+                screening: "Monitor breathing, avoid heat/stress, dental exams"
+            },
+            {
+                condition: "Progressive Retinal Atrophy (PRA)",
+                description: "Inherited blindness. Night blindness first, progresses to complete blindness. No treatment.",
+                screening: "Genetic test available, annual eye exams"
+            },
+            {
+                condition: "Hypertrophic Cardiomyopathy (HCM)",
+                description: "Heart muscle thickening. Can cause sudden death. Genetic test available for some mutations.",
+                screening: "Annual cardiac ultrasound (echocardiogram)"
+            }
+        ]
+    },
+    {
+        name: "Maine Coon",
+        categories: ["large", "long-haired", "common"],
+        risks: [
+            {
+                condition: "Hypertrophic Cardiomyopathy (HCM)",
+                description: "Most common heart disease in Maine Coons (30% affected). Genetic test available. Can cause sudden death in young adults.",
+                screening: "Cardiac ultrasound annually, genetic testing"
+            },
+            {
+                condition: "Hip Dysplasia",
+                description: "Malformed hip joints cause arthritis, pain, limping. Large size increases risk.",
+                screening: "X-rays if limping, weight management critical"
+            },
+            {
+                condition: "Spinal Muscular Atrophy (SMA)",
+                description: "Genetic muscle wasting. Kittens affected show muscle tremors, weakness, abnormal gait. Genetic test available.",
+                screening: "Genetic testing before breeding"
+            },
+            {
+                condition: "Polycystic Kidney Disease (PKD)",
+                description: "Less common than in Persians but still present. Kidney cysts lead to failure.",
+                screening: "Annual bloodwork, ultrasound if symptoms"
+            }
+        ]
+    },
+    {
+        name: "Siamese / Oriental",
+        categories: ["common"],
+        risks: [
+            {
+                condition: "Progressive Retinal Atrophy (PRA)",
+                description: "Inherited blindness. Begins with night blindness. No treatment or cure.",
+                screening: "Annual eye exams, genetic test available"
+            },
+            {
+                condition: "Asthma / Bronchial Disease",
+                description: "Higher risk of feline asthma. Coughing, wheezing, difficulty breathing.",
+                screening: "Monitor breathing, chest X-rays if symptoms"
+            },
+            {
+                condition: "Amyloidosis",
+                description: "Abnormal protein deposits in liver, kidneys, pancreas. Can cause organ failure. More common in Siamese/Oriental bloodlines.",
+                screening: "Annual bloodwork (liver/kidney function)"
+            },
+            {
+                condition: "Lymphoma",
+                description: "Higher cancer risk than other breeds, especially intestinal lymphoma.",
+                screening: "Monitor appetite, weight, vomiting. Ultrasound if symptoms."
+            }
+        ]
+    },
+    {
+        name: "Ragdoll",
+        categories: ["large", "long-haired"],
+        risks: [
+            {
+                condition: "Hypertrophic Cardiomyopathy (HCM)",
+                description: "Heart muscle disease. Genetic mutation identified. Can cause sudden death or heart failure.",
+                screening: "Genetic testing, annual cardiac ultrasound"
+            },
+            {
+                condition: "Polycystic Kidney Disease (PKD)",
+                description: "Present in Ragdoll lines due to Persian ancestry. Kidney cysts cause failure.",
+                screening: "Genetic testing, annual bloodwork"
+            },
+            {
+                condition: "Feline Infectious Peritonitis (FIP) Susceptibility",
+                description: "May be more susceptible to FIP (fatal viral disease). Not genetic but bloodline-related stress susceptibility.",
+                screening: "No reliable test. Reduce stress, avoid overcrowding."
+            }
+        ]
+    },
+    {
+        name: "British Shorthair",
+        categories: ["common"],
+        risks: [
+            {
+                condition: "Hypertrophic Cardiomyopathy (HCM)",
+                description: "Common heart disease in British Shorthairs. Genetic mutations identified.",
+                screening: "Genetic testing, annual cardiac ultrasound"
+            },
+            {
+                condition: "Polycystic Kidney Disease (PKD)",
+                description: "Inherited from Persian ancestry. Kidney cysts develop over time.",
+                screening: "Genetic testing, annual bloodwork"
+            },
+            {
+                condition: "Hemophilia B",
+                description: "Blood clotting disorder. Affected males bleed excessively from minor injuries. Females are carriers.",
+                screening: "Genetic testing, monitor for excessive bleeding"
+            }
+        ]
+    },
+    {
+        name: "Scottish Fold",
+        categories: [],
+        risks: [
+            {
+                condition: "Osteochondrodysplasia (ALL Scottish Folds)",
+                description: "The gene causing folded ears ALSO causes painful, progressive arthritis in ALL Scottish Folds. Affects joints throughout body. No cure. Many vets and welfare groups oppose breeding this mutation.",
+                screening: "Pain management, joint supplements. Consider NOT supporting this breed."
+            },
+            {
+                condition: "Polycystic Kidney Disease (PKD)",
+                description: "Present due to Persian/British bloodlines.",
+                screening: "Genetic testing, annual bloodwork"
+            },
+            {
+                condition: "Cardiomyopathy",
+                description: "Heart disease common in Scottish Folds.",
+                screening: "Annual cardiac screening"
+            }
+        ]
+    },
+    {
+        name: "Sphynx (Hairless)",
+        categories: ["hairless"],
+        risks: [
+            {
+                condition: "Hypertrophic Cardiomyopathy (HCM)",
+                description: "Very high incidence. Heart muscle thickening. Can cause sudden death.",
+                screening: "Annual cardiac ultrasound, genetic testing"
+            },
+            {
+                condition: "Skin Issues",
+                description: "Without fur, oils build up on skin. Requires weekly bathing. Prone to yeast infections, acne, sunburn.",
+                screening: "Weekly baths, monitor for skin issues, avoid sun exposure"
+            },
+            {
+                condition: "Respiratory Infections",
+                description: "More susceptible to upper respiratory infections. Keep warm, avoid drafts.",
+                screening: "Monitor for sneezing, discharge. Vet if symptoms persist."
+            },
+            {
+                condition: "Temperature Regulation Issues",
+                description: "No fur = difficulty maintaining body temperature. Need warm environment (75-80°F).",
+                screening: "Provide heated beds, sweaters in winter"
+            }
+        ]
+    },
+    {
+        name: "Abyssinian",
+        categories: [],
+        risks: [
+            {
+                condition: "Progressive Retinal Atrophy (PRA)",
+                description: "Inherited blindness. Genetic test available.",
+                screening: "Genetic testing, annual eye exams"
+            },
+            {
+                condition: "Pyruvate Kinase Deficiency",
+                description: "Genetic red blood cell disorder causing anemia. Genetic test available.",
+                screening: "Genetic testing, monitor for weakness/lethargy"
+            },
+            {
+                condition: "Renal Amyloidosis",
+                description: "Protein deposits in kidneys. Leads to kidney failure, often young adults.",
+                screening: "Annual bloodwork, urinalysis"
+            },
+            {
+                condition: "Patellar Luxation",
+                description: "Kneecap slips out of place. Causes limping, arthritis.",
+                screening: "Monitor gait, X-rays if limping"
+            }
+        ]
+    },
+    {
+        name: "Bengal",
+        categories: ["large"],
+        risks: [
+            {
+                condition: "Hypertrophic Cardiomyopathy (HCM)",
+                description: "Heart disease. Genetic predisposition.",
+                screening: "Annual cardiac ultrasound"
+            },
+            {
+                condition: "Progressive Retinal Atrophy (PRA)",
+                description: "Inherited blindness. Genetic test available (PRA-b).",
+                screening: "Genetic testing, eye exams"
+            },
+            {
+                condition: "Pyruvate Kinase Deficiency",
+                description: "Inherited anemia. Genetic test available.",
+                screening: "Genetic testing before breeding"
+            },
+            {
+                condition: "Flat Chested Kitten Syndrome",
+                description: "Kittens born with flattened rib cage. Most die or recover by 3-4 weeks. Breeding-related.",
+                screening: "Responsible breeding practices"
+            }
+        ]
+    },
+    {
+        name: "Burmese",
+        categories: [],
+        risks: [
+            {
+                condition: "Craniofacial Defect",
+                description: "Skull/face malformation in kittens. Often fatal. Related to flat-face breeding.",
+                screening: "Responsible breeding, avoid extreme flat faces"
+            },
+            {
+                condition: "Hypokalemia (Low Potassium)",
+                description: "Genetic muscle weakness from low potassium. Affects young cats. Genetic test available.",
+                screening: "Genetic testing, monitor for muscle weakness"
+            },
+            {
+                condition: "Diabetes Mellitus",
+                description: "Higher risk than other breeds. Obesity increases risk.",
+                screening: "Weight management, annual glucose testing"
+            }
+        ]
+    },
+    {
+        name: "Mixed Breed / Domestic Shorthair / Domestic Longhair",
+        categories: ["common"],
+        risks: [
+            {
+                condition: "Generally Healthy!",
+                description: "Mixed-breed cats have genetic diversity, which protects against breed-specific diseases. They tend to live longer and have fewer health problems than purebreds.",
+                screening: "Standard care: annual vet exams, vaccinations, dental care"
+            },
+            {
+                condition: "Common Age-Related Issues (All Cats)",
+                description: "Regardless of breed, all cats can develop: arthritis (90% of seniors), dental disease (70% over age 3), kidney disease (30-40% of seniors), hyperthyroidism (10% of seniors).",
+                screening: "Senior wellness exams (twice yearly after age 7), annual bloodwork, dental cleanings as needed"
+            }
+        ]
+    },
+    {
+        name: "Manx",
+        categories: [],
+        risks: [
+            {
+                condition: "Manx Syndrome",
+                description: "Spinal defects from tailless gene. Can cause: spina bifida, fecal/urinary incontinence, bowel issues, hind leg paralysis. Severity varies.",
+                screening: "Monitor litter box habits, mobility. Surgery sometimes needed."
+            },
+            {
+                condition: "Megacolon",
+                description: "Enlarged colon from nerve damage. Causes severe constipation.",
+                screening: "Monitor bowel movements, high-fiber diet, may need surgery"
+            },
+            {
+                condition: "Arthritis",
+                description: "Spinal issues increase arthritis risk.",
+                screening: "Pain management, joint supplements"
+            }
+        ]
+    },
+    {
+        name: "Munchkin",
+        categories: [],
+        risks: [
+            {
+                condition: "Lordosis (Spinal Curvature)",
+                description: "Excessive inward spine curve. Can compress organs. Short legs put abnormal stress on spine.",
+                screening: "Monitor for breathing issues, X-rays if symptoms"
+            },
+            {
+                condition: "Pectus Excavatum",
+                description: "Sunken chest. Affects breathing, heart. Related to bone deformity breeding.",
+                screening: "Monitor breathing, chest X-rays"
+            },
+            {
+                condition: "Osteoarthritis",
+                description: "Short, deformed legs increase joint stress. Arthritis develops earlier than normal cats.",
+                screening: "Weight management, pain management, joint supplements"
+            },
+            {
+                condition: "Ethical Concerns",
+                description: "Many vets and welfare groups oppose breeding Munchkins due to deliberately bred skeletal deformities causing health issues.",
+                screening: "Consider adopting cats without intentionally bred deformities"
+            }
+        ]
+    }
+];
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    renderBreeds(breeds);
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Render breeds
+function renderBreeds(breedsToShow) {
+    const container = document.getElementById('breedDatabase');
+    container.innerHTML = '';
+    
+    if (breedsToShow.length === 0) {
+        container.innerHTML = '<p style="text-align: center; padding: 40px; color: var(--gray-500);">No breeds found. Try a different search term.</p>';
+        return;
+    }
+    
+    breedsToShow.forEach((breed, index) => {
+        const breedCard = document.createElement('div');
+        breedCard.className = 'breed-card';
+        breedCard.dataset.breed = breed.name.toLowerCase();
+        breedCard.dataset.categories = breed.categories.join(' ');
+        
+        let categoryBadges = breed.categories.map(cat => 
+            `<span class="breed-category">${cat.replace(/-/g, ' ')}</span>`
+        ).join(' ');
+        
+        let risksHTML = breed.risks.map(risk => `
+            <div class="health-risk">
+                <h4>${risk.condition}</h4>
+                <p><strong>What it is:</strong> ${risk.description}</p>
+                <p><strong>Screening:</strong> ${risk.screening}</p>
+            </div>
+        `).join('');
+        
+        breedCard.innerHTML = `
+            <div class="breed-header" onclick="toggleBreed(this)">
+                <div>
+                    <div class="breed-name">${breed.name}</div>
+                    ${categoryBadges}
+                </div>
+                <span class="expand-breed-icon">▼</span>
+            </div>
+            <div class="breed-content">
+                <div style="padding: 16px 0;">
+                    <h3 style="margin-bottom: 12px; color: var(--primary-darker);">Common Health Concerns:</h3>
+                    ${risksHTML}
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(breedCard);
+    });
+}
+
+// Toggle breed card
+function toggleBreed(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    
+    // Close all others
+    document.querySelectorAll('.breed-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.breed-header').forEach(h => h.classList.remove('expanded'));
+    
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Filter breeds by search
+function filterBreeds() {
+    const searchTerm = document.getElementById('breedSearch').value.toLowerCase();
+    const filtered = breeds.filter(breed => 
+        breed.name.toLowerCase().includes(searchTerm)
+    );
+    renderBreeds(filtered);
+}
+
+// Filter by category
+function filterByCategory(category) {
+    // Update active button
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    if (category === 'all') {
+        renderBreeds(breeds);
+    } else {
+        const filtered = breeds.filter(breed => 
+            breed.categories.includes(category)
+        );
+        renderBreeds(filtered);
+    }
+    
+    // Clear search box
+    document.getElementById('breedSearch').value = '';
+}
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_breeds') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_breeds');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_breeds', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_breeds') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Breed-Specific Health Concerns - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+</script>
+</body>
+</html>

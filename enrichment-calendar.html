@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrichment Calendar - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .back-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s;
+            font-size: 22px; text-decoration: none;
+        }
+        .back-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        .card-title {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            display: flex; align-items: center; gap: var(--space-2);
+        }
+        .card-action {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            color: var(--primary-darker); padding: 6px 12px; border-radius: var(--radius-full);
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+            font-family: inherit;
+        }
+        .card-action:hover { background: var(--primary-light); }
+
+        /* ── Today's Activity ── */
+        .daily-activity {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4);
+        }
+        .daily-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: var(--space-4);
+        }
+        .daily-icon {
+            font-size: 56px;
+        }
+        .daily-badges {
+            display: flex; gap: var(--space-2); flex-direction: column;
+            align-items: flex-end;
+        }
+        .badge {
+            padding: 4px 10px; border-radius: var(--radius-full);
+            font-size: 11px; font-weight: 700; white-space: nowrap;
+        }
+        .badge-category { background: var(--primary); color: white; }
+        .badge-time { background: var(--warning); color: white; }
+        .badge-difficulty { background: var(--success); color: white; }
+        .daily-title {
+            font-size: 24px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .daily-description {
+            font-size: 15px; color: var(--gray-700); line-height: 1.6;
+            margin-bottom: var(--space-4);
+        }
+        .daily-steps {
+            background: white; border-radius: var(--radius-md);
+            padding: var(--space-4); margin-bottom: var(--space-4);
+        }
+        .daily-steps-title {
+            font-size: 14px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-3);
+        }
+        .step {
+            display: flex; gap: var(--space-3); margin-bottom: var(--space-2);
+        }
+        .step:last-child { margin-bottom: 0; }
+        .step-number {
+            width: 24px; height: 24px; background: var(--primary);
+            border-radius: 50%; color: white; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+        .step-text {
+            flex: 1; font-size: 14px; color: var(--gray-700); line-height: 1.5;
+        }
+        .daily-actions {
+            display: flex; gap: var(--space-2);
+        }
+        .btn-complete {
+            flex: 1; padding: 12px; background: var(--success);
+            border: 2px solid #059669; color: white;
+            border-radius: var(--radius-full); font-size: 14px; font-weight: 600;
+            cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .btn-complete:hover { background: #059669; }
+        .btn-complete.completed {
+            background: var(--gray-100); border-color: var(--gray-300);
+            color: var(--gray-500);
+        }
+        .btn-skip {
+            padding: 12px 20px; background: var(--gray-100);
+            border: 2px solid var(--gray-300); color: var(--gray-700);
+            border-radius: var(--radius-full); font-size: 14px; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+        }
+
+        /* ── Weekly Calendar ── */
+        .week-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            gap: var(--space-2);
+        }
+        .day-card {
+            background: var(--gray-50); border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md); padding: var(--space-3);
+            text-align: center; cursor: pointer; transition: all 0.2s;
+        }
+        .day-card:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .day-card.today {
+            background: var(--primary-bg); border-color: var(--primary);
+        }
+        .day-card.completed {
+            background: #D1FAE5; border-color: var(--success);
+        }
+        .day-name {
+            font-size: 11px; font-weight: 700; color: var(--gray-500);
+            text-transform: uppercase; margin-bottom: var(--space-1);
+        }
+        .day-card.today .day-name { color: var(--primary-darker); }
+        .day-icon {
+            font-size: 28px; margin-bottom: var(--space-1);
+        }
+        .day-activity {
+            font-size: 11px; color: var(--gray-600); font-weight: 600;
+            line-height: 1.3;
+        }
+        .day-card.completed .day-activity { color: #065F46; }
+
+        /* ── Activity Library ── */
+        .category-tabs {
+            display: flex; gap: var(--space-2); margin-bottom: var(--space-4);
+            overflow-x: auto; padding-bottom: var(--space-2);
+        }
+        .category-tab {
+            padding: 8px 16px; background: var(--gray-100);
+            border: 2px solid var(--gray-200); border-radius: var(--radius-full);
+            font-size: 13px; font-weight: 600; color: var(--gray-700);
+            cursor: pointer; white-space: nowrap; transition: all 0.2s;
+            font-family: inherit;
+        }
+        .category-tab:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .category-tab.active {
+            background: var(--primary); border-color: var(--primary-dark);
+            color: white;
+        }
+        .activity-grid {
+            display: flex; flex-direction: column; gap: var(--space-3);
+        }
+        .activity-item {
+            background: var(--gray-50); border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md); padding: var(--space-4);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .activity-item:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .activity-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: var(--space-2);
+        }
+        .activity-info { flex: 1; }
+        .activity-icon {
+            font-size: 32px; margin-right: var(--space-3);
+        }
+        .activity-title {
+            font-size: 16px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .activity-meta {
+            display: flex; gap: var(--space-2); flex-wrap: wrap;
+        }
+        .activity-desc {
+            font-size: 13px; color: var(--gray-600); line-height: 1.5;
+        }
+
+        /* ── Stats ── */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3); margin-bottom: var(--space-4);
+        }
+        .stat-box {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            border-radius: var(--radius-md); padding: var(--space-4);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 28px; font-weight: 700; color: var(--primary-darker);
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 12px; color: var(--gray-600); font-weight: 600;
+        }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+
+        /* ── Activity Detail Modal ── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); z-index: 1000;
+            display: none; align-items: center; justify-content: center;
+            padding: var(--space-4);
+        }
+        .modal-overlay.open { display: flex; }
+        .activity-modal {
+            background: white; border-radius: var(--radius-lg);
+            width: 100%; max-width: 500px; max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: var(--space-6); border-bottom: 2px solid var(--gray-200);
+            position: sticky; top: 0; background: white; z-index: 10;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        .modal-close-btn {
+            position: absolute; top: var(--space-4); right: var(--space-4);
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--gray-100); border: none;
+            cursor: pointer; font-size: 18px; color: var(--gray-600);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-close-btn:hover { background: var(--gray-200); }
+        .modal-activity-icon {
+            font-size: 56px; margin-bottom: var(--space-3);
+        }
+        .modal-activity-title {
+            font-size: 22px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .modal-badges {
+            display: flex; gap: var(--space-2); margin-bottom: var(--space-3);
+        }
+        .modal-body {
+            padding: var(--space-6);
+        }
+        .modal-description {
+            font-size: 15px; color: var(--gray-700); line-height: 1.6;
+            margin-bottom: var(--space-6);
+        }
+        .modal-steps-title {
+            font-size: 16px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-4);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div class="top-bar-title">Enrichment Calendar</div>
+    <div style="width:40px"></div>
+</div>
+
+<!-- Container -->
+<div class="container">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-number" id="streakNumber">0</div>
+            <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="weekNumber">0</div>
+            <div class="stat-label">This Week</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="totalNumber">0</div>
+            <div class="stat-label">Total Done</div>
+        </div>
+    </div>
+
+    <!-- Today's Activity -->
+    <div class="daily-activity">
+        <div class="daily-header">
+            <div class="daily-icon" id="todayIcon">🎾</div>
+            <div class="daily-badges">
+                <div class="badge badge-category" id="todayCategory">Play</div>
+                <div class="badge badge-time" id="todayTime">15 min</div>
+                <div class="badge badge-difficulty" id="todayDifficulty">Easy</div>
+            </div>
+        </div>
+        <div class="daily-title" id="todayTitle">Interactive Wand Toy Session</div>
+        <div class="daily-description" id="todayDescription">
+            Engage your cat's natural hunting instincts with a focused play session.
+        </div>
+        <div class="daily-steps">
+            <div class="daily-steps-title">How to do it:</div>
+            <div id="todaySteps">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+        <div class="daily-actions">
+            <button class="btn-complete" id="completeBtn" onclick="markComplete()">
+                ✓ Mark as Complete
+            </button>
+            <button class="btn-skip" onclick="skipActivity()">Skip →</button>
+        </div>
+    </div>
+
+    <!-- Weekly Calendar -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">📅 This Week's Plan</div>
+            <button class="card-action" onclick="refreshWeek()">Refresh ↻</button>
+        </div>
+        <div class="week-grid" id="weekGrid">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Activity Library -->
+    <div class="card">
+        <div class="card-title" style="margin-bottom:16px;">📚 Activity Library</div>
+        
+        <div class="category-tabs">
+            <button class="category-tab active" onclick="filterActivities('all')">All</button>
+            <button class="category-tab" onclick="filterActivities('play')">🎾 Play</button>
+            <button class="category-tab" onclick="filterActivities('mental')">🧩 Mental</button>
+            <button class="category-tab" onclick="filterActivities('physical')">🏃 Physical</button>
+            <button class="category-tab" onclick="filterActivities('bonding')">💕 Bonding</button>
+            <button class="category-tab" onclick="filterActivities('diy')">🔨 DIY</button>
+        </div>
+
+        <div class="activity-grid" id="activityLibrary">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+</div>
+
+<!-- Activity Detail Modal -->
+<div class="modal-overlay" id="activityModal" onclick="if(event.target === this) closeActivityModal()">
+    <div class="activity-modal">
+        <div class="modal-header">
+            <button class="modal-close-btn" onclick="closeActivityModal()">✕</button>
+            <div class="modal-activity-icon" id="modalIcon">🎾</div>
+            <div class="modal-activity-title" id="modalTitle">Activity Title</div>
+            <div class="modal-badges">
+                <div class="badge badge-category" id="modalCategory">Play</div>
+                <div class="badge badge-time" id="modalTime">15 min</div>
+                <div class="badge badge-difficulty" id="modalDifficulty">Easy</div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="modal-description" id="modalDescription">
+                Activity description goes here
+            </div>
+            <div class="modal-steps-title">How to do it:</div>
+            <div id="modalSteps">
+                <!-- Steps populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a href="library.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a href="community.html" class="nav-item">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // ENRICHMENT CALENDAR
+    // ══════════════════════════════════════════════════════════════
+
+    const STORAGE_KEY = 'catalyst_enrichment';
+
+    const ACTIVITIES = [
+        // PLAY ACTIVITIES
+        {
+            id: 1, icon: '🎾', category: 'play', time: '15 min', difficulty: 'Easy',
+            title: 'Interactive Wand Toy Session',
+            description: 'Engage your cat\'s natural hunting instincts with a focused play session.',
+            steps: [
+                'Choose a quiet time when your cat is alert',
+                'Move the toy like prey - erratic, unpredictable movements',
+                'Let them "catch" it every 3-4 attempts',
+                'End by letting them hold the toy for 30+ seconds',
+                'Put the toy away immediately after (keeps it special)'
+            ]
+        },
+        {
+            id: 2, icon: '🏃', category: 'physical', time: '20 min', difficulty: 'Easy',
+            title: 'Obstacle Course Challenge',
+            description: 'Create a simple agility course using household items.',
+            steps: [
+                'Set up "tunnels" using cardboard boxes',
+                'Create "hurdles" with books or cushions',
+                'Place treats at stations',
+                'Guide your cat through with a toy or treats',
+                'Gradually increase difficulty each time'
+            ]
+        },
+        {
+            id: 3, icon: '🧩', category: 'mental', time: '10 min', difficulty: 'Medium',
+            title: 'Puzzle Feeder Game',
+            description: 'Challenge your cat to work for their treats or meals.',
+            steps: [
+                'Hide treats in a puzzle feeder or DIY container',
+                'Show your cat the treats going in',
+                'Let them figure out how to get them',
+                'Start easy, then increase difficulty',
+                'Supervise to prevent frustration'
+            ]
+        },
+        {
+            id: 4, icon: '📦', category: 'diy', time: '30 min', difficulty: 'Easy',
+            title: 'Cardboard Box Castle',
+            description: 'Transform boxes into a multi-level cat fortress.',
+            steps: [
+                'Collect 3-5 cardboard boxes of different sizes',
+                'Cut holes for doorways and windows',
+                'Stack and arrange in interesting configuration',
+                'Add blankets or crinkle paper inside',
+                'Place treats in different "rooms"'
+            ]
+        },
+        {
+            id: 5, icon: '🎣', category: 'play', time: '10 min', difficulty: 'Easy',
+            title: 'Fishing Rod Play',
+            description: 'Use a fishing rod toy for interactive hunting play.',
+            steps: [
+                'Sit comfortably while your cat runs around',
+                'Move the lure in quick, darting motions',
+                'Hide it behind furniture, then reveal it',
+                'Vary speed and direction',
+                'Let them catch and "kill" it at the end'
+            ]
+        },
+        {
+            id: 6, icon: '🌿', category: 'mental', time: '15 min', difficulty: 'Easy',
+            title: 'Indoor Garden Exploration',
+            description: 'Grow cat-safe plants for sensory enrichment.',
+            steps: [
+                'Plant cat grass or catnip in a shallow container',
+                'Place in a safe, supervised area',
+                'Let your cat investigate and nibble',
+                'Rotate location weekly for novelty',
+                'Replace every 2-3 weeks'
+            ]
+        },
+        {
+            id: 7, icon: '🎵', category: 'bonding', time: '20 min', difficulty: 'Easy',
+            title: 'Clicker Training Session',
+            description: 'Teach a simple trick using positive reinforcement.',
+            steps: [
+                'Choose one simple behavior (sit, high-five, touch)',
+                'Click immediately when they do the behavior',
+                'Give treat within 1 second of click',
+                'Practice 5-10 repetitions',
+                'End on a success'
+            ]
+        },
+        {
+            id: 8, icon: '🔦', category: 'play', time: '5 min', difficulty: 'Easy',
+            title: 'Laser Pointer Chase',
+            description: 'Quick cardio session with a laser pointer (with important ending!).',
+            steps: [
+                'Use in low-light room for best visibility',
+                'Move dot erratically across floor and walls',
+                'Never shine in eyes',
+                'After 5 min, transition to a physical toy they can catch',
+                'Let them "catch" the physical toy to end'
+            ]
+        },
+        {
+            id: 9, icon: '🎁', category: 'mental', time: '15 min', difficulty: 'Medium',
+            title: 'Treat Hunt Scavenger Game',
+            description: 'Hide treats around a room for your cat to find.',
+            steps: [
+                'Start in one room with cat watching',
+                'Hide 5-10 treats in obvious places first',
+                'Let them search and find',
+                'Gradually hide in harder spots',
+                'Use their favorite treats for motivation'
+            ]
+        },
+        {
+            id: 10, icon: '🪶', category: 'play', time: '15 min', difficulty: 'Easy',
+            title: 'Feather Wand Hunt',
+            description: 'Simulate bird hunting with a feather toy.',
+            steps: [
+                'Start with toy on ground, then "fly" it up',
+                'Land it on furniture at different heights',
+                'Drag it slowly like an injured bird',
+                'Let them stalk before pouncing',
+                'End with successful "hunt"'
+            ]
+        },
+        {
+            id: 11, icon: '💤', category: 'bonding', time: '30 min', difficulty: 'Easy',
+            title: 'Grooming & Massage Session',
+            description: 'Bonding through gentle grooming and touch.',
+            steps: [
+                'Wait until your cat is relaxed',
+                'Start with gentle brushing in preferred areas',
+                'Try circular massage motions on cheeks and chin',
+                'Respect their boundaries - stop if they move away',
+                'End with their favorite chin scratches'
+            ]
+        },
+        {
+            id: 12, icon: '🧊', category: 'diy', time: '10 min', difficulty: 'Easy',
+            title: 'Ice Cube Toy',
+            description: 'Frozen treat enrichment for hot days.',
+            steps: [
+                'Freeze small treats in ice cubes',
+                'Place in shallow dish on towel',
+                'Let cat lick and bat at ice',
+                'Supervise to prevent spills',
+                'Great for summer enrichment'
+            ]
+        },
+        {
+            id: 13, icon: '🎪', category: 'physical', time: '15 min', difficulty: 'Medium',
+            title: 'Vertical Space Climbing',
+            description: 'Encourage climbing and jumping to high perches.',
+            steps: [
+                'Clear a path to high shelf or cat tree top',
+                'Place treats at each level',
+                'Use toy to guide them up',
+                'Praise when they reach top',
+                'Practice daily to build confidence'
+            ]
+        },
+        {
+            id: 14, icon: '🎬', category: 'mental', time: '20 min', difficulty: 'Easy',
+            title: 'Cat TV Viewing',
+            description: 'Videos designed for cats - birds, fish, mice.',
+            steps: [
+                'Find cat TV videos on YouTube',
+                'Set up screen at cat eye level',
+                'Start with 5-10 minute sessions',
+                'Observe their interest level',
+                'Great for rainy days or alone time'
+            ]
+        },
+        {
+            id: 15, icon: '🎨', category: 'diy', time: '45 min', difficulty: 'Medium',
+            title: 'DIY Sock Snake Toy',
+            description: 'Make a kicker toy from old socks and catnip.',
+            steps: [
+                'Take a long sock and stuff with fabric scraps',
+                'Add 1-2 tablespoons of catnip',
+                'Tie end securely',
+                'Optional: sew on ribbons or feathers',
+                'Let cat kick, bite, and bunny-kick it'
+            ]
+        },
+        {
+            id: 16, icon: '🌊', category: 'mental', time: '10 min', difficulty: 'Easy',
+            title: 'Water Fountain Play',
+            description: 'Some cats love playing with running water.',
+            steps: [
+                'Turn on a gentle stream in sink or fountain',
+                'Let cat investigate at their own pace',
+                'Never force interaction',
+                'Supervise to prevent flooding',
+                'Great for water-loving cats'
+            ]
+        },
+        {
+            id: 17, icon: '🎭', category: 'bonding', time: '15 min', difficulty: 'Easy',
+            title: 'Hide and Seek',
+            description: 'Play hide and seek with your cat.',
+            steps: [
+                'Hide in an easy spot while cat is nearby',
+                'Call their name or make familiar sounds',
+                'Reward with treats when they find you',
+                'Switch roles - let them hide too',
+                'Build trust and strengthen bond'
+            ]
+        },
+        {
+            id: 18, icon: '🍃', category: 'mental', time: '20 min', difficulty: 'Medium',
+            title: 'Outdoor Supervised Adventure',
+            description: 'Safe outdoor time in enclosed space or on harness.',
+            steps: [
+                'Ensure space is secure (catio or harness)',
+                'Start with 5-10 minutes',
+                'Let cat explore at own pace',
+                'Supervise entire time',
+                'Bring inside if overwhelmed'
+            ]
+        },
+        {
+            id: 19, icon: '🔮', category: 'play', time: '10 min', difficulty: 'Easy',
+            title: 'Ball Track Toy',
+            description: 'Circular track with balls for batting practice.',
+            steps: [
+                'Set up ball track toy on floor',
+                'Show cat how to bat the ball',
+                'Let them figure out the motion',
+                'Some cats will play solo for 10+ minutes',
+                'Rotate toys weekly to maintain interest'
+            ]
+        },
+        {
+            id: 20, icon: '🎪', category: 'physical', time: '15 min', difficulty: 'Easy',
+            title: 'Staircase Sprint',
+            description: 'Use stairs for exercise and play.',
+            steps: [
+                'Toss lightweight ball or toy up stairs',
+                'Cat runs up to catch it',
+                'You retrieve from bottom',
+                'Repeat 5-10 times',
+                'Great cardio workout'
+            ]
+        }
+    ];
+
+    let enrichmentData = {
+        completedActivities: [],
+        currentStreak: 0,
+        weekPlan: [],
+        lastUpdated: null
+    };
+
+    let currentActivity = null;
+    let activeFilter = 'all';
+
+    // ── Initialize ──
+    function init() {
+        loadEnrichmentData();
+        generateWeekIfNeeded();
+        setTodayActivity();
+        renderWeek();
+        renderLibrary();
+        updateStats();
+    }
+
+    // ── Load Data ──
+    function loadEnrichmentData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            enrichmentData = JSON.parse(stored);
+        }
+    }
+
+    // ── Save Data ──
+    function saveEnrichmentData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(enrichmentData));
+    }
+
+    // ── Generate Week If Needed ──
+    function generateWeekIfNeeded() {
+        const today = new Date().toDateString();
+        
+        if (!enrichmentData.lastUpdated || enrichmentData.lastUpdated !== today || enrichmentData.weekPlan.length === 0) {
+            generateWeek();
+        }
+    }
+
+    // ── Generate Week ──
+    function generateWeek() {
+        const categories = ['play', 'mental', 'physical', 'bonding', 'diy', 'play', 'mental'];
+        enrichmentData.weekPlan = [];
+        
+        const today = new Date();
+        
+        for (let i = 0; i < 7; i++) {
+            const date = new Date(today);
+            date.setDate(today.getDate() - today.getDay() + i); // Start from Sunday
+            
+            const category = categories[i];
+            const categoryActivities = ACTIVITIES.filter(a => a.category === category);
+            const randomActivity = categoryActivities[Math.floor(Math.random() * categoryActivities.length)];
+            
+            enrichmentData.weekPlan.push({
+                date: date.toDateString(),
+                dayName: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i],
+                activity: randomActivity,
+                completed: enrichmentData.completedActivities.includes(date.toDateString())
+            });
+        }
+        
+        enrichmentData.lastUpdated = new Date().toDateString();
+        saveEnrichmentData();
+    }
+
+    // ── Set Today's Activity ──
+    function setTodayActivity() {
+        const today = new Date().toDateString();
+        const todayPlan = enrichmentData.weekPlan.find(d => d.date === today);
+        
+        if (todayPlan) {
+            currentActivity = todayPlan.activity;
+            renderTodayActivity();
+        }
+    }
+
+    // ── Render Today's Activity ──
+    function renderTodayActivity() {
+        if (!currentActivity) return;
+        
+        document.getElementById('todayIcon').textContent = currentActivity.icon;
+        document.getElementById('todayCategory').textContent = currentActivity.category.charAt(0).toUpperCase() + currentActivity.category.slice(1);
+        document.getElementById('todayTime').textContent = currentActivity.time;
+        document.getElementById('todayDifficulty').textContent = currentActivity.difficulty;
+        document.getElementById('todayTitle').textContent = currentActivity.title;
+        document.getElementById('todayDescription').textContent = currentActivity.description;
+        
+        const stepsHtml = currentActivity.steps.map((step, i) => `
+            <div class="step">
+                <div class="step-number">${i + 1}</div>
+                <div class="step-text">${step}</div>
+            </div>
+        `).join('');
+        document.getElementById('todaySteps').innerHTML = stepsHtml;
+        
+        // Check if already completed
+        const today = new Date().toDateString();
+        const completed = enrichmentData.completedActivities.includes(today);
+        const completeBtn = document.getElementById('completeBtn');
+        
+        if (completed) {
+            completeBtn.textContent = '✓ Completed Today!';
+            completeBtn.classList.add('completed');
+        } else {
+            completeBtn.textContent = '✓ Mark as Complete';
+            completeBtn.classList.remove('completed');
+        }
+    }
+
+    // ── Mark Complete ──
+    function markComplete() {
+        const today = new Date().toDateString();
+        
+        if (enrichmentData.completedActivities.includes(today)) {
+            return; // Already completed
+        }
+        
+        enrichmentData.completedActivities.push(today);
+        calculateStreak();
+        saveEnrichmentData();
+        
+        renderTodayActivity();
+        renderWeek();
+        updateStats();
+        showToast('🎉 Great job! Activity completed!');
+    }
+
+    // ── Skip Activity ──
+    function skipActivity() {
+        const categoryActivities = ACTIVITIES.filter(a => a.category === currentActivity.category);
+        let newActivity;
+        
+        do {
+            newActivity = categoryActivities[Math.floor(Math.random() * categoryActivities.length)];
+        } while (newActivity.id === currentActivity.id && categoryActivities.length > 1);
+        
+        currentActivity = newActivity;
+        renderTodayActivity();
+        showToast('✨ New activity loaded!');
+    }
+
+    // ── Calculate Streak ──
+    function calculateStreak() {
+        let streak = 0;
+        const today = new Date();
+        
+        for (let i = 0; i < 365; i++) {
+            const date = new Date(today);
+            date.setDate(today.getDate() - i);
+            const dateStr = date.toDateString();
+            
+            if (enrichmentData.completedActivities.includes(dateStr)) {
+                streak++;
+            } else if (i > 0) {
+                break; // Streak broken
+            }
+        }
+        
+        enrichmentData.currentStreak = streak;
+        saveEnrichmentData();
+    }
+
+    // ── Render Week ──
+    function renderWeek() {
+        const container = document.getElementById('weekGrid');
+        const today = new Date().toDateString();
+        
+        container.innerHTML = enrichmentData.weekPlan.map(day => {
+            const isToday = day.date === today;
+            const classes = ['day-card'];
+            if (isToday) classes.push('today');
+            if (day.completed) classes.push('completed');
+            
+            return `
+                <div class="${classes.join(' ')}" onclick="viewActivity(${day.activity.id})">
+                    <div class="day-name">${day.dayName}</div>
+                    <div class="day-icon">${day.activity.icon}</div>
+                    <div class="day-activity">${day.activity.title.split(' ').slice(0, 2).join(' ')}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // ── Refresh Week ──
+    function refreshWeek() {
+        if (!confirm('Generate a new weekly plan? This will replace your current plan.')) {
+            return;
+        }
+        
+        generateWeek();
+        setTodayActivity();
+        renderWeek();
+        showToast('🔄 New weekly plan generated!');
+    }
+
+    // ── Update Stats ──
+    function updateStats() {
+        calculateStreak();
+        
+        // This week count
+        const today = new Date();
+        const weekStart = new Date(today);
+        weekStart.setDate(today.getDate() - today.getDay());
+        
+        let thisWeekCount = 0;
+        for (let i = 0; i < 7; i++) {
+            const date = new Date(weekStart);
+            date.setDate(weekStart.getDate() + i);
+            if (enrichmentData.completedActivities.includes(date.toDateString())) {
+                thisWeekCount++;
+            }
+        }
+        
+        document.getElementById('streakNumber').textContent = enrichmentData.currentStreak;
+        document.getElementById('weekNumber').textContent = thisWeekCount;
+        document.getElementById('totalNumber').textContent = enrichmentData.completedActivities.length;
+    }
+
+    // ── Filter Activities ──
+    function filterActivities(category) {
+        activeFilter = category;
+        
+        // Update tab styles
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        renderLibrary();
+    }
+
+    // ── Render Library ──
+    function renderLibrary() {
+        const container = document.getElementById('activityLibrary');
+        const filtered = activeFilter === 'all' 
+            ? ACTIVITIES 
+            : ACTIVITIES.filter(a => a.category === activeFilter);
+        
+        container.innerHTML = filtered.map(activity => `
+            <div class="activity-item" onclick="viewActivity(${activity.id})">
+                <div class="activity-header">
+                    <div style="display:flex;align-items:center;">
+                        <div class="activity-icon">${activity.icon}</div>
+                        <div class="activity-info">
+                            <div class="activity-title">${activity.title}</div>
+                            <div class="activity-meta">
+                                <div class="badge badge-category">${activity.category}</div>
+                                <div class="badge badge-time">${activity.time}</div>
+                                <div class="badge badge-difficulty">${activity.difficulty}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-desc">${activity.description}</div>
+            </div>
+        `).join('');
+    }
+
+    // ── Toast ──
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+            background: #1F2937; color: white; padding: 12px 24px;
+            border-radius: 999px; font-size: 14px; font-weight: 600;
+            z-index: 10000; opacity: 0; transition: opacity 0.3s;
+        `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => toast.style.opacity = '1', 10);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => document.body.removeChild(toast), 300);
+        }, 2700);
+    }
+
+    // ── View Activity Details ──
+    function viewActivity(activityId) {
+        const activity = ACTIVITIES.find(a => a.id === activityId);
+        if (!activity) return;
+        
+        // Populate modal
+        document.getElementById('modalIcon').textContent = activity.icon;
+        document.getElementById('modalTitle').textContent = activity.title;
+        document.getElementById('modalCategory').textContent = activity.category.charAt(0).toUpperCase() + activity.category.slice(1);
+        document.getElementById('modalTime').textContent = activity.time;
+        document.getElementById('modalDifficulty').textContent = activity.difficulty;
+        document.getElementById('modalDescription').textContent = activity.description;
+        
+        // Populate steps
+        const stepsHtml = activity.steps.map((step, i) => `
+            <div class="step">
+                <div class="step-number">${i + 1}</div>
+                <div class="step-text">${step}</div>
+            </div>
+        `).join('');
+        document.getElementById('modalSteps').innerHTML = stepsHtml;
+        
+        // Show modal
+        document.getElementById('activityModal').classList.add('open');
+    }
+
+    // ── Close Activity Modal ──
+    function closeActivityModal() {
+        document.getElementById('activityModal').classList.remove('open');
+    }
+
+    // ── Initialize ──
+    init();
+</script>
+
+</body>
+</html>

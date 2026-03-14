@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat-Proof Your Home for Emergencies - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🆘</div>
+        <h1 class="carer-title">Cat-Proof Your Home for Emergencies</h1>
+        <p class="carer-subtitle">Be prepared for fires, natural disasters, evacuations, and emergencies</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: Emergency Preparedness</h3>
+            <ul>
+                <li><strong>Plan BEFORE emergency happens</strong> — In crisis, you won't have time to think</li>
+                <li><strong>Evacuation kit ready to grab</strong> — Carrier, food, meds, records in one spot</li>
+                <li><strong>Window stickers alert firefighters</strong> — Shows how many pets inside</li>
+                <li><strong>Microchip + collar with ID</strong> — Even indoor cats (escape = common in disasters)</li>
+            </ul>
+        </div>
+        
+        <!-- Emergency Preparedness Checklist -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">✅</span>
+                <h2 class="section-title">Emergency Preparedness Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="checklist-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progressBar"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0 of 20 items completed</div>
+                    <div class="completion-badge" id="completionBadge">
+                        🎉 You're prepared for emergencies!
+                    </div>
+                </div>
+                
+                <div class="checklist-category">
+                    <div class="category-title">🆔 Identification & Records</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Cat is microchipped with current contact info</div>
+                            <div class="item-why">Permanent ID if collar falls off. Check registration annually — outdated info = useless chip.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Breakaway collar with ID tag (name, phone number)</div>
+                            <div class="item-why">Faster than microchip scan. Even indoor cats! Disasters = escapes.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Recent photo on phone (clear, close-up of face)</div>
+                            <div class="item-why">For "Lost Cat" posters if separated. Update photo yearly.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Copy of medical records in waterproof bag</div>
+                            <div class="item-why">Vaccination records, medication list, vet contact info. Shelters/boarding require proof of vaccines.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checklist-category">
+                    <div class="category-title">🎒 Evacuation Go-Bag (Ready to Grab)</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Hard-sided carrier (one per cat) in accessible location</div>
+                            <div class="item-why">Soft carriers fail in chaos. Know EXACTLY where carrier is (don't hunt for it in emergency).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">5-7 days of food in sealed container</div>
+                            <div class="item-why">Shelters/hotels may not have cat food. Rotate stock every 6 months (use old food, replace with fresh).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Bottled water (1 gallon per cat)</div>
+                            <div class="item-why">May not have access to clean water. Replace every 6 months.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Medications (7-day supply) + prescription info</div>
+                            <div class="item-why">Can't refill prescriptions mid-disaster. Include vet's phone number for refills.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Portable litter box + litter (small bag)</div>
+                            <div class="item-why">Disposable aluminum pans work. Can't rely on finding litter box supplies during evacuation.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Collapsible food/water bowls</div>
+                            <div class="item-why">Take up minimal space. Silicone bowls fold flat.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Leash & harness (even indoor cats)</div>
+                            <div class="item-why">May need to walk cat outdoors at evacuation shelter. Prevents escape when opening carrier.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Familiar blanket or towel (with your scent)</div>
+                            <div class="item-why">Comfort item. Reduces stress in unfamiliar environment.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">First aid kit (cat-specific)</div>
+                            <div class="item-why">Gauze, vet wrap, tweezers, antiseptic, emergency vet phone number.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checklist-category">
+                    <div class="category-title">🏠 Home Preparation</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Pet alert window stickers (shows # of pets inside)</div>
+                            <div class="item-why">Firefighters know to look for pets. Free from ASPCA, fire departments. Place on front windows/door.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Emergency contact list (on fridge + in phone)</div>
+                            <div class="item-why">Vet, emergency vet, backup pet sitter, boarding facility, poison control (888-426-4435).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Identify pet-friendly hotels/shelters in advance</div>
+                            <div class="item-why">NOT all disaster shelters accept pets. Research NOW. Save addresses/phone numbers.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Backup caregiver plan (neighbor, friend, family)</div>
+                            <div class="item-why">If YOU can't get home (hospitalized, stuck at work), who has key + will care for cat?</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Practice carrier training (cat doesn't fear carrier)</div>
+                            <div class="item-why">Emergency = no time to wrestle scared cat into carrier. Make carrier = safe space.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Know cat's hiding spots</div>
+                            <div class="item-why">In emergency, need to find cat FAST. Check favorite hiding spots first.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Smoke detectors & carbon monoxide detectors working</div>
+                            <div class="item-why">Test monthly. Replace batteries annually. Early warning saves lives (yours + cat's).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Fire escape plan includes cat</div>
+                            <div class="item-why">Practice: How do you grab carrier + cat in <2 minutes? Which exit do you use?</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Emergency Scenarios -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔥</span>
+                <h2 class="section-title">Emergency Scenarios: What to Do</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Fire</h3>
+                
+                <div class="warning-box">
+                    <h4>🚨 PRIORITY: GET OUT ALIVE</h4>
+                    <p><strong>If you can safely grab cat in carrier (under 30 seconds): Do it.</strong></p>
+                    <p><strong>If cat is hiding or won't come: Leave WITHOUT cat.</strong> Your life > cat's life. Tell firefighters cat is inside, where it might be hiding.</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🔥 FIRE PREVENTION</h4>
+                    <ul>
+                        <li><strong>Never leave candles unattended</strong> — Cats knock them over</li>
+                        <li><strong>Stove knob covers</strong> — Cats can turn on gas stoves (yes, really!)</li>
+                        <li><strong>Secure electrical cords</strong> — Chewing = fire hazard</li>
+                        <li><strong>Keep carrier by door</strong> — Grab on way out</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Natural Disasters (Hurricane, Tornado, Earthquake, Flood)</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Monitor Warnings Early</h4>
+                        <p>Don't wait until last minute. When evacuation order issued, act IMMEDIATELY.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Get Cat in Carrier BEFORE Chaos</h4>
+                        <p>Once sirens/alarms start, cat will hide. Secure cat in carrier while still calm.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Grab Go-Bag</h4>
+                        <p>Food, water, meds, records. Should take <1 minute to grab (everything in one bag).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Evacuate to Safe Location</h4>
+                        <p>Pet-friendly hotel, friend's house, disaster shelter that accepts pets. Have 2-3 backup options researched in advance.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ NEVER LEAVE CAT BEHIND</h4>
+                    <p><strong>"I'll come back for them"</strong> often doesn't work. Roads close. Re-entry banned for days/weeks. Cat may die of dehydration/starvation. ALWAYS evacuate with cat.</p>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Power Outage</h3>
+                
+                <ul>
+                    <li><strong>Temperature regulation:</strong> Keep cat warm (blankets, close off rooms) or cool (wet towels, shade) depending on weather</li>
+                    <li><strong>Food spoilage:</strong> Wet food spoils without refrigeration. Use dry food or canned food (unopened cans safe for days)</li>
+                    <li><strong>Water:</strong> Fill bathtubs/buckets before power out (water pumps need electricity)</li>
+                    <li><strong>Litter box:</strong> Still works! No electricity needed (thankfully)</li>
+                </ul>
+                
+                <h3 style="margin-top: 32px;">YOU Are Injured/Hospitalized</h3>
+                
+                <div class="key-points">
+                    <h4>💡 BACKUP CAREGIVER PLAN</h4>
+                    <ul>
+                        <li><strong>Give trusted person spare key</strong> — Neighbor, friend, family</li>
+                        <li><strong>Leave care instructions</strong> — Feeding schedule, medications, vet contact</li>
+                        <li><strong>Wallet card:</strong> "In emergency, contact [name/phone] to care for my cat at [address]"</li>
+                        <li><strong>Update annually</strong> — People move, phone numbers change</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Pet-Friendly Shelters & Hotels -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏨</span>
+                <h2 class="section-title">Finding Pet-Friendly Shelters & Accommodations</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Emergency Shelters</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏫</div>
+                        <div class="card-title">Red Cross Disaster Shelters</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Pet policy:</strong> Many NOW accept pets (post-Hurricane Katrina law). Call ahead to confirm.<br>
+                        <strong>Conditions:</strong> Pets must be in carriers/crates. Separate from main shelter area.<br>
+                        <strong>Find:</strong> redcross.org or call 1-800-RED-CROSS
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐾</div>
+                        <div class="card-title">Local Animal Shelter Emergency Boarding</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Temporary boarding during disasters (free or low-cost)<br>
+                        <strong>Availability:</strong> Limited space. First-come, first-served.<br>
+                        <strong>Find:</strong> Google "[your city] animal shelter emergency boarding"
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Hotels</h3>
+                
+                <ul>
+                    <li><strong>Research NOW:</strong> Which hotels within 50-100 miles accept pets? Save list.</li>
+                    <li><strong>Pet-friendly chains:</strong> La Quinta, Motel 6, Red Roof Inn (usually accept pets)</li>
+                    <li><strong>Call ahead:</strong> Policies vary by location. Confirm pet policy, fees ($10-50/night typical)</li>
+                    <li><strong>BringFido.com:</strong> Database of pet-friendly hotels</li>
+                </ul>
+                
+                <h3 style="margin-top: 32px;">Friends & Family</h3>
+                
+                <ul>
+                    <li><strong>Ask NOW:</strong> "If I had to evacuate with my cat, could we stay with you for a few days?"</li>
+                    <li><strong>Have 2-3 backup options</strong> — Person you ask first may be evacuating too!</li>
+                    <li><strong>Offer reciprocity:</strong> You'll shelter their pets if they need it</li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <!-- Lost Cat Protocol -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔍</span>
+                <h2 class="section-title">If Cat Gets Lost During Emergency</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Cats commonly escape during evacuations, fires, or disasters. Act immediately.</p>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Search Immediately (First 24 Hours Critical)</h4>
+                        <p><strong>Check hiding spots FIRST:</strong> Under porches, in bushes, storm drains, garages, sheds. Cats hide when scared, don't wander far.</p>
+                        <p><strong>Search at dawn/dusk:</strong> Cats are crepuscular — more active at these times.</p>
+                        <p><strong>Bring smelly food:</strong> Tuna, sardines. Shake treat bag.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Leave Familiar Scent</h4>
+                        <p>Place dirty litter box, your worn shirt, cat's bed outside home. Familiar scent attracts cat back.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Contact Shelters & Vets</h4>
+                        <p>Call ALL local animal shelters, vet clinics, animal control. Provide microchip number, photo, description. Visit in person (photos online may be poor quality).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Post on Social Media</h4>
+                        <p>Local Facebook lost pet groups, Nextdoor, Craigslist, PawBoost. Include clear photo, location, contact info.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Physical Flyers</h4>
+                        <p>Neon poster with LARGE photo, LOST CAT, phone number. Post at intersections near escape location, vet clinics, pet stores.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Humane Trap (If Needed)</h4>
+                        <p>Rent/borrow from shelter. Bait with stinky food. Check trap every 4-6 hours.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 MICROCHIP IS CRITICAL</h4>
+                    <ul>
+                        <li><strong>Why:</strong> Shelters scan every stray. If microchipped + registered, they call you immediately.</li>
+                        <li><strong>Register chip:</strong> Chip is useless if not registered or info outdated!</li>
+                        <li><strong>Update annually:</strong> Check registration, confirm phone/address current.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Plan BEFORE emergency</strong> — In crisis, no time to think</li>
+                        <li><strong>Evacuation go-bag ready</strong> — Carrier, food, meds, records in one spot</li>
+                        <li><strong>Microchip + ID collar</strong> — Even indoor cats (escape = common in disasters)</li>
+                        <li><strong>Window stickers alert firefighters</strong> — "X pets inside" on front windows</li>
+                        <li><strong>Practice carrier training</strong> — Emergency = no time to wrestle scared cat</li>
+                        <li><strong>Know hiding spots</strong> — Need to find cat FAST in evacuation</li>
+                        <li><strong>Research pet-friendly shelters NOW</strong> — Not all accept pets</li>
+                        <li><strong>Backup caregiver plan</strong> — If YOU can't get home, who has key?</li>
+                        <li><strong>NEVER leave cat behind</strong> — "I'll come back" often doesn't work</li>
+                        <li><strong>Fire: Your life > cat's life</strong> — If can't grab cat in 30 sec, leave without</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Emergencies happen without warning. 10 minutes of preparation NOW can save your cat's life. Complete the checklist, pack the go-bag, practice the plan. Hope you never need it, but be ready if you do.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Resources</h3>
+        <ul>
+            <li>American Red Cross. "Pet Disaster Preparedness." <em>redcross.org</em>, 2024.</li>
+            <li>ASPCA. "Disaster Preparedness for Pets." <em>aspca.org</em>, 2024.</li>
+            <li>FEMA. "Pets and Disaster Preparedness." <em>ready.gov/pets</em>, 2024.</li>
+            <li>Humane Society of the United States. "Disaster Planning for Pets." <em>humanesociety.org</em>, 2024.</li>
+            <li>AVMA (American Veterinary Medical Association). "Emergency Preparedness for Pet Owners." 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ I completed my go-bag!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🆘 This saved my cat</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+    loadProgress();
+});
+
+// Checklist functionality
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+    saveProgress();
+}
+
+function updateProgress() {
+    const total = document.querySelectorAll('.checklist-item').length;
+    const checked = document.querySelectorAll('.checklist-item.checked').length;
+    const percent = Math.round((checked / total) * 100);
+    
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('progressText').textContent = checked + ' of ' + total + ' items completed';
+    
+    if (checked === total) {
+        document.getElementById('completionBadge').classList.add('show');
+    } else {
+        document.getElementById('completionBadge').classList.remove('show');
+    }
+}
+
+function saveProgress() {
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const state = Array.from(checkboxes).map(cb => cb.classList.contains('checked'));
+    localStorage.setItem('emergencyPrepChecklist', JSON.stringify(state));
+}
+
+function loadProgress() {
+    const saved = localStorage.getItem('emergencyPrepChecklist');
+    if (saved) {
+        const state = JSON.parse(saved);
+        const checkboxes = document.querySelectorAll('.checklist-item');
+        state.forEach((isChecked, i) => {
+            if (isChecked && checkboxes[i]) {
+                checkboxes[i].classList.add('checked');
+            }
+        });
+        updateProgress();
+    }
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_emergency') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_emergency');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_emergency', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_emergency') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Emergency Preparedness for Cats - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

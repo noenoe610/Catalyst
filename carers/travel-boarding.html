@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel & Boarding Preparation - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">✈️</div>
+        <h1 class="carer-title">Travel & Boarding Preparation</h1>
+        <p class="carer-subtitle">Keep your cat safe, comfortable, and stress-free when you travel</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: Travel Decision Tree</h3>
+            <ul>
+                <li><strong>Short trip (1-3 days):</strong> Cat stays home with daily pet sitter visits</li>
+                <li><strong>Longer trip (4-14 days):</strong> Boarding facility or in-home pet sitter (stays overnight)</li>
+                <li><strong>Moving/relocation:</strong> Cat travels with you (car or plane)</li>
+                <li><strong>Most cats prefer:</strong> Staying home in familiar environment over traveling</li>
+            </ul>
+        </div>
+        
+        <!-- Should You Bring Your Cat? -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🤔</span>
+                <h2 class="section-title">Should You Bring Your Cat or Leave Them Home?</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Best Option</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weekend trip (2-3 days)</strong></td>
+                            <td>Leave at home with pet sitter</td>
+                            <td>Cats are territorial. Familiar environment = less stress than travel. Sitter visits 1-2x daily.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week-long vacation (7-10 days)</strong></td>
+                            <td>Boarding facility OR in-home sitter</td>
+                            <td>Too long for just daily visits. Boarding provides supervision; in-home sitter maintains routine.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moving/relocation</strong></td>
+                            <td>Cat travels with you</td>
+                            <td>Permanent move = cat must come. Prepare well (carrier training, calming aids).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visiting family (holidays)</strong></td>
+                            <td>Usually leave at home</td>
+                            <td>New environment + strangers = high stress. Exception: You travel often, cat is comfortable with it.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Medical emergency (yours)</strong></td>
+                            <td>Emergency pet care service</td>
+                            <td>Have backup plan in place NOW (neighbor, friend, boarding facility that accepts last-minute).</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 GENERAL RULE</h4>
+                    <ul>
+                        <li><strong>Cats are homebodies</strong> — Most prefer familiar territory over adventure</li>
+                        <li><strong>Travel is stressful</strong> — Even well-adjusted cats find it anxiety-inducing</li>
+                        <li><strong>Exceptions:</strong> Adventure cats (harness-trained, love car rides), or permanent moves</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Leaving Cat at Home -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏠</span>
+                <h2 class="section-title">Option 1: Leaving Cat at Home (Pet Sitter)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>When to Choose This</h3>
+                <ul>
+                    <li>Trip is 1-10 days</li>
+                    <li>Cat is comfortable at home, anxious with travel</li>
+                    <li>You have reliable pet sitter or neighbor</li>
+                </ul>
+                
+                <h3>Finding a Pet Sitter</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">👤</div>
+                        <div class="card-title">Professional Pet Sitter</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Pros:</strong> Insured, bonded, experienced, backup sitter if sick<br>
+                        <strong>Cons:</strong> More expensive ($25-50 per visit)<br>
+                        <strong>Find via:</strong> Rover, Care.com, local pet sitting services
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏘️</div>
+                        <div class="card-title">Friend/Neighbor/Family</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Pros:</strong> Cheaper (or free), you know them, cat may know them<br>
+                        <strong>Cons:</strong> No backup if they flake, may not be experienced<br>
+                        <strong>Best for:</strong> Short trips, reliable trusted person
+                    </div>
+                </div>
+                
+                <div class="checklist-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progressBar"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0 of 15 items completed</div>
+                    <div class="completion-badge" id="completionBadge">
+                        🎉 Ready for your trip!
+                    </div>
+                </div>
+                
+                <div class="checklist-category">
+                    <div class="category-title">📝 Pet Sitter Prep Checklist</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Meet sitter before trip (let cat meet them too)</div>
+                            <div class="item-why">Cat gets familiar with new person. Sitter learns routine.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Give sitter emergency contact info (your phone, vet, backup contact)</div>
+                            <div class="item-why">If emergency happens, sitter can reach you or vet immediately.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Leave vet authorization form (pre-signed for emergency treatment)</div>
+                            <div class="item-why">Vet can treat cat without waiting for your approval if urgent.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Write detailed care instructions (feeding times, portion sizes, medications, quirks)</div>
+                            <div class="item-why">Maintains routine. Sitter knows what's normal vs. concerning.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Stock food, litter, medications (extra in case trip extends)</div>
+                            <div class="item-why">Sitter doesn't need to buy supplies or worry about running out.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Give sitter spare keys, alarm codes, WiFi password</div>
+                            <div class="item-why">Access to home. Can send you photos/videos.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Clean litter boxes, refill water fountains before leaving</div>
+                            <div class="item-why">Fresh start. Less work for sitter on first visit.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Set up webcam (optional but recommended)</div>
+                            <div class="item-why">Check on cat remotely. Confirm sitter is coming.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Ask sitter to send daily updates (photo + text)</div>
+                            <div class="item-why">Peace of mind. Know cat is okay.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Leave a favorite shirt/blanket with your scent</div>
+                            <div class="item-why">Comforts cat when you're gone.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Leave TV/radio on low volume</div>
+                            <div class="item-why">Background noise = less lonely, mimics normal environment.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Set up timed lights (on timers to turn on/off)</div>
+                            <div class="item-why">Mimics normal day/night cycle. Deters burglars.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Put away breakables, toxic plants, dangerous items</div>
+                            <div class="item-why">Bored cat may get into trouble. Better safe than sorry.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Test sitter once BEFORE trip (come for one visit while you're home)</div>
+                            <div class="item-why">Confirm sitter is reliable, on time, follows instructions.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Pay sitter in advance OR leave cash/check</div>
+                            <div class="item-why">No awkwardness. Sitter is motivated to do good job.</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Boarding Facilities -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏨</span>
+                <h2 class="section-title">Option 2: Boarding Facilities</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>When to Choose This</h3>
+                <ul>
+                    <li>Trip is 7+ days</li>
+                    <li>No reliable pet sitter available</li>
+                    <li>Cat needs medical monitoring (boarding with vet clinic)</li>
+                    <li>You want 24/7 supervision</li>
+                </ul>
+                
+                <h3>What to Look For in a Boarding Facility</h3>
+                
+                <div class="key-points">
+                    <h4>✅ RED FLAGS vs. GREEN FLAGS</h4>
+                    <ul>
+                        <li><strong>🚩 Red Flag:</strong> Cats and dogs in same room (barking = stress)</li>
+                        <li><strong>✅ Green Flag:</strong> Separate cat-only area, quiet</li>
+                    </ul>
+                    <ul>
+                        <li><strong>🚩 Red Flag:</strong> Dirty litter boxes, strong ammonia smell</li>
+                        <li><strong>✅ Green Flag:</strong> Clean, fresh-smelling, boxes scooped 2-3x daily</li>
+                    </ul>
+                    <ul>
+                        <li><strong>🚩 Red Flag:</strong> Staff can't answer basic questions about your cat</li>
+                        <li><strong>✅ Green Flag:</strong> Staff knows each cat's name, routine, personality</li>
+                    </ul>
+                    <ul>
+                        <li><strong>🚩 Red Flag:</strong> Won't let you tour facility</li>
+                        <li><strong>✅ Green Flag:</strong> Encourages tours, transparent about care</li>
+                    </ul>
+                    <ul>
+                        <li><strong>🚩 Red Flag:</strong> Doesn't require vaccination records</li>
+                        <li><strong>✅ Green Flag:</strong> Requires FVRCP, rabies vaccine proof (protects all cats)</li>
+                    </ul>
+                </div>
+                
+                <h3>Types of Boarding</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏥</div>
+                        <div class="card-title">Veterinary Clinic Boarding</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Best for:</strong> Cats with medical needs (diabetes, kidney disease, medications)<br>
+                        <strong>Pros:</strong> Vet on-site, medical care available<br>
+                        <strong>Cons:</strong> More clinical (less cozy), smells like vet (stressful for some)
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏠</div>
+                        <div class="card-title">Cat-Only Boarding (Cattery)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Best for:</strong> Healthy cats, longer stays<br>
+                        <strong>Pros:</strong> Quiet (no dogs), designed for cats (climbing, hiding spots), staff specializes in cats<br>
+                        <strong>Cons:</strong> More expensive than general kennels
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐾</div>
+                        <div class="card-title">General Boarding Kennel</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Best for:</strong> Budget-conscious, short stays<br>
+                        <strong>Pros:</strong> Cheaper, widely available<br>
+                        <strong>Cons:</strong> Cats and dogs together (stressful), staff may be more dog-focused
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 32px;">What to Bring to Boarding</h3>
+                <ul>
+                    <li>Vaccination records (FVRCP, rabies)</li>
+                    <li>Written care instructions (feeding schedule, medications, personality notes)</li>
+                    <li>Emergency contact info (your phone, backup contact)</li>
+                    <li>Their own food (sudden diet change = diarrhea)</li>
+                    <li>Comfort item (blanket, toy with your scent) — facility may allow</li>
+                    <li>Medications in original bottles with instructions</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>⚠️ BOOK EARLY</h4>
+                    <p>Good boarding facilities fill up weeks (or months!) in advance, especially during holidays. Book as soon as you know your travel dates.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Car Travel -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚗</span>
+                <h2 class="section-title">Option 3: Traveling by Car</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Carrier Essentials</h3>
+                
+                <div class="key-points">
+                    <h4>🎒 CARRIER REQUIREMENTS</h4>
+                    <ul>
+                        <li><strong>Hard-sided carrier</strong> — Safer in accidents than soft carriers</li>
+                        <li><strong>Well-ventilated</strong> — Mesh or ventilation holes on 3+ sides</li>
+                        <li><strong>Secure seatbelt</strong> — Strap carrier into seat with seatbelt (prevents sliding in crash)</li>
+                        <li><strong>Large enough</strong> — Cat can stand, turn around, lie down</li>
+                        <li><strong>Absorbent bedding</strong> — Towel or pee pad in case of accidents</li>
+                    </ul>
+                </div>
+                
+                <h3>Before the Trip</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Carrier Training (2-4 Weeks Before Trip)</h4>
+                        <p>Leave carrier out with door open, treats inside. Feed meals near/inside carrier. Cat should view carrier as safe den, not torture device.</p>
+                        <p><em>See: <a href="training-basics.html" style="color: var(--primary-darker); font-weight: 600;">Training Basics - Carrier Training</a></em></p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Practice Short Drives (1-2 Weeks Before)</h4>
+                        <p>5-minute drive around block. Gradually increase to 15-20 minutes. Helps cat get used to car motion. Reward with treats after each drive.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Withhold Food 3-4 Hours Before Travel</h4>
+                        <p>Empty stomach = less likely to vomit. Offer water up until departure.</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 32px;">During the Trip</h3>
+                
+                <ul>
+                    <li><strong>Never let cat roam free in car</strong> — Dangerous! Can get under pedals, escape when door opens</li>
+                    <li><strong>Climate control:</strong> Keep car cool (70-75°F). Never leave cat in hot car (even with windows cracked = DEADLY)</li>
+                    <li><strong>Breaks every 2-3 hours:</strong> Offer water, litter box in car (portable litter box). Don't open carrier outside car (escape risk).</li>
+                    <li><strong>Calm music, quiet environment:</strong> No loud music/yelling. Talk to cat in soothing voice.</li>
+                    <li><strong>Cover carrier with light blanket (optional):</strong> Reduces visual stimulation = calmer cat</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>🚨 NEVER LEAVE CAT IN PARKED CAR</h4>
+                    <ul>
+                        <li><strong>Hot car = death in 15 minutes</strong> even with windows cracked</li>
+                        <li><strong>Cold car = hypothermia</strong> (cats can't regulate temp well in confined space)</li>
+                        <li><strong>Always take cat with you</strong> when leaving car OR one person stays with cat (with AC/heat on)</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Calming Aids</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>How It Works</th>
+                            <th>When to Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Feliway Spray</strong></td>
+                            <td>Calming pheromones. Spray inside carrier 30 min before cat enters.</td>
+                            <td>Mild anxiety. Natural, no side effects.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calming Treats (Zylkene, VetriScience)</strong></td>
+                            <td>L-theanine, casein (milk protein). Mild calming effect.</td>
+                            <td>Nervous cats. Give 1-2 hours before travel. Available OTC.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gabapentin (Rx)</strong></td>
+                            <td>Prescription sedative. Reduces anxiety + motion sickness.</td>
+                            <td>Very anxious cats, long trips. Ask vet 1-2 weeks before trip. Test dose at home first!</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cerenia (Rx)</strong></td>
+                            <td>Anti-nausea medication. Prevents vomiting.</td>
+                            <td>Cats prone to car sickness. Vet prescription. Give 1-2 hours before travel.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p style="margin-top: 16px;"><strong>Important:</strong> NEVER use Benadryl or human sedatives without vet approval. Can be dangerous.</p>
+                
+            </div>
+        </div>
+        
+        <!-- Air Travel -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">✈️</span>
+                <h2 class="section-title">Option 4: Traveling by Plane</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="warning-box">
+                    <h4>⚠️ AVOID IF POSSIBLE</h4>
+                    <p>Air travel is extremely stressful for cats. Only do this if moving permanently or no other option. Many airlines have restrictions, and cargo hold is dangerous (temperature extremes, pressure changes, lost luggage = lost cat).</p>
+                </div>
+                
+                <h3>In-Cabin vs. Cargo</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🪑</div>
+                        <div class="card-title">In-Cabin (ALWAYS Choose This If Possible)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Requirements:</strong> Carrier fits under seat (typically 18" x 11" x 11" or smaller). Cat + carrier under 20 lbs total.<br>
+                        <strong>Cost:</strong> $100-200 fee per flight<br>
+                        <strong>Pro:</strong> Cat stays with you, temperature-controlled, you can monitor<br>
+                        <strong>Con:</strong> Limited space (small cats only)
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">📦</div>
+                        <div class="card-title">Cargo Hold (LAST RESORT)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Requirements:</strong> Airline-approved hard carrier, health certificate from vet, acclimation certificate<br>
+                        <strong>Risks:</strong> Temperature extremes, pressure changes, lost luggage, trauma, even death<br>
+                        <strong>When necessary:</strong> Large cats (>20 lbs), international moves<br>
+                        <strong>Important:</strong> NEVER fly cargo in summer heat or winter cold. Spring/fall only.
+                    </div>
+                </div>
+                
+                <h3>Airline Requirements</h3>
+                <ul>
+                    <li><strong>Book early:</strong> Airlines limit # of pets per flight. Reserve pet spot when you book ticket.</li>
+                    <li><strong>Health certificate:</strong> Vet exam within 10 days of flight (some airlines require 7 days). Vet signs certificate stating cat is healthy to fly.</li>
+                    <li><strong>Vaccination records:</strong> Rabies vaccine required (must be current)</li>
+                    <li><strong>Airline-approved carrier:</strong> Soft-sided for in-cabin (must fit under seat), hard-sided for cargo</li>
+                    <li><strong>Direct flights only:</strong> Minimize stress. Avoid layovers if possible (risk of lost cat in cargo).</li>
+                </ul>
+                
+                <h3>Day of Flight</h3>
+                <ul>
+                    <li>Arrive 2+ hours early (extra time for pet check-in)</li>
+                    <li>Withhold food 4-6 hours before flight (prevents vomiting)</li>
+                    <li>Water available up until flight (or ice cubes in carrier bowl — melts slowly, doesn't spill)</li>
+                    <li>Wear cat out before flight (play session at home = tired cat = calmer flight)</li>
+                    <li>Sedation: Ask vet. Some recommend, others don't (can affect breathing at altitude). NEVER sedate without vet approval.</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💡 INTERNATIONAL TRAVEL</h4>
+                    <ul>
+                        <li><strong>Research destination country's rules</strong> — Quarantine periods, microchip requirements, specific vaccines</li>
+                        <li><strong>Start planning 6+ months ahead</strong> — Some countries require long quarantine (UK used to require 6 months!)</li>
+                        <li><strong>Microchip required</strong> — Many countries mandate microchips (ISO-compliant 15-digit chip)</li>
+                        <li><strong>Rabies titer test</strong> — Some countries require blood test proving rabies immunity</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Emergency Preparedness -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🆘</span>
+                <h2 class="section-title">Emergency Preparedness</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>What If Your Trip Gets Extended?</h3>
+                <p>Always have a backup plan in case you're delayed (weather, emergency, etc.).</p>
+                
+                <ul>
+                    <li><strong>Leave extra supplies:</strong> 3-5 days extra food, litter, medications</li>
+                    <li><strong>Give sitter credit card info:</strong> (If you trust them) Can buy supplies if you're stuck</li>
+                    <li><strong>Have backup sitter:</strong> Friend who can take over if primary sitter becomes unavailable</li>
+                    <li><strong>Emergency vet fund:</strong> Know how sitter will pay for emergency vet (your credit card on file, pet insurance, etc.)</li>
+                </ul>
+                
+                <h3>Lost Cat While Traveling</h3>
+                
+                <div class="warning-box">
+                    <h4>🚨 PREVENTION IS CRITICAL</h4>
+                    <ul>
+                        <li><strong>Microchip + collar with ID tag</strong> — Even indoor cats. Update contact info before trip.</li>
+                        <li><strong>Recent photo on your phone</strong> — For "Lost Cat" posters if cat escapes</li>
+                        <li><strong>Never open carrier outdoors</strong> — Cat can bolt. Always in enclosed space (car, hotel room)</li>
+                        <li><strong>Breakaway collar</strong> — Regular collars can strangle if caught on something</li>
+                    </ul>
+                </div>
+                
+                <p>If cat escapes while traveling:</p>
+                <ol>
+                    <li>Contact local animal shelters, vet clinics immediately (provide microchip #)</li>
+                    <li>Post on local Facebook lost pet groups, Nextdoor, Craigslist</li>
+                    <li>Put out food, water, dirty litter box near escape location (familiar scent attracts cat)</li>
+                    <li>Search at dawn/dusk (cats hide during day, more active morning/evening)</li>
+                    <li>Hire pet detective or use humane trap if needed</li>
+                </ol>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Most cats prefer staying home</strong> — Familiar environment > travel adventure</li>
+                        <li><strong>Short trips (1-3 days):</strong> Pet sitter visits daily</li>
+                        <li><strong>Longer trips (7+ days):</strong> Boarding or in-home sitter</li>
+                        <li><strong>Carrier training BEFORE trip</strong> — Makes travel less traumatic</li>
+                        <li><strong>Never leave cat in hot/cold car</strong> — Can be fatal in 15 minutes</li>
+                        <li><strong>In-cabin air travel > cargo</strong> — Cargo is high-risk</li>
+                        <li><strong>Book boarding early</strong> — Good facilities fill up fast (especially holidays)</li>
+                        <li><strong>Emergency plan</strong> — Backup sitter, extra supplies, emergency contacts</li>
+                        <li><strong>Microchip + ID tag</strong> — Even indoor cats, in case of escape</li>
+                        <li><strong>Vet authorization form for sitter</strong> — Allows emergency treatment</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Plan ahead, prepare thoroughly, and prioritize your cat's comfort and safety over convenience. A well-prepared trip = less stress for everyone.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Resources</h3>
+        <ul>
+            <li>American Veterinary Medical Association (AVMA). "Pet Travel Safety." <em>avma.org</em>, 2024.</li>
+            <li>American Association of Feline Practitioners (AAFP). "Feline Friendly Handling Guidelines." 2022.</li>
+            <li>ASPCA. "Traveling With Your Pet." <em>aspca.org</em>, 2024.</li>
+            <li>International Air Transport Association (IATA). "Live Animals Regulations." 2024.</li>
+            <li>PetTravel.com. "International Pet Travel Requirements." 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✈️ Planning a trip now</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+    loadProgress();
+});
+
+// Checklist functionality
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+    saveProgress();
+}
+
+function updateProgress() {
+    const total = document.querySelectorAll('.checklist-item').length;
+    const checked = document.querySelectorAll('.checklist-item.checked').length;
+    const percent = Math.round((checked / total) * 100);
+    
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('progressText').textContent = checked + ' of ' + total + ' items completed';
+    
+    if (checked === total) {
+        document.getElementById('completionBadge').classList.add('show');
+    } else {
+        document.getElementById('completionBadge').classList.remove('show');
+    }
+}
+
+function saveProgress() {
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const state = Array.from(checkboxes).map(cb => cb.classList.contains('checked'));
+    localStorage.setItem('travelPrepChecklist', JSON.stringify(state));
+}
+
+function loadProgress() {
+    const saved = localStorage.getItem('travelPrepChecklist');
+    if (saved) {
+        const state = JSON.parse(saved);
+        const checkboxes = document.querySelectorAll('.checklist-item');
+        state.forEach((isChecked, i) => {
+            if (isChecked && checkboxes[i]) {
+                checkboxes[i].classList.add('checked');
+            }
+        });
+        updateProgress();
+    }
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_travel') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_travel');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_travel', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_travel') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Travel & Boarding Preparation Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

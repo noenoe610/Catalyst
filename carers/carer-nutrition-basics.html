@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Basics & Label Reading - Catalyst Cat Care</title>
+    <style>
+        :root {
+            --primary: #C0A0E5; --primary-light: #D4BAF0; --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA; --primary-darker: #8B5FC7;
+            --white: #FFFFFF; --gray-50: #F9FAFB; --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB; --gray-300: #D1D5DB; --gray-400: #9CA3AF;
+            --gray-500: #6B7280; --gray-600: #4B5563; --gray-700: #374151;
+            --gray-800: #1F2937; --gray-900: #111827;
+            --success: #10B981; --warning: #F59E0B; --error: #EF4444;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #E8DAFB; color: var(--gray-900); line-height:1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width:800px; margin:0 auto; padding:24px 16px 100px; }
+        
+        /* Header */
+        .back-nav { text-align:center; margin-bottom:20px; padding-top:20px; }
+        .back-link {
+            display:inline-block; padding:10px 20px; background:white; color:#8B5FC7;
+            text-decoration:none; border-radius:999px; font-weight:600; font-size:14px;
+            border:2px solid #D4BAF0; transition:all 0.2s;
+        }
+        .back-link:hover { background:#F5F0FA; }
+        
+        .carer-header { text-align:center; margin-bottom:32px; }
+        .carer-icon { font-size:64px; margin-bottom:16px; }
+        .carer-title { font-size:32px; font-weight:700; color:var(--primary-darker); margin-bottom:8px; }
+        .carer-subtitle { font-size:16px; color:var(--gray-600); font-weight:400; }
+        
+        /* Content Card */
+        .content-card {
+            background:white; border-radius:16px; padding:32px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1); border:2px solid var(--primary-light);
+            margin-bottom:16px;
+        }
+        
+        /* Section */
+        .section { margin-bottom:32px; }
+        .section:last-child { margin-bottom:0; }
+        .section-header {
+            display:flex; align-items:center; gap:12px; margin-bottom:16px;
+            cursor:pointer; padding:12px; background:var(--gray-50);
+            border-radius:10px; border:2px solid var(--gray-200);
+            transition:all 0.2s;
+        }
+        .section-header:hover { background:var(--primary-bg); border-color:var(--primary-light); }
+        .section-icon { font-size:28px; }
+        .section-title { font-size:20px; font-weight:700; color:var(--gray-900); flex:1; }
+        .expand-icon { font-size:18px; color:var(--gray-500); transition:transform 0.3s; }
+        .section-header.expanded .expand-icon { transform:rotate(180deg); }
+        
+        .section-content { display:none; padding-top:16px; }
+        .section-content.expanded { display:block; animation:fadeIn 0.3s; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        
+        p { font-size:15px; color:var(--gray-700); line-height:1.7; margin-bottom:12px; }
+        strong { color:var(--gray-900); font-weight:600; }
+        
+        /* Key Points */
+        .key-points {
+            background:var(--primary-bg); border:2px solid var(--primary-light);
+            border-radius:12px; padding:16px; margin:16px 0;
+        }
+        .key-points h4 { font-size:14px; font-weight:700; color:var(--primary-darker);
+            text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; }
+        .key-points ul { padding-left:20px; }
+        .key-points li { font-size:14px; color:var(--gray-700); margin-bottom:6px; }
+        
+        /* Comparison Table */
+        .comparison-table {
+            width:100%; border-collapse:collapse; margin:20px 0;
+            border:2px solid var(--gray-200); border-radius:12px; overflow:hidden;
+        }
+        .comparison-table th {
+            background:var(--primary); color:white; padding:12px;
+            font-size:14px; font-weight:700; text-align:left;
+        }
+        .comparison-table td {
+            padding:12px; border-bottom:1px solid var(--gray-200);
+            font-size:14px; color:var(--gray-700);
+        }
+        .comparison-table tr:last-child td { border-bottom:none; }
+        .comparison-table .category { font-weight:600; color:var(--gray-900); }
+        
+        /* Life Stage Cards */
+        .lifestage-grid { display:grid; grid-template-columns:1fr; gap:16px; margin:20px 0; }
+        @media(min-width:600px) { .lifestage-grid { grid-template-columns:repeat(3,1fr); } }
+        .lifestage-card {
+            background:var(--gray-50); border:2px solid var(--gray-200);
+            border-radius:12px; padding:16px; text-align:center;
+        }
+        .lifestage-card h4 { font-size:16px; font-weight:700; color:var(--gray-900); margin-bottom:8px; }
+        .lifestage-card .stage-icon { font-size:32px; margin-bottom:8px; }
+        .lifestage-card p { font-size:13px; color:var(--gray-600); margin-bottom:8px; }
+        .lifestage-card .protein-req {
+            background:var(--primary-bg); border:2px solid var(--primary-light);
+            border-radius:8px; padding:8px; margin-top:8px;
+        }
+        .lifestage-card .protein-req strong { color:var(--primary-darker); font-size:16px; }
+        
+        /* Warning Box */
+        .warning-box {
+            background:#FEF9C3; border:2px solid #FDE68A;
+            border-radius:12px; padding:16px; margin:16px 0;
+        }
+        .warning-box h4 { font-size:15px; font-weight:700; color:#92400E; margin-bottom:8px; }
+        .warning-box p { font-size:14px; color:#92400E; margin-bottom:0; }
+        
+        /* Myth Buster */
+        .myth-card {
+            background:var(--gray-50); border-left:4px solid var(--error);
+            border-radius:8px; padding:16px; margin:12px 0;
+        }
+        .myth-card .myth-label { font-size:12px; font-weight:700; color:var(--error);
+            text-transform:uppercase; margin-bottom:4px; }
+        .myth-card .myth-text { font-size:15px; font-weight:600; color:var(--gray-900); margin-bottom:8px; }
+        .myth-card .truth-label { font-size:12px; font-weight:700; color:var(--success);
+            text-transform:uppercase; margin-bottom:4px; }
+        .myth-card .truth-text { font-size:14px; color:var(--gray-700); }
+        
+        /* Ingredient Example */
+        .ingredient-example {
+            background:var(--gray-50); border:2px solid var(--gray-300);
+            border-radius:12px; padding:16px; margin:16px 0; font-family:monospace;
+        }
+        .ingredient-example .label-title { font-size:13px; font-weight:700; margin-bottom:8px; }
+        .ingredient-example .good { color:var(--success); font-weight:600; }
+        .ingredient-example .bad { color:var(--error); font-weight:600; }
+        .ingredient-example .meh { color:var(--warning); font-weight:600; }
+        
+        /* Sources */
+        .sources {
+            background:var(--gray-100); border-radius:12px; padding:20px;
+            margin-top:32px; border:2px solid var(--gray-200);
+        }
+        .sources h3 { font-size:16px; font-weight:700; color:var(--gray-900); margin-bottom:12px; }
+        .sources ul { padding-left:20px; }
+        .sources li { font-size:13px; color:var(--gray-600); margin-bottom:6px; }
+        
+        /* Feedback Button */
+        /* ── Feedback Button ── */
+        .feedback-btn {
+            position: fixed; bottom: 24px; right: 16px;
+            background: var(--primary-darker); color: var(--white);
+            border: none; border-radius: 999px; padding: 10px 18px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 16px rgba(139,95,199,0.4);
+            transition: all 0.2s; z-index: 200;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .feedback-btn:hover { background: #7A4FB5; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,95,199,0.5); }
+
+        /* ── Feedback Modal ── */
+        .feedback-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); z-index: 500; display: none;
+            align-items: flex-end; justify-content: center; padding-bottom: 0;
+        }
+        .feedback-overlay.open { display: flex; }
+        .feedback-modal {
+            background: var(--white); border-radius: 20px 20px 0 0;
+            padding: 24px; width: 100%; max-width: 600px;
+            box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .feedback-modal h3 { font-size: 18px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+        .feedback-modal p { font-size: 14px; color: var(--gray-600); margin-bottom: 16px; font-weight: 400; }
+        .feedback-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .feedback-option {
+            padding: 12px 16px; background: var(--gray-50); border: 2px solid var(--gray-200);
+            border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--gray-800);
+            cursor: pointer; text-align: left; transition: all 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .feedback-option:hover { background: var(--primary-bg); border-color: var(--primary-light); }
+        .feedback-textarea {
+            width: 100%; padding: 12px; border: 2px solid var(--gray-200);
+            border-radius: 12px; font-size: 14px; font-family: inherit;
+            resize: none; outline: none; color: var(--gray-900); margin-bottom: 12px;
+            font-weight: 400;
+        }
+        .feedback-textarea:focus { border-color: var(--primary); }
+        .feedback-submit {
+            width: 100%; padding: 14px; background: var(--primary);
+            color: var(--white); border: 2px solid var(--primary-dark);
+            border-radius: 999px; font-size: 15px; font-weight: 600;
+            cursor: pointer; margin-bottom: 8px; transition: all 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .feedback-submit:hover { background: var(--primary-dark); }
+        .feedback-cancel {
+            width: 100%; padding: 12px; background: none; border: none;
+            font-size: 14px; font-weight: 600; color: var(--gray-500);
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🍽️</div>
+        <h1 class="carer-title">Nutrition Basics & Label Reading</h1>
+        <p class="carer-subtitle">Protein requirements, wet vs dry, reading labels, and life stage nutrition</p>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Section 1: Why Nutrition Matters -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔬</span>
+                <h2 class="section-title">Why Feline Nutrition Is Different</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats are <strong>obligate carnivores</strong> — their bodies are designed to get nutrients almost exclusively from animal tissue. Unlike dogs (omnivores) or humans, cats cannot synthesize certain essential nutrients from plant sources.</p>
+                
+                <div class="key-points">
+                    <h4>🎯 Critical Nutrients Cats Must Get From Meat</h4>
+                    <ul>
+                        <li><strong>Taurine</strong> — Essential amino acid. Deficiency causes blindness and heart disease.</li>
+                        <li><strong>Arachidonic acid</strong> — Essential fatty acid. Cats cannot make it from plant oils.</li>
+                        <li><strong>Vitamin A (preformed)</strong> — Cats cannot convert beta-carotene from plants.</li>
+                        <li><strong>Niacin (B3)</strong> — Cats need dietary niacin; cannot synthesize enough from tryptophan.</li>
+                    </ul>
+                </div>
+                
+                <p><strong>This is why protein quality and source matter more for cats than for any other common pet.</strong> A cat eating a vegetarian or grain-heavy diet will develop life-threatening deficiencies over time.</p>
+            </div>
+        </div>
+        
+        <!-- Section 2: Protein Requirements -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💪</span>
+                <h2 class="section-title">Protein Requirements by Life Stage</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>The Association of American Feed Control Officials (AAFCO) sets <em>minimum</em> protein standards — but many veterinary nutritionists recommend higher amounts, especially for obligate carnivores.</p>
+                
+                <div class="lifestage-grid">
+                    <div class="lifestage-card">
+                        <div class="stage-icon">🐣</div>
+                        <h4>Kittens</h4>
+                        <p>Growth phase — building muscle, bones, organs</p>
+                        <div class="protein-req">
+                            <strong>30-40%</strong> protein<br>
+                            (dry matter basis)
+                        </div>
+                        <p style="margin-top:8px; font-size:12px;">High energy needs. Feed kitten-specific formula until 12 months.</p>
+                    </div>
+                    
+                    <div class="lifestage-card">
+                        <div class="stage-icon">😺</div>
+                        <h4>Adults</h4>
+                        <p>Maintenance phase — active, healthy</p>
+                        <div class="protein-req">
+                            <strong>26-35%</strong> protein<br>
+                            (dry matter basis)
+                        </div>
+                        <p style="margin-top:8px; font-size:12px;">AAFCO minimum is 26%, but higher is better for most cats.</p>
+                    </div>
+                    
+                    <div class="lifestage-card">
+                        <div class="stage-icon">👴</div>
+                        <h4>Seniors (7+)</h4>
+                        <p>Muscle preservation critical</p>
+                        <div class="protein-req">
+                            <strong>30-40%</strong> protein<br>
+                            (dry matter basis)
+                        </div>
+                        <p style="margin-top:8px; font-size:12px;">Older cats lose muscle mass — <em>higher</em> protein helps maintain it (unless kidney disease).</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ The Senior Cat Protein Myth</h4>
+                    <p>Many people think senior cats need <em>less</em> protein. This is outdated. Current research shows healthy senior cats benefit from <strong>higher protein</strong> to prevent muscle wasting. Lower protein is only needed if diagnosed with advanced kidney disease — consult your vet.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 3: Wet vs Dry -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💧</span>
+                <h2 class="section-title">Wet Food vs Dry Food</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>The wet vs dry debate is one of the most common questions in feline nutrition. <strong>Wet food is biologically superior for most cats</strong> — but dry food has practical advantages. Many vets recommend a combination.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Wet Food</th>
+                            <th>Dry Food</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="category">Moisture Content</td>
+                            <td>75-85% water — mimics prey</td>
+                            <td>10% water — cats chronically dehydrated</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Protein Quality</td>
+                            <td>Usually higher meat content</td>
+                            <td>Often plant proteins, by-products</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Carbohydrates</td>
+                            <td>Low (3-10%)</td>
+                            <td>High (30-50%) — biologically unnecessary for cats</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Urinary Health</td>
+                            <td>Excellent — dilutes urine, prevents crystals/stones</td>
+                            <td>Poor — concentrated urine increases risk</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Obesity Risk</td>
+                            <td>Lower — water volume creates satiety</td>
+                            <td>Higher — calorie-dense, easy to overeat</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Dental Benefits</td>
+                            <td>None</td>
+                            <td>Minimal (kibble doesn't clean teeth effectively)</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Cost</td>
+                            <td>More expensive per calorie</td>
+                            <td>More economical</td>
+                        </tr>
+                        <tr>
+                            <td class="category">Convenience</td>
+                            <td>Refrigerate after opening, spoils quickly</td>
+                            <td>Can leave out, long shelf life</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="key-points">
+                    <h4>✅ Best Practice Recommendation</h4>
+                    <ul>
+                        <li><strong>Ideal:</strong> Primarily wet food (2 meals daily) with small amount of dry for enrichment (puzzle feeders)</li>
+                        <li><strong>Good compromise:</strong> 50/50 wet and dry</li>
+                        <li><strong>If dry only:</strong> Add water to kibble, provide a fountain, monitor urinary health closely</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 4: How to Read Labels -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔍</span>
+                <h2 class="section-title">How to Read an Ingredient List</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Ingredients are listed <strong>by weight, in descending order</strong>. The first 5 ingredients make up the bulk of the food — this is where you evaluate quality.</p>
+                
+                <div class="key-points">
+                    <h4>🎯 What to Look For (Good Signs)</h4>
+                    <ul>
+                        <li><strong>Named meat first:</strong> "Chicken," "Turkey," "Salmon" — not "meat" or "poultry"</li>
+                        <li><strong>Multiple animal proteins in top 5:</strong> Shows meat is the primary ingredient</li>
+                        <li><strong>Organ meats listed:</strong> "Chicken liver," "turkey heart" — nutrient-dense</li>
+                        <li><strong>Low carbohydrate ingredients:</strong> Minimal grains, starches, or fillers</li>
+                    </ul>
+                </div>
+                
+                <div class="ingredient-example">
+                    <div class="label-title">GOOD EXAMPLE:</div>
+                    Ingredients: <span class="good">Chicken, chicken broth, turkey, chicken liver</span>, <span class="meh">salmon</span>, natural flavors, guar gum, salt, vitamins...<br><br>
+                    <strong>Why it's good:</strong> First 4 ingredients are all animal protein. Minimal fillers.
+                </div>
+                
+                <div class="ingredient-example">
+                    <div class="label-title">BAD EXAMPLE:</div>
+                    Ingredients: <span class="bad">Corn meal, chicken by-product meal, soybean meal</span>, <span class="meh">animal fat</span>, <span class="bad">wheat flour</span>, artificial colors...<br><br>
+                    <strong>Why it's bad:</strong> First 3 ingredients are fillers. Vague "by-product meal" and "animal fat" (from what animal?).
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚩 Red Flags on Labels</h4>
+                    <p><strong>Avoid or minimize:</strong> "By-product meal" (vague), "meat meal" (what meat?), "animal digest," excessive grains (corn, wheat, soy), artificial colors (cats don't care about color), "meat and bone meal."</p>
+                </div>
+                
+                <p style="margin-top:16px;"><strong>The "Splitting" Trick:</strong> Some brands list the same ingredient multiple ways to push it down the list. Example: "Corn meal, corn gluten meal, ground corn" — combined, corn is the #1 ingredient, but it appears 4th, 5th, 6th separately.</p>
+            </div>
+        </div>
+        
+        <!-- Section 5: Grain-Free Myth -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🌾</span>
+                <h2 class="section-title">The Grain-Free Myth</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>"Grain-free" became a massive marketing trend in pet food — but for cats, it's largely irrelevant and sometimes <em>worse</em>.</p>
+                
+                <div class="myth-card">
+                    <div class="myth-label">❌ Myth</div>
+                    <div class="myth-text">"Cats need grain-free food because grains are unnatural."</div>
+                    <div class="truth-label">✅ Truth</div>
+                    <div class="truth-text">Cats don't need grains, but they also don't need to <em>avoid</em> grains. The issue is total <strong>carbohydrate content</strong>, not the source. Many grain-free foods replace grains with potatoes, peas, or tapioca — equally high in carbs and biologically unnecessary.</div>
+                </div>
+                
+                <div class="myth-card">
+                    <div class="myth-label">❌ Myth</div>
+                    <div class="myth-text">"Most cats are allergic to grains."</div>
+                    <div class="truth-label">✅ Truth</div>
+                    <div class="truth-text">Food allergies in cats are <strong>rare</strong> (affecting ~1% of cats). When they do occur, the allergen is almost always a <em>protein</em> — chicken, beef, or fish — not grains. True grain allergies are extremely uncommon.</div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 What Actually Matters</h4>
+                    <ul>
+                        <li><strong>Total carbs:</strong> Should be <20% (dry matter basis) regardless of grain or grain-free</li>
+                        <li><strong>Protein source:</strong> High-quality named meats, not "meat meal" or by-products</li>
+                        <li><strong>Moisture:</strong> Wet food or adding water to dry food matters more than grain status</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Bottom line:</strong> Don't pay extra for "grain-free" unless your cat has a diagnosed grain allergy (extremely rare). Focus on high protein, low carb, and moisture content instead.</p>
+            </div>
+        </div>
+        
+        <!-- Section 6: Life Stage Nutrition -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📅</span>
+                <h2 class="section-title">Life Stage Nutrition</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <h3 style="font-size:18px; margin-bottom:12px;">🐣 Kittens (0-12 months)</h3>
+                <p>Kittens grow from 100g to 4kg in one year — explosive growth requiring high calories and protein.</p>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Feed:</strong> Kitten-specific formula (higher protein, fat, and calories)</li>
+                        <li><strong>Frequency:</strong> 3-4 meals daily until 6 months, then 2-3 meals</li>
+                        <li><strong>Transition:</strong> Switch to adult food at 12 months (earlier for large breeds prone to growth issues)</li>
+                        <li><strong>Free-feeding:</strong> Acceptable for kittens (self-regulate well when growing)</li>
+                    </ul>
+                </div>
+                
+                <h3 style="font-size:18px; margin:20px 0 12px;">😺 Adults (1-7 years)</h3>
+                <p>Maintenance phase — focus on preventing obesity while maintaining muscle.</p>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Feed:</strong> Adult maintenance formula, high protein (30%+ ideal)</li>
+                        <li><strong>Frequency:</strong> 2 meals daily (prevents gorging, supports stable blood sugar)</li>
+                        <li><strong>Portions:</strong> Follow feeding guidelines but adjust based on body condition — most cats overeat if free-fed</li>
+                        <li><strong>Weight management:</strong> Indoor cats need 20-30% fewer calories than outdoor cats</li>
+                    </ul>
+                </div>
+                
+                <h3 style="font-size:18px; margin:20px 0 12px;">👴 Seniors (7+ years)</h3>
+                <p>Senior cats need <em>higher</em> protein to prevent muscle wasting, but lower calories if less active.</p>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Feed:</strong> High-protein adult or senior formula (avoid "senior" foods that lower protein unnecessarily)</li>
+                        <li><strong>Special considerations:</strong> Easier-to-chew textures (pâté vs chunks), warmed food (enhances smell), elevated bowls (easier on arthritis)</li>
+                        <li><strong>Medical monitoring:</strong> Annual bloodwork after age 7 to catch kidney disease, hyperthyroidism early</li>
+                        <li><strong>If kidney disease diagnosed:</strong> <em>Then</em> lower protein per vet guidance — but not before</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 7: Common Mistakes -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">⚠️</span>
+                <h2 class="section-title">5 Common Nutrition Mistakes</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="myth-card">
+                    <div class="myth-label">Mistake #1</div>
+                    <div class="myth-text">Free-feeding dry food to adult cats</div>
+                    <div class="truth-text">Most adult cats will overeat if food is always available. Measured meals prevent obesity — the #1 health problem in indoor cats.</div>
+                </div>
+                
+                <div class="myth-card">
+                    <div class="myth-label">Mistake #2</div>
+                    <div class="myth-text">Feeding only dry food with no water supplementation</div>
+                    <div class="truth-text">Cats evolved from desert animals with low thirst drive. Dry-food-only cats are chronically dehydrated, increasing risk of kidney disease and urinary crystals.</div>
+                </div>
+                
+                <div class="myth-card">
+                    <div class="myth-label">Mistake #3</div>
+                    <div class="myth-text">Lowering protein for senior cats "to protect kidneys"</div>
+                    <div class="truth-text">This is outdated advice. Healthy senior cats need <em>higher</em> protein to maintain muscle mass. Only reduce protein if kidney disease is diagnosed.</div>
+                </div>
+                
+                <div class="myth-card">
+                    <div class="myth-label">Mistake #4</div>
+                    <div class="myth-text">Choosing food based on price or marketing claims alone</div>
+                    <div class="truth-text">Expensive doesn't always mean better, but very cheap foods use low-quality proteins and excessive fillers. Read the ingredient list — marketing means nothing.</div>
+                </div>
+                
+                <div class="myth-card">
+                    <div class="myth-label">Mistake #5</div>
+                    <div class="myth-text">Sudden diet changes</div>
+                    <div class="truth-text">Switching foods abruptly causes vomiting and diarrhea. Transition over 7-10 days: mix 25% new food with 75% old, gradually increase new food proportion.</div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Sources -->
+    <div class="sources">
+        <h3>📚 Sources</h3>
+        <ul>
+            <li>Johnson-Bennett, Pam. <em>Think Like a Cat</em>. Penguin Books, 2011.</li>
+            <li>Becker, Dr. Marty & Spadafori, Gina. <em>Your Cat: The Owner's Manual</em>. Grand Central Life & Style, 2012.</li>
+            <li>Galaxy, Jackson. <em>Total Cat Mojo</em>. TarcherPerigee, 2017.</li>
+            <li>Fogle, Dr. Bruce. <em>The Complete Cat Care Manual</em>. DK Publishing, 2006.</li>
+            <li>Association of American Feed Control Officials (AAFCO). Pet Food Nutrient Profiles, 2023.</li>
+            <li>American Association of Feline Practitioners. Feline Life Stage Guidelines, 2021.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button class="feedback-btn" onclick="openFeedback()">💬 Feedback</button>
+
+<!-- Feedback Modal -->
+<div class="feedback-overlay" id="feedbackOverlay">
+    <div class="feedback-modal">
+        <h3>Share Your Feedback</h3>
+        <p>Help us improve Catalyst for every cat owner</p>
+        <div class="feedback-options" id="feedbackOptions">
+            <button class="feedback-option" onclick="selectFeedback(this)">🐛 Found a bug or error</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">❓ My situation wasn't covered</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">💡 Suggestion for improvement</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">✅ This solution worked for me!</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">😔 This solution didn't work</button>
+        </div>
+        <textarea class="feedback-textarea" id="feedbackText" rows="3"
+            placeholder="Tell us more (optional)..."></textarea>
+        <button class="feedback-submit" onclick="submitFeedback()">Send Feedback</button>
+        <button class="feedback-cancel" onclick="closeFeedback()">Cancel</button>
+    </div>
+</div>
+
+<script>
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    
+    // Close all sections
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    
+    // Open clicked section if it wasn't already open
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    const firstHeader = document.querySelector('.section-header');
+    if (firstHeader) {
+        firstHeader.click();
+    }
+});
+
+// Feedback
+let selectedFeedbackType = null;
+
+function openFeedback() {
+    document.getElementById('feedbackOverlay').classList.add('open');
+    selectedFeedbackType = null;
+    document.querySelectorAll('.feedback-option').forEach(b => b.style.background = '');
+    document.getElementById('feedbackText').value = '';
+}
+
+function closeFeedback() {
+    document.getElementById('feedbackOverlay').classList.remove('open');
+}
+
+function selectFeedback(btn) {
+    document.querySelectorAll('.feedback-option').forEach(b => {
+        b.style.background = '';
+        b.style.borderColor = '';
+    });
+    btn.style.background = 'var(--primary-bg)';
+    btn.style.borderColor = 'var(--primary)';
+    selectedFeedbackType = btn.textContent;
+}
+
+function submitFeedback() {
+    const text = document.getElementById('feedbackText').value;
+    console.log('Feedback:', { type: selectedFeedbackType, message: text, page: 'nutrition-basics', timestamp: new Date().toISOString() });
+    closeFeedback();
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600;animation:fadeIn 0.3s ease-out';
+    toast.textContent = '✅ Thank you for your feedback!';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close overlay on background tap
+document.getElementById('feedbackOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeFeedback();
+});
+</script>
+</body>
+</html>

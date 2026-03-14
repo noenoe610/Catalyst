@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Solvers - Catalyst</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #E8DAFB;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #8B5FC7;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #6B7280;
+        }
+
+        .solver-card {
+            background: white;
+            border: 2px solid #D4BAF0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .solver-card:hover {
+            background: #F5F0FA;
+            border-color: #C0A0E5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .solver-icon {
+            font-size: 48px;
+            flex-shrink: 0;
+        }
+
+        .solver-info {
+            flex: 1;
+        }
+
+        .solver-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .solver-description {
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        .coming-soon {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .coming-soon:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .badge {
+            background: #10B981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-soon {
+            background: #9CA3AF;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="dashboard.html" style="
+                display: inline-block;
+                padding: 10px 20px;
+                background: white;
+                color: #8B5FC7;
+                text-decoration: none;
+                border-radius: 999px;
+                font-weight: 600;
+                font-size: 14px;
+                border: 2px solid #D4BAF0;
+                margin-bottom: 20px;
+                transition: all 0.2s;
+            " onmouseover="this.style.background='#F5F0FA'; this.style.borderColor='#C0A0E5';" 
+               onmouseout="this.style.background='white'; this.style.borderColor='#D4BAF0';">
+                ← Back to Dashboard
+            </a>
+            <h1>🐱 Choose Your Problem Solver</h1>
+            <p>Select the issue you're experiencing with your cat</p>
+        </div>
+
+        <!-- Available Solvers (All 20) -->
+        <a href="index.html" class="solver-card">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-title">Litter Box Issues</div>
+                <div class="solver-description">Not using litter box, accidents, avoidance</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/scratching/index.html" class="solver-card">
+            <div class="solver-icon">🛋️</div>
+            <div class="solver-info">
+                <div class="solver-title">Furniture Scratching</div>
+                <div class="solver-description">Destroying furniture, not using scratching posts</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/aggression/index.html" class="solver-card">
+            <div class="solver-icon">😾</div>
+            <div class="solver-info">
+                <div class="solver-title">Aggression & Biting</div>
+                <div class="solver-description">Attacking, hissing, unprovoked aggression</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/excessive-vocalization/index.html" class="solver-card">
+            <div class="solver-icon">🔊</div>
+            <div class="solver-info">
+                <div class="solver-title">Excessive Vocalization</div>
+                <div class="solver-description">Constant meowing, yowling, crying</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/sleep-disruption/index.html" class="solver-card">
+            <div class="solver-icon">😴</div>
+            <div class="solver-info">
+                <div class="solver-title">Sleep Disruption & Night Zoomies</div>
+                <div class="solver-description">Nighttime activity, waking you up</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/anxiety/index.html" class="solver-card">
+            <div class="solver-icon">😰</div>
+            <div class="solver-info">
+                <div class="solver-title">Anxiety & Stress Behaviors</div>
+                <div class="solver-description">Over-grooming, hiding, stress behaviors</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/inappropriate-elimination/index.html" class="solver-card">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-title">Inappropriate Elimination</div>
+                <div class="solver-description">Peeing or pooping outside the litter box</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/destructive-behavior/index.html" class="solver-card">
+            <div class="solver-icon">💥</div>
+            <div class="solver-info">
+                <div class="solver-title">Destructive Behavior</div>
+                <div class="solver-description">Knocking things over, breaking items</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/multi-cat-intro/index.html" class="solver-card">
+            <div class="solver-icon">🐱🐱</div>
+            <div class="solver-info">
+                <div class="solver-title">Multi-Cat Introduction Protocol</div>
+                <div class="solver-description">Introducing a new cat to your household</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/cat-dog-introduction/index.html" class="solver-card">
+            <div class="solver-icon">🐕🐱</div>
+            <div class="solver-info">
+                <div class="solver-title">Cat-Dog Introduction Protocol</div>
+                <div class="solver-description">Safe introductions between cats and dogs</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/eating-problems/index.html" class="solver-card">
+            <div class="solver-icon">🍽️</div>
+            <div class="solver-info">
+                <div class="solver-title">Eating Problems</div>
+                <div class="solver-description">Picky eating, food aggression, refusing meals</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/door-dashing/index.html" class="solver-card">
+            <div class="solver-icon">🏃</div>
+            <div class="solver-info">
+                <div class="solver-title">Door Dashing / Escape Artist</div>
+                <div class="solver-description">Running out doors, escape attempts</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/carrier-anxiety/index.html" class="solver-card">
+            <div class="solver-icon">🧳</div>
+            <div class="solver-info">
+                <div class="solver-title">Carrier / Travel Anxiety</div>
+                <div class="solver-description">Stress during car rides, vet visits</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/play-aggression/index.html" class="solver-card">
+            <div class="solver-icon">🐾</div>
+            <div class="solver-info">
+                <div class="solver-title">Play Aggression</div>
+                <div class="solver-description">Biting, scratching during play sessions</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/grief-loss/index.html" class="solver-card">
+            <div class="solver-icon">💔</div>
+            <div class="solver-info">
+                <div class="solver-title">Cat Grief & Loss Recovery</div>
+                <div class="solver-description">Mourning a lost companion or family member</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/trauma-ptsd/index.html" class="solver-card">
+            <div class="solver-icon">🩹</div>
+            <div class="solver-info">
+                <div class="solver-title">Trauma / PTSD Recovery</div>
+                <div class="solver-description">Recovery from abuse, accidents, trauma</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/baby-introduction/index.html" class="solver-card">
+            <div class="solver-icon">👶</div>
+            <div class="solver-info">
+                <div class="solver-title">New Baby Introduction</div>
+                <div class="solver-description">Preparing your cat for a new baby</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/moving-stress/index.html" class="solver-card">
+            <div class="solver-icon">📦</div>
+            <div class="solver-info">
+                <div class="solver-title">Moving / Relocation Stress</div>
+                <div class="solver-description">Helping your cat adjust to a new home</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/separation-anxiety/index.html" class="solver-card">
+            <div class="solver-icon">😰</div>
+            <div class="solver-info">
+                <div class="solver-title">Separation Anxiety</div>
+                <div class="solver-description">Distress when left alone, destructive behavior</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+
+        <a href="solvers/ocd-behaviors/index.html" class="solver-card">
+            <div class="solver-icon">🔄</div>
+            <div class="solver-info">
+                <div class="solver-title">Obsessive / Compulsive Behaviors</div>
+                <div class="solver-description">Repetitive actions, excessive grooming, pacing</div>
+            </div>
+            <span class="badge">Available</span>
+        </a>
+    </div>
+</body>
+</html>

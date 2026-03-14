@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Cat Sleep Patterns - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">😴</div>
+        <h1 class="carer-title">Understanding Cat Sleep Patterns</h1>
+        <p class="carer-subtitle">Why cats sleep 16+ hours a day, sleep cycles, and what's normal vs. concerning</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: Cat Sleep 101</h3>
+            <ul>
+                <li><strong>Cats sleep 12-16 hours daily (kittens/seniors = 20 hours!)</strong> — This is NORMAL</li>
+                <li><strong>Crepuscular, not nocturnal</strong> — Active at dawn/dusk, sleep midday + midnight</li>
+                <li><strong>Light sleepers, mostly</strong> — 75% light sleep (ready to react), 25% deep sleep</li>
+                <li><strong>Polyphasic sleep</strong> — Multiple naps throughout day/night, not one long sleep</li>
+            </ul>
+        </div>
+        
+        <!-- Why Cats Sleep So Much -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛌</span>
+                <h2 class="section-title">Why Do Cats Sleep 16+ Hours a Day?</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>It's not laziness — it's biology! Cats are obligate carnivores and crepuscular hunters. This explains their sleep pattern.</p>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🦁</div>
+                        <div class="card-title">Energy Conservation (Predator Biology)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Wild cats:</strong> Hunt in short, intense bursts (stalking, pouncing). Between hunts = sleep to conserve energy.<br>
+                        <strong>Domestic cats:</strong> Still have this instinct even though food bowl is full. Sleep = natural state between "hunts" (play sessions).<br>
+                        <strong>High-protein diet:</strong> Carnivore diet is calorie-dense. Don't need to forage constantly like herbivores.
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌅</div>
+                        <div class="card-title">Crepuscular Rhythm (Dawn/Dusk Active)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Most active:</strong> Dawn (5-7am) and dusk (6-9pm) — when prey is most active in the wild.<br>
+                        <strong>Least active:</strong> Midday (too hot, prey hiding) and midnight-4am (humans think cats are "nocturnal" but they're actually sleeping!)<br>
+                        <strong>Result:</strong> Sleep during YOUR active hours (midday), active when YOU sleep (dawn). Feels like cat is always napping!
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 SLEEP BY AGE</h4>
+                    <ul>
+                        <li><strong>Kittens (0-6 months):</strong> 18-20 hours daily. Growing = energy-intensive.</li>
+                        <li><strong>Adult cats (1-7 years):</strong> 12-16 hours daily. Peak activity level.</li>
+                        <li><strong>Senior cats (7+ years):</strong> 16-20 hours daily. Arthritis, lower energy, sleep more.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Sleep Stages -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🧠</span>
+                <h2 class="section-title">Cat Sleep Cycles: Light vs. Deep Sleep</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Cats don't sleep deeply all 16 hours. They cycle between light dozing and deep sleep.</p>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">👁️</div>
+                        <div class="card-title">Light Sleep / Dozing (75% of Sleep Time)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Duration:</strong> 15-30 minute naps<br>
+                        <strong>What it looks like:</strong> Eyes closed, body relaxed BUT ears swiveling, whiskers twitching, ready to wake instantly<br>
+                        <strong>Why:</strong> Predators need to stay alert (for prey opportunities). Prey need to stay alert (to avoid being eaten). Cats are both!<br>
+                        <strong>You'll notice:</strong> Slight noise = ears perk up. Cat can go from "asleep" to pouncing in 1 second.
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">💤</div>
+                        <div class="card-title">Deep Sleep / REM Sleep (25% of Sleep Time)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Duration:</strong> 5-10 minutes at a time (happens after 10-30 min of light sleep)<br>
+                        <strong>What it looks like:</strong> Totally limp, paws twitching, whiskers/ears twitching, rapid eye movement under eyelids, sometimes vocalizing (little meows, chirps)<br>
+                        <strong>Why:</strong> Brain processing, memory consolidation, dreaming (yes, cats dream!)<br>
+                        <strong>What they dream about:</strong> Likely hunting, playing, interactions (same things humans dream about — daily experiences)
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>😺 CUTE SLEEP BEHAVIORS EXPLAINED</h4>
+                    <ul>
+                        <li><strong>Paw twitching:</strong> Dreaming about running, hunting, playing</li>
+                        <li><strong>Whiskers twitching:</strong> Brain activity during REM sleep</li>
+                        <li><strong>Little meows/chirps:</strong> Vocalizing in dreams (maybe "talking" to prey or you!)</li>
+                        <li><strong>Curled in ball:</strong> Conserving body heat, protecting vital organs</li>
+                        <li><strong>Belly-up sprawl:</strong> Completely relaxed, trusts environment (too hot for curled position)</li>
+                        <li><strong>Loaf position (tucked paws):</strong> Light sleep, ready to jump up quickly</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Daily Sleep Schedule -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">⏰</span>
+                <h2 class="section-title">Typical Cat Daily Schedule</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Activity Level</th>
+                            <th>What Cat Is Doing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>5-7am (Dawn)</strong></td>
+                            <td>🔥 VERY ACTIVE</td>
+                            <td>Zooming, hunting behavior, meowing for food. Crepuscular peak #1.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8am-12pm (Morning)</strong></td>
+                            <td>😴 Sleeping</td>
+                            <td>Long nap. Humans are at work, house is quiet.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12-2pm (Midday)</strong></td>
+                            <td>😴 Deep sleep</td>
+                            <td>Longest sleep period. Hot part of day (wild cats avoid midday heat).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2-5pm (Afternoon)</strong></td>
+                            <td>🐱 Moderate activity</td>
+                            <td>Light napping, grooming, wandering. Preparing for evening activity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6-9pm (Dusk)</strong></td>
+                            <td>🔥 VERY ACTIVE</td>
+                            <td>Zooming, playing, hunting toys. Crepuscular peak #2. Meowing for dinner.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10pm-12am (Evening)</strong></td>
+                            <td>🐱 Moderate activity</td>
+                            <td>Winding down. Grooming, light play, claiming favorite sleep spot.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12-4am (Late Night)</strong></td>
+                            <td>😴 Sleeping</td>
+                            <td>Mostly asleep (NOT nocturnal!). Occasional bathroom/water break.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4-5am (Pre-dawn)</strong></td>
+                            <td>🐱 Increasing activity</td>
+                            <td>Starting to wake up. Grooming, stretching. Building toward dawn zoomies.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="background: #F5F0FA; padding: 16px; border-radius: 12px; border: 2px solid var(--primary-light); margin-top: 24px;">
+                    <p style="margin: 0; color: var(--gray-800);"><strong>💡 Why 3am zoomies?</strong> If your cat wakes you at 3am, it's because their dawn peak is starting early OR they didn't get enough play during evening dusk peak. Solution: Play hard at 7-8pm (wand toys, chase games) to tire them out before bed.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Normal vs. Abnormal -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">⚠️</span>
+                <h2 class="section-title">Normal vs. Abnormal Sleep</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Normal Sleep (Don't Worry)</h3>
+                <ul>
+                    <li><strong>Sleeping 12-20 hours daily</strong> (depending on age)</li>
+                    <li><strong>Light sleep with ears/whiskers twitching</strong></li>
+                    <li><strong>Twitching paws during deep sleep</strong> (dreaming)</li>
+                    <li><strong>Sleeping in different spots</strong> (sunny window, your bed, cat tree)</li>
+                    <li><strong>Active at dawn/dusk, sleepy midday</strong> (crepuscular)</li>
+                    <li><strong>Waking easily to sounds</strong> (can opener, treat bag)</li>
+                    <li><strong>Changing sleep spots seasonally</strong> (sunny spots in winter, cool floors in summer)</li>
+                </ul>
+                
+                <h3 style="margin-top: 32px;">Abnormal Sleep (See Vet)</h3>
+                
+                <div class="warning-box">
+                    <h4>🚨 WHEN TO WORRY</h4>
+                    <ul>
+                        <li><strong>Sudden increase in sleep</strong> — Sleeping 20+ hours when usually 12-14 = illness, pain, depression</li>
+                        <li><strong>Lethargy when awake</strong> — Awake but lying down, not interested in play/food</li>
+                        <li><strong>Sleeping in hiding spots only</strong> — Under bed, closet, avoiding interaction = pain or illness</li>
+                        <li><strong>Can't get comfortable</strong> — Constantly shifting position, can't settle = pain (arthritis, organ pain)</li>
+                        <li><strong>Vocalization during sleep</strong> — Crying, yowling (not little dream meows) = pain or cognitive decline</li>
+                        <li><strong>Sudden insomnia</strong> — Can't sleep, pacing, restless = hyperthyroidism, anxiety, pain</li>
+                        <li><strong>Senior night yowling</strong> — Disoriented meowing at night = cognitive dysfunction syndrome (cat dementia)</li>
+                        <li><strong>Breathing changes during sleep</strong> — Labored breathing, gasping, snoring (if new) = respiratory or heart issue</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px;"><strong>Rule of thumb:</strong> Sudden CHANGE in sleep pattern = vet visit. Gradual aging changes (seniors sleep more) = normal.</p>
+                
+            </div>
+        </div>
+        
+        <!-- How to Support Healthy Sleep -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛏️</span>
+                <h2 class="section-title">Supporting Healthy Cat Sleep</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🌙 TIPS FOR BETTER CAT SLEEP (AND YOURS!)</h4>
+                    <ul>
+                        <li><strong>Play before bed</strong> — 15-min intense play at 8-9pm → cat is tired during YOUR sleep time</li>
+                        <li><strong>Feed after play</strong> — Mimics hunt-eat-groom-sleep cycle. Cat settles after meal.</li>
+                        <li><strong>Multiple sleep spots</strong> — Cats like options. Provide cat trees, beds, window perches, hiding spots.</li>
+                        <li><strong>Respect sleep</strong> — Don't wake sleeping cat unnecessarily. They need those 16 hours!</li>
+                        <li><strong>Quiet sleeping areas</strong> — Cats prefer low-traffic zones for deep sleep (not hallway).</li>
+                        <li><strong>Temperature control</strong> — Warm spots in winter (sunny windows, heated beds), cool spots in summer (tile floors, shaded areas).</li>
+                        <li><strong>Routine helps</strong> — Cats feel secure with predictable schedule (same play time, meal time daily).</li>
+                        <li><strong>Ignore 3am meowing</strong> — If you respond, you train cat to wake you. Stay quiet, don't feed/play. Cat will learn.</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Adjusting Cat to YOUR Schedule (Gently)</h3>
+                <p>Can't change cat's biology (they'll always be crepuscular), but can shift peaks slightly:</p>
+                <ul>
+                    <li><strong>Play later in evening</strong> — Instead of 6pm, play at 9-10pm. Shifts evening peak closer to your bedtime.</li>
+                    <li><strong>Feed before bed</strong> — Full stomach = sleepy cat</li>
+                    <li><strong>Timed feeder for dawn</strong> — Automatic feeder at 6am = cat gets breakfast without waking you</li>
+                    <li><strong>Gradual schedule shift</strong> — Move play/feeding time by 15 min every few days. Cat adjusts slowly.</li>
+                    <li><strong>More daytime stimulation</strong> — Puzzle feeders, window bird TV, interactive toys during day = less nighttime energy</li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>12-16 hours sleep daily = NORMAL</strong> — Kittens/seniors sleep 18-20 hours</li>
+                        <li><strong>Crepuscular, not nocturnal</strong> — Active at dawn/dusk, sleep midday + midnight</li>
+                        <li><strong>75% light sleep, 25% deep sleep</strong> — Ready to react, even while sleeping</li>
+                        <li><strong>Multiple short naps</strong> — Polyphasic sleep (not one long sleep like humans)</li>
+                        <li><strong>Energy conservation</strong> — Predator biology = sleep between hunts (even when food bowl is full)</li>
+                        <li><strong>Twitching paws = dreaming</strong> — REM sleep, totally normal</li>
+                        <li><strong>3am zoomies = insufficient evening play</strong> — Play hard at 8-9pm to tire them out</li>
+                        <li><strong>Sudden sleep changes = vet visit</strong> — Sleeping 20+ hours when usually 14 = illness</li>
+                        <li><strong>Senior night yowling = cognitive decline</strong> — Not normal aging, see vet</li>
+                        <li><strong>Respect their sleep</strong> — They need those 16 hours! Don't wake unnecessarily.</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Cats aren't lazy — they're biologically wired to sleep most of the day. This is healthy and normal! Understanding their crepuscular rhythm helps you work WITH their nature instead of fighting it. Play at dusk, feed before bed, and let them snooze guilt-free.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Bradshaw, John. <em>Cat Sense: How the New Feline Science Can Make You a Better Friend to Your Pet.</em> Basic Books, 2013.</li>
+            <li>Zulch, Helen & Daniel Mills. "Life in a Box: Cats and Their Cages." <em>Journal of Veterinary Behavior</em>, 2012.</li>
+            <li>American Association of Feline Practitioners (AAFP). "Feline Behavior Guidelines." 2022.</li>
+            <li>International Cat Care. "Understanding Cat Behavior." <em>icatcare.org</em>, 2024.</li>
+            <li>Turner, Dennis C. & Patrick Bateson. <em>The Domestic Cat: The Biology of its Behaviour.</em> Cambridge University Press, 2014.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ Now I understand my cat's sleep!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😴 I'm jealous of my cat</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_sleep') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_sleep');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_sleep', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_sleep') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Understanding Cat Sleep Patterns - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

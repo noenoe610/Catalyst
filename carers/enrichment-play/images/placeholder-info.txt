@@ -1,0 +1,22 @@
+ENRICHMENT & PLAY - IMAGE PLACEHOLDERS
+
+This folder is for visual examples of enrichment activities.
+
+Suggested images to add later:
+1. wand-toy-play.jpg - Cat playing with feather wand toy
+2. puzzle-feeder.jpg - Cat using food puzzle or slow feeder
+3. window-perch.jpg - Cat on window perch watching outside
+4. cat-tree.jpg - Multi-level cat tree with cat on it
+5. cardboard-box.jpg - Cat playing in/with cardboard box
+6. tunnel-toy.jpg - Cat in crinkle tunnel
+7. vertical-space.jpg - Cat on wall-mounted shelves
+8. interactive-play.jpg - Human playing with cat using wand toy
+
+Image specifications:
+- Format: JPG or PNG
+- Recommended size: 800x600px minimum
+- Keep file sizes under 500KB for fast loading
+
+Once images are added, update the index.html file:
+Replace: <div class="visual-image">📸 [Image name]</div>
+With: <img src="images/filename.jpg" alt="Description" style="width:100%; height:200px; object-fit:cover;">

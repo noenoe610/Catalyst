@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Basics - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🎓</div>
+        <h1 class="carer-title">Cat Training Basics</h1>
+        <p class="carer-subtitle">Yes, you CAN train cats! Positive reinforcement techniques for a well-behaved, happy cat</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: 4 Things to Know</h3>
+            <ul>
+                <li><strong>Cats ARE trainable</strong> — they respond to positive reinforcement (treats + praise)</li>
+                <li><strong>Never punish</strong> — punishment creates fear, not learning. Redirect instead.</li>
+                <li><strong>Keep sessions short</strong> — 5-10 minutes max. Cats have short attention spans.</li>
+                <li><strong>Timing is everything</strong> — Reward within 1-2 seconds or they won't connect the dots</li>
+            </ul>
+        </div>
+        
+        <!-- Why Train Your Cat -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🤔</span>
+                <h2 class="section-title">Why Train Your Cat?</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Training isn't about making your cat obey commands like a dog. It's about building communication, preventing behavior problems, and making life easier for both of you.</p>
+                
+                <div class="key-points">
+                    <h4>🎯 BENEFITS OF TRAINING</h4>
+                    <ul>
+                        <li><strong>Easier vet visits</strong> — Cat tolerates carrier, handling, nail trims</li>
+                        <li><strong>Safety</strong> — "Come" command can save their life (escapes, emergencies)</li>
+                        <li><strong>Mental stimulation</strong> — Prevents boredom and destructive behaviors</li>
+                        <li><strong>Better bond</strong> — Positive training strengthens your relationship</li>
+                        <li><strong>Problem prevention</strong> — Redirect unwanted behaviors before they become habits</li>
+                        <li><strong>Medication made easier</strong> — Train acceptance of pill pockets, syringes</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: John Bradshaw & Sarah Ellis (The Trainable Cat), Karen Pryor</em></p>
+            </div>
+        </div>
+        
+        <!-- How Cats Learn -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🧠</span>
+                <h2 class="section-title">How Cats Learn</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">✅</div>
+                        <div class="card-title">Positive Reinforcement</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Reward desired behavior → Cat repeats behavior to get reward again
+                    </div>
+                    <div class="card-desc">
+                        <strong>How it works:</strong> Cat sits → You give treat immediately → Cat learns "sit = treat"
+                    </div>
+                    <div class="card-desc">
+                        <strong>Why it works:</strong> Cats do what benefits them. Make good behavior rewarding!
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <div class="card-title">Punishment (DON'T USE)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Yelling, spray bottles, hitting, scruffing
+                    </div>
+                    <div class="card-desc">
+                        <strong>Why it fails:</strong> Cats don't connect punishment to their action. They just learn to fear YOU or avoid you.
+                    </div>
+                    <div class="card-desc">
+                        <strong>Result:</strong> Stressed, fearful cat who still does unwanted behavior (just hides it when you're around)
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>⏱️ TIMING IS CRITICAL</h4>
+                    <ul>
+                        <li><strong>Reward within 1-2 seconds</strong> of desired behavior</li>
+                        <li><strong>Delayed reward = confusion</strong> — Cat won't know what they did right</li>
+                        <li><strong>Use clicker for precision</strong> — Click the instant cat does behavior, then treat</li>
+                        <li><strong>Consistency matters</strong> — Everyone in household uses same cues/rewards</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Karen Pryor (Don't Shoot the Dog), Animal Behavior Science</em></p>
+            </div>
+        </div>
+        
+        <!-- Training Tools -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🛠️</span>
+                <h2 class="section-title">Training Tools You'll Need</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="checklist-category">
+                    <div class="category-title">🎒 Training Essentials</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">High-value treats (small, soft, smelly)</div>
+                            <div class="item-why">Freeze-dried chicken, tuna, Churu lickable treats. Must be VERY motivating (not regular kibble).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Clicker (optional but helpful)</div>
+                            <div class="item-why">Makes timing precise. "Click" = "Yes! That's what I want!" Sound is consistent (your voice varies).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Treat pouch or pocket</div>
+                            <div class="item-why">Quick access to treats. Fumbling = delayed reward = confusion.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Patience and short sessions</div>
+                            <div class="item-why">5-10 minutes max. Stop BEFORE cat loses interest. Leave them wanting more!</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Target stick or wooden spoon</div>
+                            <div class="item-why">For teaching "touch" and "follow" behaviors. Foundation for many tricks.</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Basic Behaviors to Teach -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📚</span>
+                <h2 class="section-title">5 Essential Behaviors to Teach</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <!-- Come When Called -->
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Come When Called</h4>
+                        <p><strong>Why it matters:</strong> Life-saving. Get cat back inside, find hiding cat, emergency recall.</p>
+                        <p><strong>How to teach:</strong></p>
+                        <ul>
+                            <li>Use unique sound (kissy noises, specific word, clicker pattern)</li>
+                            <li>Make sound → When cat looks/approaches → Immediate treat + praise</li>
+                            <li>Repeat 5-10x daily. ALWAYS reward when they come (even if slow)</li>
+                            <li>Practice in different rooms once they've learned</li>
+                            <li>NEVER call cat to you for something negative (vet carrier, bath)</li>
+                        </ul>
+                        <div class="warning-box">
+                            <h4>⚠️ Common Mistake</h4>
+                            <p>Calling cat's name when you're angry. Cat learns name = bad thing. Use neutral recall cue instead.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sit -->
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Sit</h4>
+                        <p><strong>Why it matters:</strong> Calm behavior before meals, prevents jumping on counters, polite greeting.</p>
+                        <p><strong>How to teach:</strong></p>
+                        <ul>
+                            <li>Hold treat above cat's nose (not too high)</li>
+                            <li>Slowly move treat back over their head</li>
+                            <li>Cat's butt naturally lowers to track treat → Click/say "yes" → Treat immediately</li>
+                            <li>Once they sit reliably, add verbal cue "Sit" right before they sit</li>
+                            <li>Practice 5-10 reps, 2-3x daily</li>
+                        </ul>
+                        <div class="key-points">
+                            <h4>💡 PRO TIP</h4>
+                            <ul>
+                                <li>Once cat knows "sit," ask for sit before meals, treats, playtime</li>
+                                <li>Reinforces: Polite behavior = good things happen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- High Five / Touch -->
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Touch / High Five</h4>
+                        <p><strong>Why it matters:</strong> Foundation for other tricks. Teaches cat to target hand/object.</p>
+                        <p><strong>How to teach:</strong></p>
+                        <ul>
+                            <li>Hold hand/target stick near cat's nose</li>
+                            <li>When cat touches it (even sniffing) → Click → Treat</li>
+                            <li>Gradually increase distance cat must reach</li>
+                            <li>Add cue "Touch" or "High five"</li>
+                            <li>Use this to lead cat into carrier, up onto scale at vet, etc.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Carrier Training -->
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Carrier Acceptance</h4>
+                        <p><strong>Why it matters:</strong> Stress-free vet visits. Emergencies (fire, evacuation).</p>
+                        <p><strong>How to teach:</strong></p>
+                        <ul>
+                            <li><strong>Week 1:</strong> Leave carrier out (door open), put treats/toys inside. Let cat explore.</li>
+                            <li><strong>Week 2:</strong> Feed meals inside carrier. Door still open.</li>
+                            <li><strong>Week 3:</strong> Close door for 5 seconds while cat eats, then open. Gradually increase duration.</li>
+                            <li><strong>Week 4:</strong> Pick up carrier with cat inside, walk a few steps, set down. Open door. Treat.</li>
+                            <li><strong>Ongoing:</strong> Random treats in carrier, never ONLY use for vet (creates negative association)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Handling / Nail Trims -->
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Handling & Nail Trim Tolerance</h4>
+                        <p><strong>Why it matters:</strong> Easier grooming, vet exams, medication.</p>
+                        <p><strong>How to teach:</strong></p>
+                        <ul>
+                            <li><strong>Touch paws daily:</strong> Pet cat → Touch paw briefly → Treat → Stop. Gradually hold paw longer.</li>
+                            <li><strong>Press paw pads:</strong> Gently press to extend claws (like nail trim position) → Treat</li>
+                            <li><strong>Bring out clippers:</strong> Let cat see/smell clippers → Treat (don't cut yet!)</li>
+                            <li><strong>Mock trimming:</strong> Touch clipper to nail (don't cut) → Treat</li>
+                            <li><strong>First trim:</strong> Cut ONE nail → Jackpot treats → End session. Build up over weeks.</li>
+                        </ul>
+                        <div class="warning-box">
+                            <h4>⚠️ Go Slow</h4>
+                            <p>Rushing this creates lifelong fear of nail trims. Take weeks to desensitize. Worth the patience!</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Common Mistakes -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚫</span>
+                <h2 class="section-title">Common Training Mistakes</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="warning-box">
+                    <h4>❌ MISTAKE #1: Sessions Too Long</h4>
+                    <p><strong>Problem:</strong> Cat loses interest, training becomes frustrating</p>
+                    <p><strong>Solution:</strong> 5-10 minutes MAX. End on success while cat still wants more.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>❌ MISTAKE #2: Delayed Rewards</h4>
+                    <p><strong>Problem:</strong> Cat sits, you fumble for treat 5 seconds later. Cat doesn't connect treat to sitting.</p>
+                    <p><strong>Solution:</strong> Treat must come within 1-2 seconds. Use clicker for precision timing.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>❌ MISTAKE #3: Inconsistent Cues</h4>
+                    <p><strong>Problem:</strong> Sometimes say "come here," sometimes "come," sometimes just kissy noises.</p>
+                    <p><strong>Solution:</strong> Pick ONE cue per behavior. Stick with it. Tell everyone in household.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>❌ MISTAKE #4: Training When Hungry/Tired</h4>
+                    <p><strong>Problem:</strong> Cat is hangry or wants to nap, not cooperate.</p>
+                    <p><strong>Solution:</strong> Train when cat is alert but not starving. Before mealtime works well (motivated by food).</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>❌ MISTAKE #5: Expecting Dog-Like Obedience</h4>
+                    <p><strong>Problem:</strong> Getting frustrated when cat doesn't "obey" like a dog.</p>
+                    <p><strong>Solution:</strong> Cats cooperate when THEY want to. Make it worth their while. Celebrate progress, not perfection.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Training Schedule -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📅</span>
+                <h2 class="section-title">Sample Training Schedule</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points">
+                    <h4>🗓️ WEEK 1: FOUNDATION</h4>
+                    <ul>
+                        <li><strong>Day 1-2:</strong> Clicker training intro (click → treat, no behavior required yet)</li>
+                        <li><strong>Day 3-4:</strong> "Come when called" — reward every time cat approaches you</li>
+                        <li><strong>Day 5-7:</strong> Start "sit" — lure with treat, capture the behavior</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🗓️ WEEK 2-3: BUILD SKILLS</h4>
+                    <ul>
+                        <li><strong>Continue:</strong> Come when called + sit (daily practice)</li>
+                        <li><strong>Add:</strong> Touch/high five training</li>
+                        <li><strong>Start:</strong> Carrier desensitization (treats inside carrier)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🗓️ WEEK 4+: MAINTENANCE & NEW TRICKS</h4>
+                    <ul>
+                        <li><strong>Practice learned behaviors randomly</strong> — ask for sit before meals, practice recall weekly</li>
+                        <li><strong>Add handling:</strong> Touch paws, ears, mouth daily with treats</li>
+                        <li><strong>Try new tricks:</strong> Spin, jump through hoop, fetch (yes, some cats fetch!)</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px; font-style: italic;">Remember: Every cat learns at their own pace. Some master "sit" in one session. Others need weeks. Patience!</p>
+                
+            </div>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔧</span>
+                <h2 class="section-title">Troubleshooting: "My Cat Won't..."</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Likely Cause</th>
+                            <th>Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"Won't work for treats"</strong></td>
+                            <td>Treats not high-value enough, or cat not hungry</td>
+                            <td>Try different treats (freeze-dried meat, tuna). Train before mealtime. Some cats prefer play/petting as reward.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Gets distracted easily"</strong></td>
+                            <td>Environment too stimulating</td>
+                            <td>Train in quiet room, no other pets/people. Remove toys. Close windows (bird distractions).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Loses interest fast"</strong></td>
+                            <td>Sessions too long or too repetitive</td>
+                            <td>Shorten to 3-5 minutes. Mix up what you're practicing. End on success.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Just stares at me"</strong></td>
+                            <td>Doesn't understand what you want</td>
+                            <td>Break behavior into smaller steps. Reward ANY attempt. Use lure/target stick to guide.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Learned it, now won't do it"</strong></td>
+                            <td>Reward faded too fast</td>
+                            <td>Go back to rewarding every time. Gradually reduce to intermittent (random) rewards later.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Positive reinforcement ONLY</strong> — Reward good behavior, ignore/redirect bad behavior</li>
+                        <li><strong>Timing is everything</strong> — Reward within 1-2 seconds or cat won't make connection</li>
+                        <li><strong>Short sessions</strong> — 5-10 minutes max, end on success</li>
+                        <li><strong>High-value treats</strong> — Must be VERY motivating (freeze-dried meat, tuna)</li>
+                        <li><strong>Consistency</strong> — Same cue, same reward, every time</li>
+                        <li><strong>Patience</strong> — Every cat learns at different pace. Celebrate small wins!</li>
+                        <li><strong>Make it fun</strong> — Training should be enjoyable for both of you</li>
+                        <li><strong>Practice daily</strong> — 5 minutes of training beats one long weekly session</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Training isn't about control — it's about communication. A trained cat is a confident cat who understands what you want and trusts that good behavior = good outcomes.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Bradshaw, John & Sarah Ellis. <em>The Trainable Cat: A Practical Guide to Making Life Happier for You and Your Cat.</em> Basic Books, 2016.</li>
+            <li>Pryor, Karen. <em>Don't Shoot the Dog: The Art of Teaching and Training.</em> Ringpress Books, 2002.</li>
+            <li>Galaxy, Jackson. <em>Total Cat Mojo: The Ultimate Guide to Life with Your Cat.</em> TarcherPerigee, 2017.</li>
+            <li>Shojai, Amy. <em>Complete Kitten Care.</em> New American Library, 2011.</li>
+            <li>International Cat Care. "Training Your Cat." <em>icatcare.org</em>, 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_training') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_training');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_training', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_training') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Cat Training Basics - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

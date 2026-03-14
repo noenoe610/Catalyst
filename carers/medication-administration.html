@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Administration - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">💊</div>
+        <h1 class="carer-title">How to Give Cats Medication</h1>
+        <p class="carer-subtitle">Step-by-step techniques for pills, liquids, topical treatments, and injections</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: 4 Key Principles</h3>
+            <ul>
+                <li><strong>Stay calm</strong> — Your stress transfers to your cat. Breathe, act confident.</li>
+                <li><strong>Be quick</strong> — The faster you do it, the less traumatic. Practice technique first.</li>
+                <li><strong>Reward immediately after</strong> — Treat, play, or affection right after = positive association.</li>
+                <li><strong>Ask your vet for alternatives</strong> — Pills can often be compounded into flavored liquids or transdermal gels.</li>
+            </ul>
+        </div>
+        
+        <!-- Preparation -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📋</span>
+                <h2 class="section-title">Before You Start: Preparation Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="checklist-category">
+                    <div class="category-title">✅ Get Ready</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Read medication label carefully</div>
+                            <div class="item-why">Dosage, frequency, with/without food, storage instructions. Mistakes can be dangerous.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Gather supplies in one place</div>
+                            <div class="item-why">Medication, treats, towel (for restraint if needed), syringe/pill popper. Don't chase cat for supplies mid-process.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Choose the right time</div>
+                            <div class="item-why">When cat is calm (not zooming, not eating). After playtime works well (tired cat = easier cat).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Pick a good location</div>
+                            <div class="item-why">Counter, table, or floor with good lighting. Not a corner where cat feels trapped.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Practice the motion first (without cat)</div>
+                            <div class="item-why">Rehearse opening pill bottle, loading syringe, towel wrap. Fumbling = longer struggle.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Have high-value treat ready</div>
+                            <div class="item-why">Reward IMMEDIATELY after medication. Creates positive association (medicine = treat!).</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Pills -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💊</span>
+                <h2 class="section-title">How to Give Pills</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Method 1: Hidden in Food (Easiest)</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Check If Food-Safe</h4>
+                        <p><strong>CRITICAL:</strong> Ask vet if pill can be given with food. Some MUST be given on empty stomach!</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Use Pill Pockets or High-Value Food</h4>
+                        <p><strong>Options:</strong></p>
+                        <ul>
+                            <li>Commercial pill pockets (Greenies Pill Pockets)</li>
+                            <li>Small ball of wet food</li>
+                            <li>Cream cheese, butter, or baby food (check ingredients - no onion/garlic)</li>
+                            <li>Squeeze tube treats (Churu, Delectables)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Hide Pill Completely</h4>
+                        <p>Bury pill in center of food ball. If cat can see/smell pill, they'll eat around it.</p>
+                        <p><strong>Pro tip:</strong> Give 2-3 treats WITHOUT pill first, then pill-treat, then 1-2 more without. Cat won't inspect as carefully.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ If Cat Eats Around Pill</h4>
+                    <p>Some cats are too smart for food tricks. Move to Method 2 (direct pilling).</p>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Method 2: Direct Pilling (By Hand)</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Position Cat</h4>
+                        <p><strong>Best position:</strong> Cat sitting on table/counter facing away from you. Stand/sit behind cat.</p>
+                        <p><strong>Alternative:</strong> Burrito wrap cat in towel (leaves only head exposed) if cat struggles violently.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Tilt Head Back</h4>
+                        <p>With non-dominant hand, place thumb and middle finger on either side of cat's upper jaw (behind canine teeth). Gently tilt head back 45° — mouth should open slightly.</p>
+                        <p><strong>Important:</strong> Don't squeeze jaw shut. Just hold head in position.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Open Mouth</h4>
+                        <p>With dominant hand, use middle finger to gently press down on lower front teeth/chin. Mouth opens.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Drop Pill Far Back</h4>
+                        <p>Quickly drop pill (held between thumb and index finger) onto back of tongue — as far back as possible.</p>
+                        <p><strong>Target zone:</strong> Back of tongue, center. Not to the side (cat will spit out).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Close Mouth & Encourage Swallow</h4>
+                        <p>Close cat's mouth. Hold it closed (gently!) for 2-3 seconds. Blow gently on nose OR stroke throat downward to encourage swallowing.</p>
+                        <p><strong>How to tell if swallowed:</strong> Cat will lick nose/lips.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Follow with Water or Treat</h4>
+                        <p>Give 3-5ml water via syringe (no needle) OR offer treat immediately. Prevents pill from sticking in esophagus + creates positive association.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 PRO TIPS</h4>
+                    <ul>
+                        <li><strong>Pill popper tool</strong> — Plastic syringe-like device that shoots pill to back of throat. Easier than fingers, prevents bites.</li>
+                        <li><strong>Coat pill with butter</strong> — Slides down easier, less likely to stick</li>
+                        <li><strong>Practice on yourself first</strong> — Sounds weird, but tilting YOUR head back while holding a tic-tac helps you understand the motion</li>
+                        <li><strong>Speed matters</strong> — The whole process should take 5-10 seconds. Longer = more struggle.</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚫 NEVER Force Pill Down Dry</h4>
+                    <p>Pills can stick in esophagus causing ulcers. ALWAYS follow pill with water or wet food.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Liquid Medication -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💧</span>
+                <h2 class="section-title">How to Give Liquid Medication</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Fill Syringe with Exact Dose</h4>
+                        <p>Use oral syringe (no needle!). Measure precisely per vet's instructions.</p>
+                        <p><strong>Tip:</strong> Draw up slightly more than needed, then push out excess to exact measurement line.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Position Cat</h4>
+                        <p>Cat sitting or standing. Approach from side, not head-on.</p>
+                        <p><strong>Head position:</strong> Keep level or SLIGHTLY tilted up (10-15°). NOT tilted far back (aspiration risk).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Insert Syringe in Cheek Pouch</h4>
+                        <p>Place syringe tip in corner of mouth (cheek pouch), between teeth and cheek. NOT down throat!</p>
+                        <p><strong>Angle:</strong> Aim toward back of mouth, not straight in.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Squirt SLOWLY</h4>
+                        <p>Give 0.5-1ml at a time. Let cat swallow between squirts.</p>
+                        <p><strong>DON'T:</strong> Squirt entire dose at once — cat will choke or spit it out.</p>
+                        <p><strong>Watch for swallowing:</strong> Cat should swallow naturally. If drooling/coughing, you're going too fast.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Reward Immediately</h4>
+                        <p>Treat, play, or affection. Creates positive association for next time.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ ASPIRATION RISK</h4>
+                    <p><strong>Never tilt head back far when giving liquid.</strong> Liquid can go into lungs (aspiration pneumonia). Keep head level or barely tilted.</p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 PRO TIPS</h4>
+                    <ul>
+                        <li><strong>Refrigerate if allowed</strong> — Cold liquid is less smelly, may be more tolerable</li>
+                        <li><strong>Mask flavor</strong> — Ask vet if you can mix with small amount of tuna juice or baby food</li>
+                        <li><strong>Two-person job</strong> — One holds cat, one gives medicine (if cat struggles)</li>
+                        <li><strong>Warm to room temp</strong> — If refrigerated, warm slightly (not hot!) before giving</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Topical / Transdermal -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🧴</span>
+                <h2 class="section-title">Topical & Transdermal Medications</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Ear Drops</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Position & Restrain</h4>
+                        <p>Cat sitting on table. Gently but firmly hold head with one hand.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Straighten Ear Canal</h4>
+                        <p>Pull ear flap up and slightly back. This straightens the L-shaped ear canal.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Instill Drops</h4>
+                        <p>Squeeze prescribed number of drops into ear canal (not just outer ear).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Massage Base of Ear</h4>
+                        <p>Fold ear down, massage base of ear (at head) for 20-30 seconds. You'll hear squishing — this distributes medication.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Let Cat Shake Head</h4>
+                        <p>Release cat. They'll shake head — this is normal and helps distribute medication. Wipe away excess from outer ear with tissue.</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Transdermal Gels (Ear Tip Application)</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Put on Gloves</h4>
+                        <p><strong>CRITICAL:</strong> Medication absorbs through YOUR skin too. Always wear disposable gloves.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Measure Exact Dose</h4>
+                        <p>Use applicator or syringe (no needle) to measure prescribed amount.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Apply to Inner Ear Flap</h4>
+                        <p>Pull back ear flap. Apply gel to hairless inner ear flap skin (near tip, not base).</p>
+                        <p><strong>Alternate ears daily</strong> to prevent irritation.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Prevent Licking</h4>
+                        <p>Hold cat for 2-3 minutes OR distract with play/treats. Gel needs time to absorb before cat can lick/rub ear.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ GLOVES REQUIRED</h4>
+                    <p>Transdermal medications (especially thyroid meds) can absorb through YOUR skin. Always wear gloves. Wash hands after even with gloves.</p>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Eye Drops/Ointment</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Restrain Gently</h4>
+                        <p>Cat sitting or in burrito wrap. Use non-dominant hand to hold head still.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Approach from Above/Behind</h4>
+                        <p><strong>Important:</strong> Don't bring applicator toward cat's face from front — they'll flinch. Come from above, out of direct line of sight.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Pull Down Lower Eyelid</h4>
+                        <p>Gently pull lower lid down to create small pocket.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Apply Drop/Ointment</h4>
+                        <p><strong>Drops:</strong> 1-2 drops into eye (onto eyeball or into lower lid pocket)</p>
+                        <p><strong>Ointment:</strong> Small ribbon (¼ inch) along inside of lower lid</p>
+                        <p><strong>Don't touch eye with applicator!</strong> Hold 1-2 inches away.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Let Cat Blink</h4>
+                        <p>Release. Cat will blink — this distributes medication. Wipe away excess from fur around eye.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Injections -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💉</span>
+                <h2 class="section-title">Subcutaneous (Under Skin) Injections</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="warning-box">
+                    <h4>⚠️ VET TRAINING REQUIRED</h4>
+                    <p>NEVER attempt injections without proper training from your veterinarian. This guide is for review AFTER vet has taught you. Incorrect technique can injure your cat.</p>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Prepare Syringe</h4>
+                        <p>Draw up prescribed dose. Tap syringe to remove air bubbles. Push plunger slightly to remove air from needle tip.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Choose Injection Site</h4>
+                        <p><strong>Best area:</strong> Scruff (loose skin over shoulder blades) or side of chest.</p>
+                        <p><strong>Rotate sites</strong> to prevent irritation.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Tent the Skin</h4>
+                        <p>Grasp loose skin and pull up gently to create "tent" of skin.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Insert Needle</h4>
+                        <p>Insert needle at 45° angle into tented skin. Needle should slide UNDER skin, not into muscle.</p>
+                        <p><strong>Check:</strong> Pull back plunger slightly. If blood appears, withdraw and try again (hit blood vessel).</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Inject Slowly</h4>
+                        <p>Push plunger slowly but steadily. If resistance, needle may be in muscle — withdraw slightly and continue.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Withdraw & Massage</h4>
+                        <p>Remove needle. Gently massage injection site for a few seconds to distribute medication.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h4>Dispose Safely</h4>
+                        <p>Place used needle in sharps container (never recapping). Never throw loose needles in trash.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💡 INJECTION TIPS</h4>
+                    <ul>
+                        <li><strong>Room temperature fluids</strong> — Warm fluids (insulin, subcutaneous fluids) to room temp before injecting. Cold fluids hurt!</li>
+                        <li><strong>Distract with treats</strong> — Have someone offer treats during injection</li>
+                        <li><strong>Confident, quick motion</strong> — Hesitation makes it worse. Be decisive.</li>
+                        <li><strong>Practice on orange</strong> — Before first real injection, practice needle insertion on an orange (similar resistance to skin)</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔧</span>
+                <h2 class="section-title">Troubleshooting Common Problems</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cat becomes aggressive/bites</strong></td>
+                            <td>
+                                • Use burrito wrap (towel restraint)<br>
+                                • Two-person job: one restrains, one medicates<br>
+                                • Ask vet about alternative form (liquid → transdermal gel)<br>
+                                • Consider professional help (vet tech can teach restraint techniques)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cat hides when sees medication</strong></td>
+                            <td>
+                                • Don't retrieve supplies in front of cat<br>
+                                • Set up in different room, then bring cat in<br>
+                                • Vary time of day so cat doesn't anticipate<br>
+                                • Reward BEFORE medication (counter-conditioning)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cat spits out pill every time</strong></td>
+                            <td>
+                                • Use pill popper tool (more accurate placement)<br>
+                                • Follow immediately with 3-5ml water via syringe<br>
+                                • Ask vet to compound into flavored liquid or transdermal gel
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cat foams at mouth after liquid med</strong></td>
+                            <td>
+                                • This is normal reaction to bitter taste (not dangerous)<br>
+                                • Offer treat immediately after to mask taste<br>
+                                • Ask vet if med can be flavored (chicken, tuna, etc.)<br>
+                                • Give smaller amounts more slowly
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Unsure if cat swallowed pill</strong></td>
+                            <td>
+                                • Watch for licking lips/nose (sign of swallowing)<br>
+                                • Check mouth — if still there, try again<br>
+                                • Follow with treat or water to confirm swallow<br>
+                                • If cat spits out later, contact vet (don't re-dose without asking)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Injection site swelling/lump</strong></td>
+                            <td>
+                                • Small lump is normal (fluid absorbs over hours)<br>
+                                • Warm compress helps absorption<br>
+                                • If lump persists 24+ hours or cat seems painful, call vet<br>
+                                • If lump is hot/red/oozing, call vet immediately (infection)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Stay calm</strong> — Your anxiety makes cat anxious. Breathe, act confident.</li>
+                        <li><strong>Be quick & efficient</strong> — Practice technique so it takes seconds, not minutes.</li>
+                        <li><strong>Reward immediately</strong> — High-value treat right after = positive association.</li>
+                        <li><strong>Read labels carefully</strong> — Dosage, frequency, with/without food matters.</li>
+                        <li><strong>Never give pill dry</strong> — Always follow with water or food (prevents esophageal damage).</li>
+                        <li><strong>Gloves for transdermal</strong> — Medication absorbs through YOUR skin too.</li>
+                        <li><strong>Ask vet about alternatives</strong> — Pills → flavored liquid, transdermal gel, or injectable.</li>
+                        <li><strong>Two people if needed</strong> — No shame in asking for help with restraint.</li>
+                        <li><strong>Contact vet if unsure</strong> — Especially about dosing, missed doses, or adverse reactions.</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Giving medication gets easier with practice. The first few times are stressful for both of you, but consistency and positive reinforcement make future doses smoother. You've got this!
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>American Association of Feline Practitioners (AAFP). "How to Give Your Cat Medication." <em>catvets.com</em>, 2023.</li>
+            <li>Cornell Feline Health Center. "Medicating Your Cat." <em>vet.cornell.edu</em>, 2024.</li>
+            <li>International Cat Care. "Giving Your Cat Medication." <em>icatcare.org</em>, 2024.</li>
+            <li>Veterinary Partner. "Giving Oral Medications to Your Cat." <em>VeterinaryPartner.com</em>, 2023.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_medication') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_medication');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_medication', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_medication') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Medication Administration Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

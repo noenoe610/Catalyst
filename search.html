@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding: var(--space-4);
+            padding-top: 72px;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+        }
+
+        /* ── Search Header ── */
+        .search-header {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: var(--space-6); margin-bottom: var(--space-4);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+        .search-title {
+            font-size: 24px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .search-subtitle {
+            font-size: 14px; color: var(--gray-600); margin-bottom: var(--space-4);
+        }
+        
+        /* ── Search Box ── */
+        .search-box {
+            position: relative;
+        }
+        .search-input {
+            width: 100%; padding: 16px 48px 16px 16px;
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-full);
+            font-size: 16px; font-family: inherit;
+            outline: none; transition: all 0.2s;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .search-icon {
+            position: absolute; right: 16px; top: 50%;
+            transform: translateY(-50%); font-size: 20px;
+            color: var(--gray-400); pointer-events: none;
+        }
+        .clear-btn {
+            position: absolute; right: 48px; top: 50%;
+            transform: translateY(-50%); background: var(--gray-200);
+            border: none; border-radius: 50%; width: 24px; height: 24px;
+            cursor: pointer; font-size: 14px; color: var(--gray-600);
+            display: none;
+        }
+        .clear-btn.visible { display: block; }
+
+        /* ── Category Filters ── */
+        .category-filters {
+            display: flex; gap: var(--space-2); overflow-x: auto;
+            padding: var(--space-2) 0; margin-bottom: var(--space-4);
+        }
+        .category-filter {
+            padding: var(--space-2) var(--space-4);
+            background: var(--white); border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full); font-size: 13px;
+            font-weight: 600; color: var(--gray-700);
+            cursor: pointer; white-space: nowrap; transition: all 0.2s;
+        }
+        .category-filter:hover { border-color: var(--primary-light); }
+        .category-filter.active {
+            background: var(--primary); color: var(--white);
+            border-color: var(--primary-dark);
+        }
+
+        /* ── Results ── */
+        .results-header {
+            font-size: 13px; color: var(--gray-500); font-weight: 600;
+            margin-bottom: var(--space-3); padding: 0 var(--space-2);
+        }
+        .result-list {
+            display: flex; flex-direction: column; gap: var(--space-2);
+        }
+        .result-item {
+            background: var(--white); padding: var(--space-4);
+            border-radius: var(--radius-md); display: flex;
+            align-items: center; gap: var(--space-3);
+            cursor: pointer; transition: all 0.2s;
+            border: 2px solid var(--gray-200);
+            text-decoration: none; color: inherit;
+        }
+        .result-item:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .result-icon {
+            width: 48px; height: 48px; background: var(--primary-bg);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 24px; flex-shrink: 0;
+        }
+        .result-content {
+            flex: 1;
+        }
+        .result-name {
+            font-size: 15px; font-weight: 600; color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+        .result-type {
+            font-size: 12px; color: var(--gray-500); font-weight: 500;
+        }
+        .result-match {
+            font-size: 11px; color: var(--primary-darker); font-weight: 600;
+            background: var(--primary-bg); padding: 2px 8px;
+            border-radius: var(--radius-full); margin-top: 4px;
+            display: inline-block;
+        }
+        .result-bookmark {
+            width: 36px; height: 36px; flex-shrink: 0;
+            background: var(--gray-100); border: 2px solid var(--gray-200);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 18px;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .result-bookmark:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+            transform: scale(1.1);
+        }
+        .result-bookmark.bookmarked {
+            background: var(--primary); border-color: var(--primary-dark);
+        }
+
+        /* ── Quick Suggestions ── */
+        .suggestions {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            border-radius: var(--radius-lg); padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .suggestions-title {
+            font-size: 13px; font-weight: 700; color: var(--primary-darker);
+            margin-bottom: var(--space-3);
+        }
+        .suggestion-chips {
+            display: flex; flex-wrap: wrap; gap: var(--space-2);
+        }
+        .suggestion-chip {
+            padding: 6px 12px; background: var(--white);
+            border: 2px solid var(--primary-light); border-radius: var(--radius-full);
+            font-size: 12px; font-weight: 600; color: var(--gray-700);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .suggestion-chip:hover {
+            background: var(--primary); color: var(--white);
+            border-color: var(--primary-dark);
+        }
+
+        /* ── No Results ── */
+        .no-results {
+            text-align: center; padding: var(--space-8);
+            background: var(--white); border-radius: var(--radius-lg);
+            border: 2px solid var(--gray-200);
+        }
+        .no-results-icon {
+            font-size: 64px; margin-bottom: var(--space-3);
+        }
+        .no-results-title {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .no-results-text {
+            font-size: 14px; color: var(--gray-600); margin-bottom: var(--space-4);
+        }
+        .help-box {
+            background: var(--primary-bg); padding: var(--space-4);
+            border-radius: var(--radius-md); margin-top: var(--space-4);
+            text-align: left;
+        }
+        .help-title {
+            font-size: 14px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .help-list {
+            font-size: 13px; color: var(--gray-700); line-height: 1.8;
+        }
+
+        /* ── Browse Categories ── */
+        .browse-section {
+            margin-top: var(--space-6);
+        }
+        .browse-title {
+            font-size: 16px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-3);
+        }
+        .category-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);
+        }
+        .category-card {
+            background: var(--white); padding: var(--space-4);
+            border-radius: var(--radius-md); border: 2px solid var(--gray-200);
+            cursor: pointer; transition: all 0.2s;
+            text-align: center;
+        }
+        .category-card:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .category-icon {
+            font-size: 32px; margin-bottom: var(--space-2);
+        }
+        .category-name {
+            font-size: 13px; font-weight: 600; color: var(--gray-900);
+        }
+        .category-count {
+            font-size: 11px; color: var(--gray-500); margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Search Header -->
+    <div class="search-header">
+        <div class="search-title">What can we help with?</div>
+        <div class="search-subtitle">Describe your cat's behavior in your own words</div>
+        
+        <div class="search-box">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="searchInput"
+                placeholder='Try: "peeing on couch", "biting me", "won\'t stop meowing"...'
+                oninput="handleSearch()"
+                autocomplete="off"
+            >
+            <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+            <div class="search-icon">🔍</div>
+        </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="category-filters" id="categoryFilters">
+        <div class="category-filter active" data-category="all" onclick="filterByCategory('all')">
+            All
+        </div>
+        <div class="category-filter" data-category="litter" onclick="filterByCategory('litter')">
+            🚽 Litter Box
+        </div>
+        <div class="category-filter" data-category="aggression" onclick="filterByCategory('aggression')">
+            😾 Aggression
+        </div>
+        <div class="category-filter" data-category="anxiety" onclick="filterByCategory('anxiety')">
+            😰 Anxiety/Fear
+        </div>
+        <div class="category-filter" data-category="behavior" onclick="filterByCategory('behavior')">
+            🐾 Behavior
+        </div>
+        <div class="category-filter" data-category="health" onclick="filterByCategory('health')">
+            🏥 Health
+        </div>
+    </div>
+
+    <!-- Quick Suggestions (shown when search is empty) -->
+    <div class="suggestions" id="suggestionsBox">
+        <div class="suggestions-title">💡 Common problems we can help with:</div>
+        <div class="suggestion-chips">
+            <div class="suggestion-chip" onclick="quickSearch('litter box')">Not using litter box</div>
+            <div class="suggestion-chip" onclick="quickSearch('scratching furniture')">Scratching furniture</div>
+            <div class="suggestion-chip" onclick="quickSearch('meowing at night')">Meowing at night</div>
+            <div class="suggestion-chip" onclick="quickSearch('biting')">Biting or attacking</div>
+            <div class="suggestion-chip" onclick="quickSearch('hiding')">Hiding or scared</div>
+            <div class="suggestion-chip" onclick="quickSearch('not eating')">Won't eat</div>
+        </div>
+    </div>
+
+    <!-- Results Header -->
+    <div class="results-header" id="resultsHeader" style="display:none;">
+        Found <span id="resultCount">0</span> results
+    </div>
+
+    <!-- Results List -->
+    <div class="result-list" id="resultsList"></div>
+
+    <!-- No Results -->
+    <div class="no-results" id="noResults" style="display:none;">
+        <div class="no-results-icon">🤔</div>
+        <div class="no-results-title">Hmm, we couldn't find that...</div>
+        <div class="no-results-text">Try describing what your cat is doing, or browse by category below</div>
+        
+        <div class="help-box">
+            <div class="help-title">💬 Try searching for:</div>
+            <div class="help-list">
+                • What your cat is doing ("peeing", "scratching", "hiding")<br>
+                • Where it's happening ("on the couch", "in the bedroom")<br>
+                • When it happens ("at night", "when I leave", "after eating")<br>
+                • How you feel ("my cat is aggressive", "my cat seems scared")
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse by Category -->
+    <div class="browse-section" id="browseSection">
+        <div class="browse-title">📚 Browse by Category</div>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterByCategory('litter')">
+                <div class="category-icon">🚽</div>
+                <div class="category-name">Litter Box Issues</div>
+                <div class="category-count">3 solvers</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('aggression')">
+                <div class="category-icon">😾</div>
+                <div class="category-name">Aggression & Biting</div>
+                <div class="category-count">4 solvers</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('anxiety')">
+                <div class="category-icon">😰</div>
+                <div class="category-name">Anxiety & Fear</div>
+                <div class="category-count">5 solvers</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('behavior')">
+                <div class="category-icon">🐾</div>
+                <div class="category-name">Unwanted Behaviors</div>
+                <div class="category-count">8 solvers</div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // SEARCH DATABASE with Natural Language Mapping
+    // ══════════════════════════════════════════════════════════════
+    
+    const searchDatabase = [
+        // ═══════════════════════════════════════════════════════════
+        // SOLVERS (20 total)
+        // ═══════════════════════════════════════════════════════════
+        {
+            name: 'Litter Box Issues',
+            type: 'Solver',
+            icon: '🚽',
+            href: 'index.html',
+            category: 'litter',
+            keywords: [
+                'litter box', 'peeing', 'pee', 'poop', 'pooping', 'urinating', 'defecating',
+                'outside litter box', 'not using litter box', 'missing litter box',
+                'going on floor', 'going on carpet', 'going on bed', 'going on couch',
+                'inappropriate elimination', 'bathroom issues', 'toilet problems',
+                'peeing on couch', 'peeing on bed', 'peeing on carpet', 'peeing on rug',
+                'pooping on floor', 'pooping outside box', 'won\'t use litter box'
+            ]
+        },
+        {
+            name: 'Furniture Scratching',
+            type: 'Solver',
+            icon: '🛋️',
+            href: 'solvers/scratching/index.html',
+            category: 'behavior',
+            keywords: [
+                'scratching', 'clawing', 'destroying furniture', 'ruining couch',
+                'scratching couch', 'scratching sofa', 'scratching walls', 'scratching carpet',
+                'tearing up furniture', 'damaging furniture', 'shredding couch',
+                'claw marks', 'scratching post', 'won\'t use scratching post'
+            ]
+        },
+        {
+            name: 'Aggression & Biting',
+            type: 'Solver',
+            icon: '😾',
+            href: 'solvers/aggression/index.html',
+            category: 'aggression',
+            keywords: [
+                'aggression', 'aggressive', 'biting', 'attacking', 'mean', 'violent',
+                'bites me', 'attacks me', 'scratches me', 'hisses at me', 'swats at me',
+                'lunges at me', 'territorial', 'fighting', 'angry', 'hostile',
+                'attacking other cats', 'fighting with other cat', 'cat fight'
+            ]
+        },
+        {
+            name: 'Excessive Vocalization',
+            type: 'Solver',
+            icon: '🔊',
+            href: 'solvers/excessive-vocalization/index.html',
+            category: 'behavior',
+            keywords: [
+                'meowing', 'yowling', 'crying', 'screaming', 'howling', 'talking',
+                'won\'t stop meowing', 'excessive meowing', 'loud meowing', 'constant meowing',
+                'meowing at night', 'meowing all night', '3am meowing', 'meowing for food',
+                'attention seeking', 'demanding attention', 'vocal', 'noisy', 'loud cat'
+            ]
+        },
+        {
+            name: 'Sleep Disruption & Night Zoomies',
+            type: 'Solver',
+            icon: '😴',
+            href: 'solvers/sleep-disruption/index.html',
+            category: 'behavior',
+            keywords: [
+                'zoomies', 'running around', 'crazy at night', '3am zoomies', 'night zoomies',
+                'waking me up', 'keeping me awake', 'active at night', 'nocturnal',
+                'won\'t let me sleep', 'wakes me up', 'meowing at night', 'playing at night',
+                'running around at night', 'hyperactive at night', 'insomnia'
+            ]
+        },
+        {
+            name: 'Anxiety & Stress',
+            type: 'Solver',
+            icon: '😰',
+            href: 'solvers/anxiety/index.html',
+            category: 'anxiety',
+            keywords: [
+                'anxious', 'stressed', 'nervous', 'fearful', 'scared', 'afraid',
+                'hiding', 'cowering', 'trembling', 'shaking', 'panting',
+                'hiding under bed', 'won\'t come out', 'skittish', 'jumpy',
+                'stressed cat', 'fear', 'phobia', 'timid', 'shy'
+            ]
+        },
+        {
+            name: 'Eating Problems',
+            type: 'Solver',
+            icon: '🍽️',
+            href: 'solvers/eating-problems/index.html',
+            category: 'health',
+            keywords: [
+                'not eating', 'won\'t eat', 'picky eater', 'refuses food', 'loss of appetite',
+                'eating too much', 'overeating', 'food obsessed', 'begging for food',
+                'throwing up', 'vomiting', 'eating too fast', 'food aggression'
+            ]
+        },
+        {
+            name: 'Play Aggression',
+            type: 'Solver',
+            icon: '🐾',
+            href: 'solvers/play-aggression/index.html',
+            category: 'aggression',
+            keywords: [
+                'attacking ankles', 'biting ankles', 'attacking feet', 'attacking hands',
+                'play biting', 'rough play', 'too rough', 'plays too hard',
+                'ambushing me', 'stalking me', 'pouncing on me', 'hunting me'
+            ]
+        },
+        {
+            name: 'Door Dashing / Escape Artist',
+            type: 'Solver',
+            icon: '🏃',
+            href: 'solvers/door-dashing/index.html',
+            category: 'behavior',
+            keywords: [
+                'door dashing', 'escaping', 'running out door', 'bolting outside',
+                'escape artist', 'wants to go outside', 'trying to escape',
+                'runs out door', 'sneaks out', 'darting outside'
+            ]
+        },
+        {
+            name: 'Multi-Cat Introduction Protocol',
+            type: 'Solver',
+            icon: '🐱🐱',
+            href: 'solvers/multi-cat-intro/index.html',
+            category: 'behavior',
+            keywords: [
+                'introducing cats', 'new cat', 'second cat', 'adding another cat',
+                'cats fighting', 'cats don\'t get along', 'cats hissing at each other',
+                'integration', 'multi cat', 'multiple cats', 'two cats'
+            ]
+        },
+        {
+            name: 'Cat-Dog Introduction Protocol',
+            type: 'Solver',
+            icon: '🐕🐱',
+            href: 'solvers/cat-dog-introduction/index.html',
+            category: 'behavior',
+            keywords: [
+                'introducing dog', 'new dog', 'cat and dog', 'dog chasing cat',
+                'cat scared of dog', 'dog won\'t leave cat alone', 'cat hates dog'
+            ]
+        },
+        {
+            name: 'Separation Anxiety',
+            type: 'Solver',
+            icon: '😰',
+            href: 'solvers/separation-anxiety/index.html',
+            category: 'anxiety',
+            keywords: [
+                'separation anxiety', 'follows me everywhere', 'clingy', 'needy',
+                'cries when I leave', 'meows when I leave', 'destroys when alone',
+                'can\'t leave my cat alone', 'anxious when I leave', 'attachment issues'
+            ]
+        },
+        {
+            name: 'Carrier / Travel Anxiety',
+            type: 'Solver',
+            icon: '🧳',
+            href: 'solvers/carrier-anxiety/index.html',
+            category: 'anxiety',
+            keywords: [
+                'carrier', 'hates carrier', 'won\'t go in carrier', 'carrier anxiety',
+                'travel anxiety', 'scared of car', 'car sick', 'hates vet visits',
+                'fights carrier', 'freaks out in carrier', 'travel stress'
+            ]
+        },
+        {
+            name: 'Inappropriate Elimination',
+            type: 'Solver',
+            icon: '🚽',
+            href: 'solvers/inappropriate-elimination/index.html',
+            category: 'litter',
+            keywords: [
+                'inappropriate elimination', 'peeing everywhere', 'pooping everywhere',
+                'bathroom outside litter box', 'not using box', 'elimination issues'
+            ]
+        },
+        {
+            name: 'Destructive Behavior',
+            type: 'Solver',
+            icon: '💥',
+            href: 'solvers/destructive-behavior/index.html',
+            category: 'behavior',
+            keywords: [
+                'destructive', 'destroying things', 'breaking things', 'knocking over',
+                'chewing cords', 'eating plants', 'tearing up', 'damaging'
+            ]
+        },
+        {
+            name: 'Cat Grief & Loss Recovery',
+            type: 'Solver',
+            icon: '💔',
+            href: 'solvers/grief-loss/index.html',
+            category: 'anxiety',
+            keywords: [
+                'grief', 'loss', 'mourning', 'depressed cat', 'lost companion',
+                'cat died', 'grieving cat', 'sad cat', 'missing other cat'
+            ]
+        },
+        {
+            name: 'Trauma/PTSD Recovery',
+            type: 'Solver',
+            icon: '🩹',
+            href: 'solvers/trauma-ptsd/index.html',
+            category: 'anxiety',
+            keywords: [
+                'trauma', 'ptsd', 'abused cat', 'rescue cat', 'traumatized',
+                'fearful cat', 'past abuse', 'recovery', 'scared all the time'
+            ]
+        },
+        {
+            name: 'New Baby Introduction',
+            type: 'Solver',
+            icon: '👶',
+            href: 'solvers/baby-introduction/index.html',
+            category: 'behavior',
+            keywords: [
+                'new baby', 'baby and cat', 'introducing baby', 'cat scared of baby',
+                'cat jealous of baby', 'preparing for baby'
+            ]
+        },
+        {
+            name: 'Moving/Relocation Stress',
+            type: 'Solver',
+            icon: '📦',
+            href: 'solvers/moving-stress/index.html',
+            category: 'anxiety',
+            keywords: [
+                'moving', 'relocation', 'new home', 'moving house', 'stressed from move',
+                'adjusting to new home', 'moving stress'
+            ]
+        },
+        {
+            name: 'Obsessive/Compulsive Behaviors',
+            type: 'Solver',
+            icon: '🔄',
+            href: 'solvers/ocd-behaviors/index.html',
+            category: 'behavior',
+            keywords: [
+                'ocd', 'obsessive', 'compulsive', 'repetitive behavior', 'over grooming',
+                'excessive licking', 'tail chasing', 'pacing', 'repetitive actions'
+            ]
+        },
+        
+        // ═══════════════════════════════════════════════════════════
+        // CARERS / GUIDES (28 total)
+        // ═══════════════════════════════════════════════════════════
+        {
+            name: 'When to See the Vet',
+            type: 'Guide',
+            icon: '🏥',
+            href: 'carers/when-to-see-vet/index.html',
+            category: 'health',
+            keywords: [
+                'vet', 'sick', 'emergency', 'health problem', 'is this normal',
+                'should I go to vet', 'when to see vet', 'urgent', 'medical',
+                'not acting right', 'seems sick', 'health concern'
+            ]
+        },
+        {
+            name: 'Toxic Foods & Plants',
+            type: 'Database',
+            icon: '⚠️',
+            href: 'carers/toxic-database/index.html',
+            category: 'health',
+            keywords: [
+                'toxic', 'poisonous', 'dangerous foods', 'can my cat eat',
+                'is this safe', 'ate something', 'plants', 'flowers',
+                'chocolate', 'onions', 'garlic', 'lilies', 'poison'
+            ]
+        },
+        {
+            name: 'Cat Body Language Decoder',
+            type: 'Guide',
+            icon: '😺',
+            href: 'carers/body-language/index.html',
+            category: 'behavior',
+            keywords: [
+                'body language', 'tail position', 'ear position', 'understanding my cat',
+                'what does it mean when', 'cat communication', 'reading my cat',
+                'slow blink', 'tail up', 'ears back', 'purring', 'hissing'
+            ]
+        },
+        {
+            name: 'Nutrition Basics & Label Reading',
+            type: 'Guide',
+            icon: '🍽️',
+            href: 'carers/nutrition-basics/index.html',
+            category: 'health',
+            keywords: [
+                'nutrition', 'food', 'diet', 'cat food', 'label reading',
+                'ingredients', 'what to feed', 'best food', 'feeding'
+            ]
+        },
+        {
+            name: 'Litter Box Best Practices',
+            type: 'Guide',
+            icon: '🚽',
+            href: 'carers/litter-box-practices/index.html',
+            category: 'litter',
+            keywords: [
+                'litter box setup', 'litter box placement', 'how many litter boxes',
+                'litter box maintenance', 'cleaning litter box', 'n+1 rule'
+            ]
+        },
+        {
+            name: 'Enrichment & Play Fundamentals',
+            type: 'Guide',
+            icon: '🎾',
+            href: 'carers/enrichment-play/index.html',
+            category: 'behavior',
+            keywords: [
+                'enrichment', 'play', 'toys', 'activities', 'bored cat',
+                'interactive play', 'hunting', 'entertainment', 'stimulation'
+            ]
+        },
+        {
+            name: 'Multi-Cat Household Dynamics',
+            type: 'Guide',
+            icon: '🐈🐈‍⬛',
+            href: 'carers/multi-cat-dynamics/index.html',
+            category: 'behavior',
+            keywords: [
+                'multi cat', 'multiple cats', 'household dynamics', 'cats living together',
+                'cat relationships', 'territory', 'resources'
+            ]
+        },
+        {
+            name: 'Grooming Guide',
+            type: 'Guide',
+            icon: '✂️',
+            href: 'carers/grooming-guide.html',
+            category: 'health',
+            keywords: [
+                'grooming', 'brushing', 'bathing', 'nail trimming', 'matted fur',
+                'shedding', 'hairballs', 'coat care'
+            ]
+        },
+        {
+            name: 'Dental Health',
+            type: 'Guide',
+            icon: '🦷',
+            href: 'carers/dental-health.html',
+            category: 'health',
+            keywords: [
+                'dental', 'teeth', 'tooth', 'gums', 'dental care', 'brushing teeth',
+                'bad breath', 'dental disease', 'tooth decay'
+            ]
+        },
+        {
+            name: 'Seasonal Wellness Tips',
+            type: 'Guide',
+            icon: '🌸❄️',
+            href: 'carers/seasonal-wellness.html',
+            category: 'health',
+            keywords: [
+                'seasonal', 'summer', 'winter', 'hot weather', 'cold weather',
+                'seasonal care', 'weather', 'temperature'
+            ]
+        },
+        {
+            name: 'Pain Recognition in Cats',
+            type: 'Guide',
+            icon: '😿',
+            href: 'carers/pain-recognition.html',
+            category: 'health',
+            keywords: [
+                'pain', 'hurting', 'in pain', 'signs of pain', 'suffering',
+                'uncomfortable', 'limping', 'not moving'
+            ]
+        },
+        {
+            name: 'Kitten Development (Week-by-Week)',
+            type: 'Guide',
+            icon: '🐾',
+            href: 'carers/kitten-development.html',
+            category: 'health',
+            keywords: [
+                'kitten', 'baby cat', 'kitten development', 'raising kitten',
+                'newborn kitten', 'kitten milestones', 'kitten care'
+            ]
+        },
+        {
+            name: 'Senior Cat Care (Comprehensive)',
+            type: 'Guide',
+            icon: '👴',
+            href: 'carers/senior-cat-care.html',
+            category: 'health',
+            keywords: [
+                'senior cat', 'old cat', 'elderly cat', 'aging cat',
+                'senior care', 'geriatric cat', 'older cat'
+            ]
+        },
+        {
+            name: 'Home Safety & Cat-Proofing',
+            type: 'Guide',
+            icon: '🏠',
+            href: 'carers/home-safety.html',
+            category: 'health',
+            keywords: [
+                'safety', 'cat proofing', 'dangerous', 'hazards', 'home safety',
+                'keeping cat safe', 'accidents', 'childproofing'
+            ]
+        },
+        {
+            name: 'Breed-Specific Health Concerns',
+            type: 'Guide',
+            icon: '🧬',
+            href: 'carers/breed-health.html',
+            category: 'health',
+            keywords: [
+                'breed', 'breed specific', 'genetics', 'persian', 'siamese', 'maine coon',
+                'ragdoll', 'breed health', 'genetic issues'
+            ]
+        },
+        {
+            name: 'Room Arrangement & Catification',
+            type: 'Guide',
+            icon: '🏗️',
+            href: 'carers/catification.html',
+            category: 'behavior',
+            keywords: [
+                'catification', 'room arrangement', 'vertical space', 'cat shelves',
+                'cat trees', 'environment', 'territory', 'setup'
+            ]
+        },
+        {
+            name: 'Bonding & Trust Building',
+            type: 'Guide',
+            icon: '💕',
+            href: 'carers/bonding-trust.html',
+            category: 'behavior',
+            keywords: [
+                'bonding', 'trust', 'building relationship', 'shy cat', 'new cat',
+                'getting closer', 'connection', 'relationship'
+            ]
+        },
+        {
+            name: 'Training Basics',
+            type: 'Guide',
+            icon: '🎓',
+            href: 'carers/training-basics.html',
+            category: 'behavior',
+            keywords: [
+                'training', 'teach', 'tricks', 'commands', 'sit', 'come',
+                'clicker training', 'positive reinforcement', 'how to train'
+            ]
+        },
+        {
+            name: 'Medication Administration',
+            type: 'Guide',
+            icon: '💊',
+            href: 'carers/medication-administration.html',
+            category: 'health',
+            keywords: [
+                'medication', 'pills', 'medicine', 'giving medication', 'liquid medication',
+                'how to pill', 'administering', 'treatment'
+            ]
+        },
+        {
+            name: 'Common Illnesses in Indoor Cats',
+            type: 'Guide',
+            icon: '🩺',
+            href: 'carers/common-illnesses.html',
+            category: 'health',
+            keywords: [
+                'illness', 'sick', 'disease', 'common diseases', 'uri', 'uti',
+                'kidney disease', 'diabetes', 'hyperthyroid'
+            ]
+        },
+        {
+            name: 'End-of-Life Care & Quality of Life',
+            type: 'Guide',
+            icon: '💔',
+            href: 'carers/end-of-life-care.html',
+            category: 'health',
+            keywords: [
+                'end of life', 'dying', 'euthanasia', 'quality of life', 'hospice',
+                'saying goodbye', 'terminal', 'palliative care'
+            ]
+        },
+        {
+            name: 'Multi-Pet Introduction',
+            type: 'Guide',
+            icon: '🐱🐶',
+            href: 'carers/multi-pet-intro.html',
+            category: 'behavior',
+            keywords: [
+                'multi pet', 'introducing pets', 'dogs and cats', 'multiple pets',
+                'pet introduction', 'new pet'
+            ]
+        },
+        {
+            name: 'Travel & Boarding Preparation',
+            type: 'Guide',
+            icon: '✈️',
+            href: 'carers/travel-boarding.html',
+            category: 'behavior',
+            keywords: [
+                'travel', 'boarding', 'vacation', 'trip', 'leaving cat',
+                'pet sitter', 'traveling with cat', 'cat hotel'
+            ]
+        },
+        {
+            name: 'Cat Communication Deep Dive',
+            type: 'Guide',
+            icon: '💬',
+            href: 'carers/cat-communication.html',
+            category: 'behavior',
+            keywords: [
+                'communication', 'vocalizations', 'meow', 'purr', 'chirp',
+                'cat sounds', 'what is my cat saying', 'cat language'
+            ]
+        },
+        {
+            name: 'Understanding Cat Behavior Psychology',
+            type: 'Guide',
+            icon: '🧠',
+            href: 'carers/cat-behavior-psychology.html',
+            category: 'behavior',
+            keywords: [
+                'behavior', 'psychology', 'why does my cat', 'cat mind',
+                'instincts', 'natural behavior', 'cat thinking'
+            ]
+        },
+        {
+            name: 'Special Diets & Therapeutic Nutrition',
+            type: 'Guide',
+            icon: '🥘',
+            href: 'carers/special-diets.html',
+            category: 'health',
+            keywords: [
+                'special diet', 'prescription diet', 'therapeutic food', 'kidney diet',
+                'urinary diet', 'weight loss', 'sensitive stomach'
+            ]
+        },
+        {
+            name: 'Emergency Preparedness',
+            type: 'Guide',
+            icon: '🆘',
+            href: 'carers/emergency-preparedness.html',
+            category: 'health',
+            keywords: [
+                'emergency', 'disaster', 'evacuation', 'emergency kit', 'first aid',
+                'earthquake', 'fire', 'natural disaster', 'emergency plan'
+            ]
+        },
+        {
+            name: 'Understanding Cat Sleep Patterns',
+            type: 'Guide',
+            icon: '😴',
+            href: 'carers/cat-sleep-patterns.html',
+            category: 'behavior',
+            keywords: [
+                'sleep', 'sleeping', 'sleep patterns', 'how much sleep', 'napping',
+                'sleep schedule', 'nocturnal', 'crepuscular'
+            ]
+        },
+        
+        // ═══════════════════════════════════════════════════════════
+        // FEATURES & TOOLS
+        // ═══════════════════════════════════════════════════════════
+        {
+            name: 'Dashboard',
+            type: 'Feature',
+            icon: '📊',
+            href: 'dashboard.html',
+            category: 'feature',
+            keywords: [
+                'dashboard', 'home', 'hub', 'progress', 'overview'
+            ]
+        },
+        {
+            name: 'Cat Profile',
+            type: 'Feature',
+            icon: '🐱',
+            href: 'profile.html',
+            category: 'feature',
+            keywords: [
+                'profile', 'my cat', 'cat info', 'manage cat', 'cat details'
+            ]
+        },
+        {
+            name: 'Health & Wellness Tracker',
+            type: 'Feature',
+            icon: '❤️',
+            href: 'health-wellness-tracker.html',
+            category: 'feature',
+            keywords: [
+                'health tracker', 'weight', 'vet visits', 'medications', 'health log',
+                'track weight', 'log vet visit', 'medication reminder', 'wellness'
+            ]
+        },
+        {
+            name: 'Vet Report Generator',
+            type: 'Feature',
+            icon: '📄',
+            href: 'vet-report.html',
+            category: 'feature',
+            keywords: [
+                'vet report', 'health report', 'medical report', 'export', 'pdf',
+                'print report', 'health summary'
+            ]
+        },
+        {
+            name: 'Bookmarks',
+            type: 'Feature',
+            icon: '🔖',
+            href: 'bookmarks.html',
+            category: 'feature',
+            keywords: [
+                'bookmarks', 'saved', 'favorites', 'saved guides', 'my bookmarks'
+            ]
+        },
+        {
+            name: 'Community',
+            type: 'Feature',
+            icon: '👥',
+            href: 'community.html',
+            category: 'feature',
+            keywords: [
+                'community', 'forum', 'photos', 'stories', 'questions', 'help',
+                'other cat owners', 'share', 'success stories'
+            ]
+        },
+        {
+            name: 'Enrichment Calendar',
+            type: 'Feature',
+            icon: '🎨',
+            href: 'enrichment-calendar.html',
+            category: 'feature',
+            keywords: [
+                'enrichment', 'activities', 'play ideas', 'boredom', 'entertainment',
+                'daily activities', 'cat activities', 'games', 'fun', 'enrichment ideas',
+                'what to do with cat', 'activity ideas', 'play with cat'
+            ]
+        },
+        {
+            name: 'Annual Wellness Report',
+            type: 'Feature',
+            icon: '📊',
+            href: 'annual-wellness-report.html',
+            category: 'feature',
+            keywords: [
+                'annual report', 'wellness report', 'year in review', 'health summary',
+                'yearly report', 'health stats', 'year summary', 'annual summary'
+            ]
+        },
+        {
+            name: 'Room Setup Advisor',
+            type: 'Feature',
+            icon: '🏠',
+            href: 'room-setup-advisor.html',
+            category: 'feature',
+            keywords: [
+                'room setup', 'cat friendly', 'optimize room', 'home setup', 'room analysis',
+                'bedroom setup', 'living room', 'bathroom', 'kitchen setup',
+                'cat proof', 'make room safe', 'room checklist', 'home for cat'
+            ]
+        },
+        {
+            name: 'Ask the Expert',
+            type: 'Feature',
+            icon: '👨‍⚕️',
+            href: 'ask-the-expert.html',
+            category: 'feature',
+            keywords: [
+                'ask expert', 'expert advice', 'professional help', 'behaviorist',
+                'vet question', 'get help', 'expert q&a', 'professional advice',
+                'ask veterinarian', 'ask behaviorist', 'premium help'
+            ]
+        },
+        {
+            name: 'Multi-Cat Compatibility',
+            type: 'Feature',
+            icon: '🐈🐈‍⬛',
+            href: 'multi-cat-compatibility.html',
+            category: 'feature',
+            keywords: [
+                'compatibility', 'second cat', 'adding cat', 'get another cat',
+                'multi cat', 'two cats', 'compatibility test', 'should i get second cat',
+                'adding another cat', 'cat compatibility', 'match cats', 'pair cats'
+            ]
+        },
+        {
+            name: 'Multi-Cat Relationships',
+            type: 'Feature',
+            icon: '🐈🐈‍⬛',
+            href: 'multi-cat-relationships.html',
+            category: 'feature',
+            keywords: [
+                'multi cat relationships', 'cat relationships', 'track interactions',
+                'cats fighting', 'cats not getting along', 'relationship tracker',
+                'interaction log', 'cats playing', 'monitor cats'
+            ]
+        },
+        {
+            name: 'Reminders & Notifications',
+            type: 'Feature',
+            icon: '🔔',
+            href: 'reminders.html',
+            category: 'feature',
+            keywords: [
+                'reminders', 'notifications', 'alerts', 'medication reminder',
+                'vet appointment', 'weight reminder', 'set reminder', 'alerts'
+            ]
+        }
+    ];
+
+    // ══════════════════════════════════════════════════════════════
+    // SEARCH LOGIC
+    // ══════════════════════════════════════════════════════════════
+    
+    let currentQuery = '';
+    let currentCategory = 'all';
+
+    function handleSearch() {
+        const input = document.getElementById('searchInput');
+        const query = input.value.trim().toLowerCase();
+        currentQuery = query;
+
+        // Show/hide clear button
+        document.getElementById('clearBtn').classList.toggle('visible', query.length > 0);
+
+        if (query.length === 0) {
+            showDefaultState();
+            return;
+        }
+
+        // Hide suggestions, show results
+        document.getElementById('suggestionsBox').style.display = 'none';
+        document.getElementById('browseSection').style.display = 'none';
+
+        // Search
+        const results = performSearch(query);
+        displayResults(results);
+    }
+
+    function performSearch(query) {
+        const results = [];
+
+        searchDatabase.forEach(item => {
+            // Skip if category filter active and doesn't match
+            if (currentCategory !== 'all' && item.category !== currentCategory) {
+                return;
+            }
+
+            let score = 0;
+            let matchedKeyword = '';
+
+            // Check name match (highest priority)
+            if (item.name.toLowerCase().includes(query)) {
+                score += 100;
+                matchedKeyword = 'exact match';
+            }
+
+            // Check keyword matches
+            item.keywords.forEach(keyword => {
+                if (keyword.includes(query) || query.includes(keyword)) {
+                    const keywordScore = keyword.split(' ').length === query.split(' ').length ? 50 : 30;
+                    if (keywordScore > score) {
+                        score = keywordScore;
+                        matchedKeyword = keyword;
+                    }
+                }
+            });
+
+            if (score > 0) {
+                results.push({ ...item, score, matchedKeyword });
+            }
+        });
+
+        // Sort by score (highest first)
+        results.sort((a, b) => b.score - a.score);
+
+        return results;
+    }
+
+    function displayResults(results) {
+        const resultsList = document.getElementById('resultsList');
+        const resultsHeader = document.getElementById('resultsHeader');
+        const noResults = document.getElementById('noResults');
+        const resultCount = document.getElementById('resultCount');
+
+        if (results.length === 0) {
+            resultsList.innerHTML = '';
+            resultsHeader.style.display = 'none';
+            noResults.style.display = 'block';
+            return;
+        }
+
+        noResults.style.display = 'none';
+        resultsHeader.style.display = 'block';
+        resultCount.textContent = results.length;
+
+        const bookmarks = loadBookmarks();
+
+        resultsList.innerHTML = results.map(result => {
+            const isBookmarked = bookmarks.some(b => b.href === result.href);
+            
+            return `
+            <div class="result-item" style="cursor: default;">
+                <div class="result-icon">${result.icon}</div>
+                <div class="result-content" onclick="window.location.href='${result.href}'" style="cursor: pointer;">
+                    <div class="result-name">${result.name}</div>
+                    <div class="result-type">${result.type}</div>
+                    ${result.matchedKeyword && result.matchedKeyword !== 'exact match' ? 
+                        `<div class="result-match">Matches: "${result.matchedKeyword}"</div>` : ''}
+                </div>
+                <div class="result-bookmark ${isBookmarked ? 'bookmarked' : ''}" 
+                     onclick="toggleBookmarkFromSearch('${result.name}', '${result.type}', '${result.category}', '${result.icon}', '${result.href}')"
+                     title="${isBookmarked ? 'Remove bookmark' : 'Bookmark this'}">
+                    🔖
+                </div>
+            </div>
+        `}).join('');
+    }
+
+    function showDefaultState() {
+        document.getElementById('suggestionsBox').style.display = 'block';
+        document.getElementById('browseSection').style.display = 'block';
+        document.getElementById('resultsHeader').style.display = 'none';
+        document.getElementById('noResults').style.display = 'none';
+        document.getElementById('resultsList').innerHTML = '';
+    }
+
+    function clearSearch() {
+        document.getElementById('searchInput').value = '';
+        currentQuery = '';
+        currentCategory = 'all';
+        
+        // Reset category filter
+        document.querySelectorAll('.category-filter').forEach(el => {
+            el.classList.toggle('active', el.dataset.category === 'all');
+        });
+        
+        showDefaultState();
+        document.getElementById('clearBtn').classList.remove('visible');
+    }
+
+    function quickSearch(query) {
+        document.getElementById('searchInput').value = query;
+        handleSearch();
+    }
+
+    function filterByCategory(category) {
+        currentCategory = category;
+
+        // Update active state
+        document.querySelectorAll('.category-filter').forEach(el => {
+            el.classList.toggle('active', el.dataset.category === category);
+        });
+
+        // Re-run search if there's a query
+        if (currentQuery) {
+            handleSearch();
+        } else {
+            // Show filtered browse view
+            const filtered = searchDatabase.filter(item => 
+                category === 'all' || item.category === category
+            );
+            displayResults(filtered);
+            document.getElementById('resultsHeader').style.display = 'block';
+            document.getElementById('resultCount').textContent = filtered.length;
+            document.getElementById('suggestionsBox').style.display = 'none';
+            document.getElementById('browseSection').style.display = 'none';
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // BOOKMARK FUNCTIONALITY
+    // ══════════════════════════════════════════════════════════════
+    
+    function loadBookmarks() {
+        return JSON.parse(localStorage.getItem('catalyst_bookmarks') || '[]');
+    }
+
+    function saveBookmarks(bookmarks) {
+        localStorage.setItem('catalyst_bookmarks', JSON.stringify(bookmarks));
+    }
+
+    function toggleBookmarkFromSearch(name, type, category, icon, href) {
+        const bookmarks = loadBookmarks();
+        const isBookmarked = bookmarks.some(b => b.href === href);
+        
+        if (isBookmarked) {
+            // Remove bookmark
+            const filtered = bookmarks.filter(b => b.href !== href);
+            saveBookmarks(filtered);
+            showToast('🗑️ Removed from bookmarks');
+        } else {
+            // Add bookmark
+            const bookmark = {
+                id: 'bookmark_' + Date.now(),
+                name: name,
+                type: type,
+                category: category,
+                icon: icon,
+                href: href,
+                savedAt: new Date().toISOString()
+            };
+            bookmarks.push(bookmark);
+            saveBookmarks(bookmarks);
+            showToast('✅ Saved to bookmarks!');
+        }
+        
+        // Re-render results to update bookmark button state
+        if (currentQuery) {
+            handleSearch();
+        } else if (currentCategory !== 'all') {
+            const filtered = searchDatabase.filter(item => item.category === currentCategory);
+            displayResults(filtered);
+        }
+    }
+
+    function showToast(message) {
+        const existingToast = document.getElementById('searchToast');
+        if (existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.id = 'searchToast';
+        toast.style.cssText = `
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+            background: #1F2937; color: white; padding: 12px 24px;
+            border-radius: 999px; font-size: 14px; font-weight: 600;
+            z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0; transition: opacity 0.3s;
+        `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => toast.style.opacity = '1', 10);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 300);
+        }, 2700);
+    }
+
+    // Initialize
+    showDefaultState();
+</script>
+
+</body>
+</html>

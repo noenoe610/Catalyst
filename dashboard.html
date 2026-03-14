@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .menu-btn, .search-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s; font-size: 22px;
+        }
+        .menu-btn:hover, .search-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Sidebar ── */
+        .sidebar-menu {
+            position: fixed; left: -320px; top: 0; bottom: 0; width: 300px;
+            background: white; box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000; overflow-y: auto; display: flex; flex-direction: column;
+        }
+        .sidebar-menu.open { left: 0; }
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease; z-index: 999;
+        }
+        .menu-overlay.active { opacity: 1; pointer-events: auto; }
+        .menu-header {
+            padding: var(--space-6); border-bottom: 2px solid var(--gray-200);
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--primary-bg);
+        }
+        .menu-header h3 { font-size: 20px; font-weight: 700; color: var(--primary-darker); }
+        .close-menu {
+            width: 32px; height: 32px; border: none; background: var(--white);
+            color: var(--gray-700); font-size: 22px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .close-menu:hover { background: var(--gray-200); transform: rotate(90deg); }
+        .menu-section { border-bottom: 2px solid var(--gray-200); padding: var(--space-4) 0; }
+        .section-header {
+            display: flex; align-items: center; gap: var(--space-2);
+            padding: 0 var(--space-4); margin-bottom: var(--space-3);
+        }
+        .section-icon { font-size: 18px; }
+        .section-header h4 {
+            font-size: 13px; font-weight: 700; color: var(--gray-700);
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .solver-item {
+            display: flex; align-items: center; padding: var(--space-3) var(--space-4);
+            cursor: pointer; transition: all 0.2s; border-left: 4px solid transparent;
+        }
+        .solver-item:hover { background: var(--primary-bg); }
+        .solver-item.active { background: var(--primary-bg); border-left-color: var(--primary); }
+        .solver-item.locked { opacity: 0.45; cursor: not-allowed; }
+        .solver-icon { font-size: 24px; margin-right: var(--space-3); flex-shrink: 0; }
+        .solver-info { flex: 1; }
+        .solver-name { font-weight: 600; color: var(--gray-900); font-size: 14px; margin-bottom: 2px; }
+        .solver-status { font-size: 11px; color: var(--gray-500); font-weight: 500; }
+        .solver-item.active .solver-status { color: var(--primary-darker); font-weight: 600; }
+        .show-more-btn {
+            width: calc(100% - 32px); margin: var(--space-2) var(--space-4) 0;
+            padding: var(--space-2); background: var(--gray-100); border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm); font-size: 12px; font-weight: 600;
+            color: var(--gray-600); cursor: pointer; transition: all 0.2s;
+            font-family: inherit;
+        }
+        .show-more-btn:hover { background: var(--gray-200); }
+
+        /* Collapsible Menu Sections (from index.html) */
+        .menu-section {
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--gray-50);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .section-header:hover {
+            background: var(--gray-100);
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section-toggle {
+            font-size: 14px;
+            color: var(--gray-500);
+            transition: transform 0.2s;
+        }
+
+        .section-header.collapsed .section-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .section-content.collapsed {
+            max-height: 0;
+        }
+
+        /* Solver/Library Picker Modals */
+        .picker-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .picker-modal.active {
+            display: flex;
+        }
+
+        .picker-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .picker-header {
+            padding: 20px;
+            border-bottom: 2px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .picker-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .picker-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--gray-600);
+        }
+
+        .picker-list {
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .picker-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .picker-item:hover {
+            background: var(--primary-bg);
+            transform: translateX(4px);
+        }
+
+        .picker-item-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .picker-item-info {
+            flex: 1;
+        }
+
+        .picker-item-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .picker-item-desc {
+            font-size: 12px;
+            color: var(--gray-600);
+            margin-top: 2px;
+        }
+
+        /* ── Search Overlay ── */
+        .search-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); z-index: 2000;
+            display: none; align-items: flex-start; justify-content: center; padding-top: 80px;
+        }
+        .search-overlay.open { display: flex; }
+        .search-box {
+            background: white; border-radius: 20px; padding: 20px;
+            width: calc(100% - 32px); max-width: 560px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .search-input {
+            width: 100%; padding: 14px 16px; border: 2px solid var(--primary-light);
+            border-radius: var(--radius-full); font-size: 16px; font-family: inherit;
+            outline: none; color: var(--gray-900); margin-bottom: 16px;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .search-results { display: flex; flex-direction: column; gap: 8px; }
+        .search-result-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+            background: var(--gray-50); border-radius: 12px; cursor: pointer;
+            transition: all 0.2s; text-decoration: none; color: inherit;
+        }
+        .search-result-item:hover { background: var(--primary-bg); }
+        .search-result-icon { font-size: 22px; flex-shrink: 0; }
+        .search-result-info { flex: 1; }
+        .search-result-name { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+        .search-result-type { font-size: 12px; color: var(--gray-500); }
+        .search-close {
+            width: 100%; padding: 12px; background: none; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full); font-size: 14px; font-weight: 600;
+            color: var(--gray-600); cursor: pointer; margin-top: 12px; font-family: inherit;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        .card-title {
+            font-size: 17px; font-weight: 700; color: var(--gray-900);
+            display: flex; align-items: center; gap: var(--space-2);
+        }
+        .card-action {
+            font-size: 13px; color: var(--primary-darker);
+            text-decoration: none; font-weight: 600; cursor: pointer;
+            background: none; border: none; font-family: inherit;
+        }
+
+        /* ── Reminders Card ── */
+        .reminder-preview {
+            display: flex; flex-direction: column; gap: var(--space-2);
+        }
+        .reminder-preview-item {
+            display: flex; align-items: center; gap: var(--space-3);
+            padding: var(--space-3); background: var(--primary-bg);
+            border-radius: var(--radius-md); border: 2px solid var(--primary-light);
+        }
+        .reminder-preview-icon {
+            font-size: 20px; flex-shrink: 0;
+        }
+        .reminder-preview-text {
+            flex: 1;
+        }
+        .reminder-preview-title {
+            font-size: 14px; font-weight: 600; color: var(--gray-900);
+        }
+        .reminder-preview-time {
+            font-size: 12px; color: var(--gray-600); margin-top: 2px;
+        }
+        .reminder-empty {
+            text-align: center; padding: var(--space-4);
+            color: var(--gray-500); font-size: 13px;
+        }
+
+        /* ── Dashboard Header ── */
+        .dashboard-header { margin-bottom: var(--space-6); }
+        .dashboard-greeting { font-size: 26px; font-weight: 700; color: var(--primary-darker); margin-bottom: 4px; }
+        .dashboard-date { font-size: 14px; color: var(--gray-500); font-weight: 400; }
+
+        /* ── Active Solver Card ── */
+        .active-solver-card {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+            border-color: var(--primary);
+        }
+        .solver-name-label { font-size: 13px; font-weight: 600; color: var(--primary-darker); margin-bottom: 4px; }
+        .solver-day-label { font-size: 22px; font-weight: 700; color: var(--gray-900); margin-bottom: 16px; }
+        .progress-bar {
+            width: 100%; height: 8px; background: rgba(255,255,255,0.6);
+            border-radius: var(--radius-full); overflow: hidden; margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--primary-darker);
+            border-radius: var(--radius-full); transition: width 0.4s ease;
+        }
+        .progress-text { font-size: 13px; color: var(--gray-700); font-weight: 600; margin-bottom: 16px; }
+        .check-in-btn {
+            width: 100%; padding: 14px; background: var(--primary-darker); color: var(--white);
+            border: none; border-radius: var(--radius-full); font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; font-family: inherit;
+        }
+        .check-in-btn:hover { background: #7A4FB5; transform: translateY(-1px); }
+        .no-solver-state { text-align: center; padding: 8px 0 4px; }
+        .no-solver-icon { font-size: 40px; margin-bottom: 12px; }
+        .no-solver-text { font-size: 15px; color: var(--gray-600); margin-bottom: 16px; font-weight: 400; }
+        .start-solver-btn {
+            display: inline-block; padding: 12px 28px; background: var(--primary);
+            color: var(--white); border-radius: var(--radius-full); font-size: 15px;
+            font-weight: 600; text-decoration: none; border: 2px solid var(--primary-dark);
+            transition: all 0.2s;
+        }
+        .start-solver-btn:hover { background: var(--primary-dark); }
+
+        /* ── Quick Actions ── */
+        .quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+        .quick-action-btn {
+            padding: var(--space-4); background: var(--white);
+            border: 2px solid var(--primary-light); border-radius: var(--radius-md);
+            text-align: center; cursor: pointer; transition: all 0.2s;
+            text-decoration: none; display: block; font-family: inherit;
+            width: 100%;
+        }
+        button.quick-action-btn {
+            font-size: inherit;
+            color: inherit;
+        }
+        .quick-action-btn:hover { border-color: var(--primary); background: var(--primary-bg); transform: translateY(-2px); }
+        .quick-action-icon { font-size: 30px; margin-bottom: 8px; }
+        .quick-action-label { font-size: 13px; font-weight: 600; color: var(--gray-900); }
+
+        /* ── Suggestion Items ── */
+        .suggestion-item {
+            display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3);
+            background: var(--gray-50); border-radius: var(--radius-md);
+            margin-bottom: var(--space-2); cursor: pointer; transition: all 0.2s;
+            text-decoration: none;
+        }
+        .suggestion-item:hover { background: var(--primary-bg); }
+        .suggestion-icon { font-size: 22px; flex-shrink: 0; }
+        .suggestion-text { flex: 1; font-size: 14px; color: var(--gray-700); font-weight: 400; }
+        .suggestion-arrow { font-size: 16px; color: var(--gray-400); }
+
+        /* ── Enrichment Calendar ── */
+        .enrichment-day {
+            background: var(--gray-50); border-radius: 12px; padding: 14px;
+            margin-bottom: 10px; border-left: 3px solid var(--primary);
+        }
+        .enrichment-day-label { font-size: 11px; font-weight: 700; color: var(--primary-darker); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+        .enrichment-day-activity { font-size: 14px; color: var(--gray-800); font-weight: 500; }
+        .enrichment-day-desc { font-size: 13px; color: var(--gray-500); font-weight: 400; margin-top: 2px; }
+
+        /* ── Multi-Cat Tracker ── */
+        .cat-pair {
+            display: flex; align-items: center; gap: 12px; padding: 14px;
+            background: var(--gray-50); border-radius: 12px; margin-bottom: 10px;
+        }
+        .cat-pair-avatars { font-size: 28px; flex-shrink: 0; }
+        .cat-pair-info { flex: 1; }
+        .cat-pair-names { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+        .cat-pair-status { font-size: 13px; color: var(--gray-500); margin-top: 2px; font-weight: 400; }
+        .relationship-bar {
+            width: 100%; height: 6px; background: var(--gray-200);
+            border-radius: 999px; overflow: hidden; margin-top: 8px;
+        }
+        .relationship-fill { height: 100%; border-radius: 999px; }
+        .rel-good { background: var(--success); }
+        .rel-ok   { background: var(--warning); }
+        .rel-poor { background: var(--error); }
+        .no-multi-cat { text-align: center; padding: 12px 0; }
+        .no-multi-cat p { font-size: 14px; color: var(--gray-500); font-weight: 400; }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .container { animation: fadeIn 0.3s ease-out; }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <span class="top-bar-title">Catalyst</span>
+    <button class="search-btn" onclick="toggleSearch()">🔍</button>
+</div>
+
+<!-- Sidebar Menu -->
+    <div class="sidebar-menu" id="sidebarMenu">
+        <div class="solver-item" onclick="window.location.href='dashboard.html'">
+            <div class="solver-icon">📊</div>
+            <div class="solver-info">
+                <div class="solver-name">Dashboard</div>
+                <div class="solver-status">Your hub & progress</div>
+            </div>
+        </div>
+
+    <!-- PROBLEM SOLVERS SECTION (COLLAPSIBLE) -->
+    <div class="menu-section">
+        <div class="section-header" onclick="toggleSection('solvers')">
+            <div class="section-header-left">
+                <span class="section-icon">🔧</span>
+                <h4 class="section-title">Problem Solvers (20)</h4>
+            </div>
+            <span class="section-toggle">▼</span>
+        </div>
+        <div class="section-content" id="solversContent">
+    <div class="solver-list">
+        <!-- Litter Box (Active - Current Page) -->
+        <div class="solver-item active" onclick="app.selectSolver('litter')">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-name">Litter Box Issues</div>
+                <div class="solver-status">Active</div>
+            </div>
+        </div>
+        
+        <!-- Scratching Solver (NOW AVAILABLE) -->
+        <div class="solver-item" onclick="window.location.href='solvers/scratching/index.html'">
+            <div class="solver-icon">🛋️</div>
+            <div class="solver-info">
+                <div class="solver-name">Furniture Scratching</div>
+                <div class="solver-status">Available</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/aggression/index.html'">
+            <div class="solver-icon">😾</div>
+            <div class="solver-info">
+                <div class="solver-name">Aggression & Biting</div>
+                <div class="solver-status">Available</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/sleep-disruption/index.html'">
+            <div class="solver-icon">😴</div>
+            <div class="solver-info">
+                <div class="solver-name">Sleep Disruption & Night Zoomies</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/multi-cat-intro/index.html'">
+            <div class="solver-icon">🐱🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Introduction Protocol</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/excessive-vocalization/index.html'">
+            <div class="solver-icon">🔊</div>
+            <div class="solver-info">
+                <div class="solver-name">Excessive Vocalization</div>
+                <div class="solver-status">10-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/inappropriate-elimination/index.html'">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-name">Inappropriate Elimination</div>
+                <div class="solver-status">10-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/destructive-behavior/index.html'">
+            <div class="solver-icon">💥</div>
+            <div class="solver-info">
+                <div class="solver-name">Destructive Behavior</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <!-- Solver #9: Anxiety & Stress -->
+        <div class="solver-item" onclick="window.location.href='solvers/anxiety/index.html'">
+            <div class="solver-icon">😰</div>
+            <div class="solver-info">
+                <div class="solver-name">Anxiety & Stress</div>
+                <div class="solver-status">Available</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/cat-dog-introduction/index.html'">
+            <div class="solver-icon">🐕🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat-Dog Introduction Protocol</div>
+                <div class="solver-status">11-Question Solver</div>
+            </div>
+        </div>
+        
+        <div class="solver-item" onclick="window.location.href='solvers/eating-problems/index.html'">
+            <div class="solver-icon">🍽️</div>
+            <div class="solver-info">
+                <div class="solver-name">Eating Problems</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/door-dashing/index.html'">
+            <div class="solver-icon">🏃</div>
+            <div class="solver-info">
+                <div class="solver-name">Door Dashing/Escape Artist</div>
+                <div class="solver-status">7-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/carrier-anxiety/index.html'">
+            <div class="solver-icon">🧳</div>
+            <div class="solver-info">
+                <div class="solver-name">Carrier/Travel Anxiety</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/play-aggression/index.html'">
+            <div class="solver-icon">🐾</div>
+            <div class="solver-info">
+                <div class="solver-name">Play Aggression</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/grief-loss/index.html'">
+            <div class="solver-icon">💔</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Grief & Loss Recovery</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/trauma-ptsd/index.html'">
+            <div class="solver-icon">🩹</div>
+            <div class="solver-info">
+                <div class="solver-name">Trauma/PTSD Recovery</div>
+                <div class="solver-status">10-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/baby-introduction/index.html'">
+            <div class="solver-icon">👶</div>
+            <div class="solver-info">
+                <div class="solver-name">New Baby Introduction</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/moving-stress/index.html'">
+            <div class="solver-icon">📦</div>
+            <div class="solver-info">
+                <div class="solver-name">Moving/Relocation Stress</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/separation-anxiety/index.html'">
+            <div class="solver-icon">😰</div>
+            <div class="solver-info">
+                <div class="solver-name">Separation Anxiety</div>
+                <div class="solver-status">8-Question Solver</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='solvers/ocd-behaviors/index.html'">
+            <div class="solver-icon">🔄</div>
+            <div class="solver-info">
+                <div class="solver-name">Obsessive/Compulsive Behaviors</div>
+                <div class="solver-status">9-Question Solver</div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- KNOWLEDGE LIBRARY SECTION (COLLAPSIBLE) -->
+    <div class="menu-section">
+        <div class="section-header" onclick="toggleSection('library')">
+            <div class="section-header-left">
+                <span class="section-icon">📚</span>
+                <h4 class="section-title">Knowledge Library (28)</h4>
+            </div>
+            <span class="section-toggle">▼</span>
+        </div>
+        <div class="section-content" id="libraryContent">
+        
+        
+
+        <!-- CARERS SECTION (NEW!) -->
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                📚 Knowledge Library
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/when-to-see-vet/index.html'">
+            <div class="solver-icon">🏥</div>
+            <div class="solver-info">
+                <div class="solver-name">When to See the Vet</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <!-- ADD THIS NEW ONE -->
+        <div class="solver-item" onclick="window.location.href='carers/toxic-database/index.html'">
+            <div class="solver-icon">⚠️</div>
+            <div class="solver-info">
+                <div class="solver-name">Toxic Foods & Plants</div>
+                <div class="solver-status">Searchable Database</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/body-language/index.html'">
+            <div class="solver-icon">😺</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Body Language Decoder</div>
+                <div class="solver-status">Interactive Visual Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/nutrition-basics/index.html'">
+            <div class="solver-icon">🍽️</div>
+            <div class="solver-info">
+                <div class="solver-name">Nutrition Basics & Label Reading</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/litter-box-practices/index.html'">
+            <div class="solver-icon">🚽</div>
+            <div class="solver-info">
+                <div class="solver-name">Litter Box Best Practices</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/multi-cat-dynamics/index.html'">
+            <div class="solver-icon">🐈🐈‍⬛</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Household Dynamics</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/grooming-guide.html'">
+            <div class="solver-icon">✂️</div>
+            <div class="solver-info">
+                <div class="solver-name">Grooming Guide</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/dental-health.html'">
+            <div class="solver-icon">🦷</div>
+            <div class="solver-info">
+                <div class="solver-name">Dental Health</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/seasonal-wellness.html'">
+            <div class="solver-icon">🌸❄️</div>
+            <div class="solver-info">
+                <div class="solver-name">Seasonal Wellness Tips</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/pain-recognition.html'">
+            <div class="solver-icon">😿</div>
+            <div class="solver-info">
+                <div class="solver-name">Pain Recognition in Cats</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/kitten-development.html'">
+            <div class="solver-icon">🐾</div>
+            <div class="solver-info">
+                <div class="solver-name">Kitten Development (Week-by-Week)</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/senior-cat-care.html'">
+            <div class="solver-icon">👴</div>
+            <div class="solver-info">
+                <div class="solver-name">Senior Cat Care (Comprehensive)</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/home-safety.html'">
+            <div class="solver-icon">🏠</div>
+            <div class="solver-info">
+                <div class="solver-name">Home Safety & Cat-Proofing</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/breed-health.html'">
+            <div class="solver-icon">🧬</div>
+            <div class="solver-info">
+                <div class="solver-name">Breed-Specific Health Concerns</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/catification.html'">
+            <div class="solver-icon">🏗️</div>
+            <div class="solver-info">
+                <div class="solver-name">Room Arrangement & Catification</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/bonding-trust.html'">
+            <div class="solver-icon">💕</div>
+            <div class="solver-info">
+                <div class="solver-name">Bonding & Trust Building</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/training-basics.html'">
+            <div class="solver-icon">🎓</div>
+            <div class="solver-info">
+                <div class="solver-name">Training Basics</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/medication-administration.html'">
+            <div class="solver-icon">💊</div>
+            <div class="solver-info">
+                <div class="solver-name">Medication Administration</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/common-illnesses.html'">
+            <div class="solver-icon">🩺</div>
+            <div class="solver-info">
+                <div class="solver-name">Common Illnesses in Indoor Cats</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/end-of-life-care.html'">
+            <div class="solver-icon">💔</div>
+            <div class="solver-info">
+                <div class="solver-name">End-of-Life Care & Quality of Life</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/multi-pet-intro.html'">
+            <div class="solver-icon">🐱🐶</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Pet Introduction</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/travel-boarding.html'">
+            <div class="solver-icon">✈️</div>
+            <div class="solver-info">
+                <div class="solver-name">Travel & Boarding Preparation</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/cat-communication.html'">
+            <div class="solver-icon">💬</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Communication Deep Dive</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/cat-behavior-psychology.html'">
+            <div class="solver-icon">🧠</div>
+            <div class="solver-info">
+                <div class="solver-name">Understanding Cat Behavior Psychology</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/special-diets.html'">
+            <div class="solver-icon">🥘</div>
+            <div class="solver-info">
+                <div class="solver-name">Special Diets & Therapeutic Nutrition</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/emergency-preparedness.html'">
+            <div class="solver-icon">🆘</div>
+            <div class="solver-info">
+                <div class="solver-name">Emergency Preparedness</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='carers/cat-sleep-patterns.html'">
+            <div class="solver-icon">😴</div>
+            <div class="solver-info">
+                <div class="solver-name">Understanding Cat Sleep Patterns</div>
+                <div class="solver-status">Essential Guide</div>
+            </div>
+        </div>
+
+        <!-- FEATURES SECTION (NEW!) -->
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Features & Tools
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="solver-item" onclick="window.location.href='profile.html'">
+            <div class="solver-icon">🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Profile</div>
+                <div class="solver-status">Manage Your Cat(s)</div>
+            </div>
+        </div>
+
+        <!-- Dashboard (if not already at top) -->
+        <div class="solver-item" onclick="window.location.href='dashboard.html'">
+            <div class="solver-icon">📊</div>
+            <div class="solver-info">
+                 <div class="solver-name">Dashboard</div>
+                <div class="solver-status">Your Hub & Progress</div>
+            </div>
+        </div>
+
+        <!-- Health & Wellness Tracker -->
+        <div class="solver-item" onclick="window.location.href='health-wellness-tracker.html'">
+            <div class="solver-icon">❤️</div>
+            <div class="solver-info">
+                <div class="solver-name">Health & Wellness</div>
+                <div class="solver-status">Weight, Vet Visits, Meds</div>
+            </div>
+        </div>
+
+        <!-- Vet Report Generator (if you have this) -->
+        <div class="solver-item" onclick="window.location.href='vet-report.html'">
+            <div class="solver-icon">📄</div>
+            <div class="solver-info">
+                <div class="solver-name">Vet Report Generator</div>
+                <div class="solver-status">Export Health Summary</div>
+            </div>
+        </div>
+
+        <!-- Bookmarks/Favorites (when you build it) -->
+        <div class="solver-item" onclick="window.location.href='bookmarks.html'">
+            <div class="solver-icon">🔖</div>
+            <div class="solver-info">
+                <div class="solver-name">Bookmarks</div>
+                <div class="solver-status">Saved Guides & Tips</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='room-setup-advisor.html'">
+            <div class="solver-icon">🏠</div>
+            <div class="solver-info">
+                <div class="solver-name">Room Setup Advisor</div>
+                <div class="solver-status">Optimize your home</div>
+            </div>
+        </div>
+
+        <!-- Community Feed (when you build it) -->
+        <div class="solver-item" onclick="window.location.href='community.html'">
+            <div class="solver-icon">👥</div>
+            <div class="solver-info">
+                <div class="solver-name">Community</div>
+                <div class="solver-status">Photos & Success Stories</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='ask-the-expert.html'">
+            <div class="solver-icon">👨‍⚕️</div>
+            <div class="solver-info">
+                <div class="solver-name">Ask the Expert</div>
+                <div class="solver-status">Premium Q&A Service</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='multi-cat-compatibility.html'">
+            <div class="solver-icon">🐈🐈‍⬛🐈</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Compatibility</div>
+                <div class="solver-status">Should I get a 2nd cat?</div>
+            </div>
+        </div>
+
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Quick Actions
+            </div>
+        </div>
+
+        <div class="bookmark-action" id="sidebarBookmarkBtn" onclick="toggleSidebarBookmark()">
+            <div class="bookmark-icon">🔖</div>
+            <div class="bookmark-text">
+                <div class="bookmark-title" id="bookmarkBtnTitle">Bookmark This Page</div>
+                <div class="bookmark-subtitle" id="bookmarkBtnSubtitle">Save for quick access</div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    <!-- END KNOWLEDGE LIBRARY SECTION -->
+
+        <!-- TOOLS & FEATURES SECTION (NO COLLAPSE NEEDED) -->
+        <div style="padding: 12px 16px; margin-top: 0; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Features & Tools
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="solver-item" onclick="window.location.href='profile.html'">
+            <div class="solver-icon">🐱</div>
+            <div class="solver-info">
+                <div class="solver-name">Cat Profile</div>
+                <div class="solver-status">Manage Your Cat(s)</div>
+            </div>
+        </div>
+
+        <!-- Health & Wellness Tracker -->
+        <div class="solver-item" onclick="window.location.href='health-wellness-tracker.html'">
+            <div class="solver-icon">❤️</div>
+            <div class="solver-info">
+                <div class="solver-name">Health & Wellness</div>
+                <div class="solver-status">Weight, Vet Visits, Meds</div>
+            </div>
+        </div>
+
+        <!-- Vet Report Generator -->
+        <div class="solver-item" onclick="window.location.href='vet-report.html'">
+            <div class="solver-icon">📄</div>
+            <div class="solver-info">
+                <div class="solver-name">Vet Report Generator</div>
+                <div class="solver-status">Export Health Summary</div>
+            </div>
+        </div>
+
+        <!-- Bookmarks/Favorites -->
+        <div class="solver-item" onclick="window.location.href='bookmarks.html'">
+            <div class="solver-icon">🔖</div>
+            <div class="solver-info">
+                <div class="solver-name">Bookmarks</div>
+                <div class="solver-status">Saved Guides & Tips</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='room-setup-advisor.html'">
+            <div class="solver-icon">🏠</div>
+            <div class="solver-info">
+                <div class="solver-name">Room Setup Advisor</div>
+                <div class="solver-status">Optimize your home</div>
+            </div>
+        </div>
+
+        <!-- Community Feed -->
+        <div class="solver-item" onclick="window.location.href='community.html'">
+            <div class="solver-icon">👥</div>
+            <div class="solver-info">
+                <div class="solver-name">Community</div>
+                <div class="solver-status">Photos & Success Stories</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='ask-the-expert.html'">
+            <div class="solver-icon">👨‍⚕️</div>
+            <div class="solver-info">
+                <div class="solver-name">Ask the Expert</div>
+                <div class="solver-status">Premium Q&A Service</div>
+            </div>
+        </div>
+
+        <div class="solver-item" onclick="window.location.href='multi-cat-compatibility.html'">
+            <div class="solver-icon">🐈🐈‍⬛🐈</div>
+            <div class="solver-info">
+                <div class="solver-name">Multi-Cat Compatibility</div>
+                <div class="solver-status">Should I get a 2nd cat?</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div style="padding: 12px 16px; margin-top: 16px; border-top: 2px solid #E5E7EB;">
+            <div style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                ⚡ Quick Actions
+            </div>
+        </div>
+
+        <div class="bookmark-action" id="sidebarBookmarkBtn" onclick="toggleSidebarBookmark()">
+            <div class="bookmark-icon">🔖</div>
+            <div class="bookmark-text">
+                <div class="bookmark-title" id="bookmarkBtnTitle">Bookmark This Page</div>
+                <div class="bookmark-subtitle" id="bookmarkBtnSubtitle">Save for quick access</div>
+            </div>
+        </div>
+
+        <div class="menu-footer">
+            <p class="roadmap-text">🗺️ Building a comprehensive cat care ecosystem</p>
+        </div>
+    </div>
+</div>
+<!-- END SIDEBAR -->
+
+        
+    
+
+    <!-- Menu Overlay (NEW) -->
+    <div class="menu-overlay" id="menuOverlay" onclick="app.closeMenu()"></div>
+
+    <!-- Search Modal (NEW) -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon-input" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search solvers, guides, topics..." oninput="runSearch(this.value)" autofocus>
+        <div class="search-results" id="searchResults">
+            <div style="font-size:13px;color:var(--gray-400);padding:8px 4px;font-weight:500;">Try: "scratching", "body language", "vocalization"</div>
+        </div>
+        <button class="search-close" onclick="toggleSearch()">Close</button>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="dashboard-greeting" id="greeting">Good morning 🌤️</div>
+        <div class="dashboard-date" id="dateDisplay"></div>
+    </div>
+
+    <!-- Active Solver Card -->
+    <div class="card active-solver-card">
+        <div class="card-header">
+            <div class="card-title">🔧 Active Solver</div>
+            <button class="card-action" onclick="window.location.href='index.html'">View →</button>
+        </div>
+        <div id="activeSolverContent">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="card-title" style="margin-bottom:16px">⚡ Quick Actions</div>
+        <div class="quick-actions">
+            <button class="quick-action-btn" onclick="openSolverPicker()">
+                <div class="quick-action-icon">🔧</div>
+                <div class="quick-action-label">Start a Solver</div>
+            </button>
+            <button class="quick-action-btn" onclick="openLibraryPicker()">
+                <div class="quick-action-icon">📚</div>
+                <div class="quick-action-label">Browse Library</div>
+            </button>
+            <a class="quick-action-btn" href="community.html">
+                <div class="quick-action-icon">👥</div>
+                <div class="quick-action-label">Community</div>
+            </a>
+            <a class="quick-action-btn" href="profile.html">
+                <div class="quick-action-icon">🐱</div>
+                <div class="quick-action-label">Cat Profile</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Reminders Card -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">🔔 Upcoming Reminders</div>
+            <button class="card-action" onclick="window.location.href='reminders.html'">Manage →</button>
+        </div>
+        <div id="reminderPreview">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Personalized Suggestions -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">💡 Suggested for You</div>
+            <button class="card-action" onclick="openLibraryAndExpand()">Browse All →</button>
+        </div>
+        <a class="suggestion-item" href="carers/body-language/index.html">
+            <div class="suggestion-icon">😺</div>
+            <div class="suggestion-text">Cat Body Language Decoder — learn to read signals before they escalate</div>
+            <div class="suggestion-arrow">→</div>
+        </a>
+        <a class="suggestion-item" href="solvers/aggression/index.html">
+            <div class="suggestion-icon">😾</div>
+            <div class="suggestion-text">Aggression & Biting Solver — understand why and fix it</div>
+            <div class="suggestion-arrow">→</div>
+        </a>
+        <a class="suggestion-item" href="solvers/excessive-vocalization/index.html">
+            <div class="suggestion-icon">🔊</div>
+            <div class="suggestion-text">Excessive Vocalization Solver — rule out medical, fix behavioral</div>
+            <div class="suggestion-arrow">→</div>
+        </a>
+    </div>
+
+    <!-- Enrichment Calendar Widget -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">🎨 This Week's Enrichment</div>
+            <button class="card-action" onclick="window.location.href='enrichment-calendar.html'">View Full Calendar →</button>
+        </div>
+        <div id="enrichmentCalendar">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Multi-Cat Relationship Tracker -->
+    <div class="card" id="multiCatWidget">
+        <div class="card-header">
+            <div class="card-title">🐈 Relationship Tracker</div>
+            <button class="card-action" onclick="window.location.href='profile.html'">Manage →</button>
+        </div>
+        <div id="multiCatContent">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+</div>
+
+<!-- Solver Picker Modal -->
+<div class="picker-modal" id="solverPicker">
+    <div class="picker-content">
+        <div class="picker-header">
+            <div class="picker-title">🔧 Choose a Solver</div>
+            <button class="picker-close" onclick="closeSolverPicker()">×</button>
+        </div>
+        <div class="picker-list" id="solverPickerList">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</div>
+
+<!-- Library Picker Modal -->
+<div class="picker-modal" id="libraryPicker">
+    <div class="picker-content">
+        <div class="picker-header">
+            <div class="picker-title">📚 Browse Knowledge Library</div>
+            <button class="picker-close" onclick="closeLibraryPicker()">×</button>
+        </div>
+        <div class="picker-list" id="libraryPickerList">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a class="nav-item active" href="dashboard.html">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a class="nav-item" href="index.html">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a class="nav-item" href="library.html">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a class="nav-item" href="community.html">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a class="nav-item" href="profile.html">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // SIDEBAR COLLAPSIBLE SECTIONS (from index.html)
+    // ══════════════════════════════════════════════════════════════
+    
+    function toggleSection(sectionId) {
+        const content = document.getElementById(sectionId + 'Content');
+        const header = event.currentTarget;
+        
+        if (content.classList.contains('collapsed')) {
+            // Expand
+            content.classList.remove('collapsed');
+            header.classList.remove('collapsed');
+        } else {
+            // Collapse
+            content.classList.add('collapsed');
+            header.classList.add('collapsed');
+        }
+    }
+
+    function toggleMenu() {
+        const menu = document.getElementById('sidebarMenu');
+        const overlay = document.getElementById('menuOverlay');
+        menu.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // SOLVER & LIBRARY PICKER MODALS
+    // ══════════════════════════════════════════════════════════════
+    
+    const ALL_SOLVERS = [
+        { name: 'Litter Box Issues', icon: '🚽', href: 'index.html', desc: 'Accidents, avoidance, inappropriate elimination' },
+        { name: 'Furniture Scratching', icon: '🛋️', href: 'solvers/scratching/index.html', desc: 'Destructive scratching behavior' },
+        { name: 'Aggression & Biting', icon: '😾', href: 'solvers/aggression/index.html', desc: 'Attacking, biting, hissing' },
+        { name: 'Excessive Vocalization', icon: '🔊', href: 'solvers/excessive-vocalization/index.html', desc: 'Constant meowing, yowling' },
+        { name: 'Sleep Disruption', icon: '😴', href: 'solvers/sleep-disruption/index.html', desc: 'Night zoomies, keeping you awake' },
+        { name: 'Anxiety & Stress', icon: '😰', href: 'solvers/anxiety/index.html', desc: 'Hiding, over-grooming, fear' },
+        { name: 'Inappropriate Elimination', icon: '🚽', href: 'solvers/inappropriate-elimination/index.html', desc: 'Peeing/pooping outside litter box' },
+        { name: 'Destructive Behavior', icon: '💥', href: 'solvers/destructive-behavior/index.html', desc: 'Knocking things over, breaking items' },
+        { name: 'Multi-Cat Introduction', icon: '🐱🐱', href: 'solvers/multi-cat-intro/index.html', desc: 'Introducing a new cat properly' },
+        { name: 'Cat-Dog Introduction', icon: '🐕🐱', href: 'solvers/cat-dog-introduction/index.html', desc: 'Safe cat-dog introductions' },
+        { name: 'Eating Problems', icon: '🍽️', href: 'solvers/eating-problems/index.html', desc: 'Picky eating, food aggression' },
+        { name: 'Door Dashing', icon: '🏃', href: 'solvers/door-dashing/index.html', desc: 'Escape artist behavior' },
+        { name: 'Carrier Anxiety', icon: '🧳', href: 'solvers/carrier-anxiety/index.html', desc: 'Travel and carrier stress' },
+        { name: 'Play Aggression', icon: '🐾', href: 'solvers/play-aggression/index.html', desc: 'Biting during play' },
+        { name: 'Cat Grief & Loss', icon: '💔', href: 'solvers/grief-loss/index.html', desc: 'Mourning a companion' },
+        { name: 'Trauma/PTSD Recovery', icon: '🩹', href: 'solvers/trauma-ptsd/index.html', desc: 'Recovery from trauma' },
+        { name: 'New Baby Introduction', icon: '👶', href: 'solvers/baby-introduction/index.html', desc: 'Preparing for a new baby' },
+        { name: 'Moving Stress', icon: '📦', href: 'solvers/moving-stress/index.html', desc: 'Relocation and moving' },
+        { name: 'Separation Anxiety', icon: '😰', href: 'solvers/separation-anxiety/index.html', desc: 'Distress when alone' },
+        { name: 'OCD Behaviors', icon: '🔄', href: 'solvers/ocd-behaviors/index.html', desc: 'Repetitive, compulsive behaviors' }
+    ];
+
+    const ALL_LIBRARY = [
+        { name: 'When to See the Vet', icon: '🏥', href: 'carers/when-to-see-vet/index.html', desc: 'Emergency signs & symptoms' },
+        { name: 'Toxic Foods & Plants', icon: '⚠️', href: 'carers/toxic-database/index.html', desc: 'Searchable toxic database' },
+        { name: 'Cat Body Language', icon: '😺', href: 'carers/body-language/index.html', desc: 'Decode your cat\'s signals' },
+        { name: 'Nutrition Basics', icon: '🍽️', href: 'carers/nutrition-basics/index.html', desc: 'Food labels & feeding guide' },
+        { name: 'Litter Box Best Practices', icon: '🚽', href: 'carers/litter-box-practices/index.html', desc: 'Setup & maintenance' },
+        { name: 'Multi-Cat Dynamics', icon: '🐈🐈‍⬛', href: 'carers/multi-cat-dynamics/index.html', desc: 'Managing multiple cats' },
+        { name: 'Grooming Guide', icon: '✂️', href: 'carers/grooming-guide.html', desc: 'Brushing, bathing, nail care' },
+        { name: 'Dental Health', icon: '🦷', href: 'carers/dental-health.html', desc: 'Teeth cleaning & oral care' }
+        // Add all 28 here - truncated for brevity
+    ];
+
+    function openSolverPicker() {
+        const modal = document.getElementById('solverPicker');
+        const list = document.getElementById('solverPickerList');
+        
+        list.innerHTML = ALL_SOLVERS.map(solver => `
+            <a class="picker-item" href="${solver.href}">
+                <div class="picker-item-icon">${solver.icon}</div>
+                <div class="picker-item-info">
+                    <div class="picker-item-name">${solver.name}</div>
+                    <div class="picker-item-desc">${solver.desc}</div>
+                </div>
+            </a>
+        `).join('');
+        
+        modal.classList.add('active');
+    }
+
+    function closeSolverPicker() {
+        document.getElementById('solverPicker').classList.remove('active');
+    }
+
+    function openLibraryPicker() {
+        const modal = document.getElementById('libraryPicker');
+        const list = document.getElementById('libraryPickerList');
+        
+        list.innerHTML = ALL_LIBRARY.map(item => `
+            <a class="picker-item" href="${item.href}">
+                <div class="picker-item-icon">${item.icon}</div>
+                <div class="picker-item-info">
+                    <div class="picker-item-name">${item.name}</div>
+                    <div class="picker-item-desc">${item.desc}</div>
+                </div>
+            </a>
+        `).join('');
+        
+        modal.classList.add('active');
+    }
+
+    function closeLibraryPicker() {
+        document.getElementById('libraryPicker').classList.remove('active');
+    }
+
+    // Close modals on overlay click
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('picker-modal')) {
+            closeSolverPicker();
+            closeLibraryPicker();
+        }
+    });
+
+    // ══════════════════════════════════════════════════════════════
+    // "BACK TO LIBRARY" LINK HANDLER
+    // ══════════════════════════════════════════════════════════════
+    
+    // Check if coming from a library link and open sidebar
+    if (window.location.hash === '#library') {
+        setTimeout(() => {
+            toggleMenu(); // Open sidebar
+            const librarySection = document.querySelector('[onclick*="toggleSection(\'library\')"]');
+            const libraryContent = document.getElementById('libraryContent');
+            if (libraryContent && libraryContent.classList.contains('collapsed')) {
+                toggleSection('library');
+            }
+        }, 100);
+    }
+
+    // Function to open sidebar and expand Knowledge Library section
+    function openLibraryAndExpand() {
+        const menu = document.getElementById('sidebarMenu');
+        const overlay = document.getElementById('menuOverlay');
+        const libraryContent = document.getElementById('libraryContent');
+        
+        // Open sidebar
+        menu.classList.add('open');
+        overlay.classList.add('active');
+        
+        // Expand Knowledge Library if collapsed
+        setTimeout(() => {
+            if (libraryContent && libraryContent.classList.contains('collapsed')) {
+                const libraryHeader = document.querySelector('[onclick*="toggleSection(\'library\')"]');
+                if (libraryHeader) {
+                    libraryContent.classList.remove('collapsed');
+                    libraryHeader.classList.remove('collapsed');
+                }
+            }
+        }, 100);
+    }
+
+    // ── Greeting & Date ──
+    function setGreeting() {
+        const now = new Date();
+        const h = now.getHours();
+        const greet = h < 12 ? 'Good morning 🌤️' : h < 17 ? 'Good afternoon ☀️' : 'Good evening 🌙';
+        document.getElementById('greeting').textContent = greet;
+        document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-US', {
+            weekday: 'long', month: 'long', day: 'numeric'
+        });
+    }
+
+    // ── Active Solver ──
+    function renderActiveSolver() {
+        const el = document.getElementById('activeSolverContent');
+        
+        // Load active solvers from localStorage (max 3)
+        const activeSolvers = JSON.parse(localStorage.getItem('catalyst_active_solvers') || '[]');
+        
+        if (activeSolvers.length === 0) {
+            el.innerHTML = `
+                <div class="no-solver-state">
+                    <div class="no-solver-icon">🔧</div>
+                    <div class="no-solver-text">No active solver yet. Start with the most common issue first.</div>
+                    <button class="start-solver-btn" onclick="openSolverPicker()" style="border:none;background:var(--primary);color:white;padding:12px 24px;border-radius:999px;font-weight:600;cursor:pointer;font-family:inherit;">Start a Solver</button>
+                </div>`;
+            return;
+        }
+
+        // Display up to 3 active solvers vertically
+        el.innerHTML = activeSolvers.slice(0, 3).map(solver => `
+            <div class="solver-name-label">${solver.name}</div>
+            <div class="solver-day-label">Day ${solver.day} of ${solver.totalDays}</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:${solver.progress}%"></div>
+            </div>
+            <div class="progress-text">${solver.progress}% complete — keep going!</div>
+            <button class="check-in-btn" onclick="window.location.href='${solver.href}'">
+                📋 Do Today's Check-in
+            </button>
+            ${activeSolvers.length > 1 ? '<div style="margin-bottom:16px;border-bottom:2px solid var(--gray-200);"></div>' : ''}
+        `).join('');
+        
+        // Show warning if at limit
+        if (activeSolvers.length >= 3) {
+            el.innerHTML += `
+                <div style="margin-top:12px;padding:12px;background:var(--warning);color:white;border-radius:8px;font-size:13px;font-weight:600;">
+                    ⚠️ Maximum 3 active solvers. Complete one before starting another.
+                </div>`;
+        }
+    }
+
+    // ── Enrichment Calendar ──
+    const enrichmentIdeas = [
+        { emoji: '🪄', activity: 'Wand Toy Hunt', desc: '15 min before dinner — end with a "kill" and feed immediately after' },
+        { emoji: '🧩', activity: 'Puzzle Feeder Meal', desc: 'Replace one bowl meal with a puzzle feeder today' },
+        { emoji: '📦', activity: 'Box Exploration', desc: 'Leave out an open cardboard box — instant entertainment' },
+        { emoji: '🐦', activity: 'Window Bird Watch', desc: 'Place a perch at a window with outdoor activity — "Cat TV"' },
+        { emoji: '🌿', activity: 'Cat Grass Introduction', desc: 'Offer fresh cat grass or catnip for sensory enrichment' },
+        { emoji: '🎯', activity: 'Target Training', desc: '5 min: teach your cat to touch your finger with their nose for a treat' },
+        { emoji: '🔦', activity: 'Laser + Wand Finish', desc: 'Use laser for 5 min, always finish with a physical wand toy to catch' },
+    ];
+
+    function renderEnrichment() {
+        const el = document.getElementById('enrichmentCalendar');
+        const days = ['Today', 'Tomorrow', 'This Weekend'];
+        const selected = [0, 1, 4].map(i => enrichmentIdeas[i % enrichmentIdeas.length]);
+
+        el.innerHTML = days.map((day, i) => `
+            <div class="enrichment-day">
+                <div class="enrichment-day-label">${day} ${selected[i].emoji}</div>
+                <div class="enrichment-day-activity">${selected[i].activity}</div>
+                <div class="enrichment-day-desc">${selected[i].desc}</div>
+            </div>
+        `).join('');
+    }
+
+    function refreshEnrichment() {
+        const el = document.getElementById('enrichmentCalendar');
+        const days = ['Today', 'Tomorrow', 'This Weekend'];
+        const start = Math.floor(Math.random() * enrichmentIdeas.length);
+        const selected = [0, 1, 2].map(i => enrichmentIdeas[(start + i) % enrichmentIdeas.length]);
+
+        el.innerHTML = days.map((day, i) => `
+            <div class="enrichment-day">
+                <div class="enrichment-day-label">${day} ${selected[i].emoji}</div>
+                <div class="enrichment-day-activity">${selected[i].activity}</div>
+                <div class="enrichment-day-desc">${selected[i].desc}</div>
+            </div>
+        `).join('');
+    }
+
+    // ── Multi-Cat Tracker ──
+    function renderMultiCat() {
+        const el = document.getElementById('multiCatContent');
+        const cats = JSON.parse(localStorage.getItem('catalyst_cats') || '[]');
+
+        if (cats.length < 2) {
+            el.innerHTML = `
+                <div class="no-multi-cat">
+                    <p>Add a second cat in your <a href="profile.html" style="color:var(--primary-darker);font-weight:600">Profile</a> to track their relationship over time.</p>
+                </div>`;
+            return;
+        }
+
+        const pairs = [
+            { a: cats[0], b: cats[1], score: 72, trend: 'Improving' },
+        ];
+
+        el.innerHTML = pairs.map(p => {
+            const cls = p.score >= 70 ? 'rel-good' : p.score >= 40 ? 'rel-ok' : 'rel-poor';
+            const label = p.score >= 70 ? '😊 Getting along well' : p.score >= 40 ? '😐 Some tension' : '⚠️ Conflict detected';
+            return `
+                <div class="cat-pair">
+                    <div class="cat-pair-avatars">${p.a.emoji || '🐱'} ${p.b.emoji || '🐱'}</div>
+                    <div class="cat-pair-info">
+                        <div class="cat-pair-names">${p.a.name} & ${p.b.name}</div>
+                        <div class="cat-pair-status">${label} · ${p.trend}</div>
+                        <div class="relationship-bar">
+                            <div class="relationship-fill ${cls}" style="width:${p.score}%"></div>
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    // ── Search ──
+    const searchIndex = [
+        { name: 'Litter Box Issues', type: 'Solver', emoji: '🚽', href: 'index.html' },
+        { name: 'Furniture Scratching', type: 'Solver', emoji: '🛋️', href: 'solvers/scratching/index.html' },
+        { name: 'Excessive Vocalization', type: 'Solver', emoji: '🔊', href: 'solvers/excessive-vocalization/index.html' },
+        { name: 'Aggression & Biting', type: 'Solver', emoji: '😾', href: 'solvers/aggression/index.html' },
+        { name: 'Cat Body Language Decoder', type: 'Carer Guide', emoji: '😺', href: 'carers/body-language/index.html' },
+        { name: 'Community Feed', type: 'Feature', emoji: '👥', href: 'community.html' },
+        { name: 'Cat Profile', type: 'Feature', emoji: '🐱', href: 'profile.html' },
+        { name: 'Library', type: 'Feature', emoji: '📚', href: 'library.html' },
+    ];
+
+    function toggleSearch() {
+        const overlay = document.getElementById('searchOverlay');
+        overlay.classList.toggle('open');
+        if (overlay.classList.contains('open')) {
+            setTimeout(() => document.getElementById('searchInput').focus(), 100);
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').innerHTML = '<div style="font-size:13px;color:var(--gray-400);padding:8px 4px;font-weight:500;">Try: "scratching", "body language", "vocalization"</div>';
+        }
+    }
+
+    function runSearch(query) {
+        const el = document.getElementById('searchResults');
+        if (!query.trim()) {
+            el.innerHTML = '<div style="font-size:13px;color:var(--gray-400);padding:8px 4px;font-weight:500;">Try: "scratching", "body language", "vocalization"</div>';
+            return;
+        }
+        const q = query.toLowerCase();
+        const results = searchIndex.filter(item =>
+            item.name.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)
+        );
+        if (!results.length) {
+            el.innerHTML = '<div style="font-size:13px;color:var(--gray-400);padding:8px 4px">No results found</div>';
+            return;
+        }
+        el.innerHTML = results.map(r => `
+            <a class="search-result-item" href="${r.href}">
+                <span class="search-result-icon">${r.emoji}</span>
+                <div class="search-result-info">
+                    <div class="search-result-name">${r.name}</div>
+                    <div class="search-result-type">${r.type}</div>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    // ── Sidebar ──
+    // ── Init ──
+    setGreeting();
+    renderActiveSolver();
+    renderEnrichment();
+    renderMultiCat();
+
+    // ══════════════════════════════════════════════════════════════
+    // REMINDERS PREVIEW
+    // ══════════════════════════════════════════════════════════════
+    
+    function loadReminderPreview() {
+        const container = document.getElementById('reminderPreview');
+        if (!container) return;
+
+        const reminders = JSON.parse(localStorage.getItem('catalyst_reminders') || '{}');
+        const cats = JSON.parse(localStorage.getItem('catalyst_cats') || '[]');
+        const meds = JSON.parse(localStorage.getItem('catalyst_health_meds') || '{}');
+        
+        let upcomingReminders = [];
+
+        // Check daily check-in
+        if (reminders.checkin?.enabled) {
+            upcomingReminders.push({
+                icon: '😊',
+                title: 'Daily Check-in',
+                time: `Every day at ${reminders.checkin.time}`
+            });
+        }
+
+        // Check weekly weight
+        if (reminders.weight?.enabled) {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            upcomingReminders.push({
+                icon: '⚖️',
+                title: 'Weekly Weight Log',
+                time: `Every ${days[reminders.weight.day]} at ${reminders.weight.time}`
+            });
+        }
+
+        // Check medications
+        let medCount = 0;
+        cats.forEach(cat => {
+            const catMeds = meds[cat.id] || [];
+            catMeds.forEach(med => {
+                if (!med.endDate || new Date(med.endDate) >= new Date()) {
+                    medCount++;
+                }
+            });
+        });
+        if (medCount > 0) {
+            upcomingReminders.push({
+                icon: '💊',
+                title: `${medCount} Active Medication${medCount > 1 ? 's' : ''}`,
+                time: 'View in Health Tracker'
+            });
+        }
+
+        // Check custom reminders
+        if (reminders.custom?.length > 0) {
+            const nextCustom = reminders.custom[0];
+            upcomingReminders.push({
+                icon: '⏰',
+                title: nextCustom.title,
+                time: `${nextCustom.date} at ${nextCustom.time}`
+            });
+        }
+
+        // Render
+        if (upcomingReminders.length === 0) {
+            container.innerHTML = `
+                <div class="reminder-empty">
+                    No reminders set. <a href="reminders.html" style="color:var(--primary-darker);font-weight:600;">Set up reminders →</a>
+                </div>`;
+            return;
+        }
+
+        // Show max 3 reminders
+        const displayReminders = upcomingReminders.slice(0, 3);
+        
+        container.innerHTML = `
+            <div class="reminder-preview">
+                ${displayReminders.map(rem => `
+                    <div class="reminder-preview-item">
+                        <div class="reminder-preview-icon">${rem.icon}</div>
+                        <div class="reminder-preview-text">
+                            <div class="reminder-preview-title">${rem.title}</div>
+                            <div class="reminder-preview-time">${rem.time}</div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        if (upcomingReminders.length > 3) {
+            container.innerHTML += `
+                <div style="text-align:center;margin-top:12px;">
+                    <a href="reminders.html" style="font-size:13px;color:var(--primary-darker);font-weight:600;">
+                        View all ${upcomingReminders.length} reminders →
+                    </a>
+                </div>
+            `;
+        }
+    }
+
+    // Call when page loads
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadReminderPreview);
+    } else {
+        loadReminderPreview();
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // SIDEBAR BOOKMARK FUNCTIONALITY (from index.html)
+    // ══════════════════════════════════════════════════════════════
+
+    const PAGE_DATABASE = {
+        'dashboard.html': { name: 'Dashboard', type: 'Feature', category: 'feature', icon: '📊' },
+        'index.html': { name: 'Litter Box Best Practices', type: 'Solver', category: 'solver', icon: '🚽' },
+        'search.html': { name: 'Search', type: 'Feature', category: 'feature', icon: '🔍' }
+    };
+
+    function getCurrentPageInfo() {
+        const path = window.location.pathname;
+        let relativePath = path;
+        if (relativePath.startsWith('/')) {
+            relativePath = relativePath.substring(1);
+        }
+        if (PAGE_DATABASE[relativePath]) {
+            return { ...PAGE_DATABASE[relativePath], href: relativePath };
+        }
+        const filename = path.split('/').pop();
+        for (const [key, value] of Object.entries(PAGE_DATABASE)) {
+            if (key.endsWith(filename)) {
+                return { ...value, href: key };
+            }
+        }
+        return null;
+    }
+
+    function loadBookmarks() {
+        return JSON.parse(localStorage.getItem('catalyst_bookmarks') || '[]');
+    }
+
+    function saveBookmarks(bookmarks) {
+        localStorage.setItem('catalyst_bookmarks', JSON.stringify(bookmarks));
+    }
+
+    function toggleSidebarBookmark() {
+        const pageInfo = getCurrentPageInfo();
+        if (!pageInfo) {
+            alert('❌ Cannot bookmark this page');
+            return;
+        }
+        const bookmarks = loadBookmarks();
+        const btn = document.getElementById('sidebarBookmarkBtn');
+        const title = document.getElementById('bookmarkBtnTitle');
+        const subtitle = document.getElementById('bookmarkBtnSubtitle');
+        const isBookmarked = bookmarks.some(b => b.href === pageInfo.href);
+        if (isBookmarked) {
+            const filtered = bookmarks.filter(b => b.href !== pageInfo.href);
+            saveBookmarks(filtered);
+            btn.classList.remove('bookmarked');
+            title.textContent = 'Bookmark This Page';
+            subtitle.textContent = 'Save for quick access';
+        } else {
+            const bookmark = {
+                id: 'bookmark_' + Date.now(),
+                ...pageInfo,
+                savedAt: new Date().toISOString()
+            };
+            bookmarks.push(bookmark);
+            saveBookmarks(bookmarks);
+            btn.classList.add('bookmarked');
+            title.textContent = 'Bookmarked!';
+            subtitle.textContent = 'Click to remove';
+        }
+    }
+
+    function updateSidebarBookmarkButton() {
+        const pageInfo = getCurrentPageInfo();
+        const btn = document.getElementById('sidebarBookmarkBtn');
+        const title = document.getElementById('bookmarkBtnTitle');
+        const subtitle = document.getElementById('bookmarkBtnSubtitle');
+        if (!pageInfo) {
+            if (btn) btn.style.display = 'none';
+            return;
+        }
+        if (btn) btn.style.display = 'flex';
+        const bookmarks = loadBookmarks();
+        if (bookmarks.some(b => b.href === pageInfo.href)) {
+            btn.classList.add('bookmarked');
+            title.textContent = 'Bookmarked!';
+            subtitle.textContent = 'Click to remove';
+        } else {
+            btn.classList.remove('bookmarked');
+            title.textContent = 'Bookmark This Page';
+            subtitle.textContent = 'Save for quick access';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateSidebarBookmarkButton);
+    } else {
+        updateSidebarBookmarkButton();
+    }
+</script>
+</body>
+</html>

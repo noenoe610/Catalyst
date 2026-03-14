@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End-of-Life Care & Quality of Life - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">💔</div>
+        <h1 class="carer-title">End-of-Life Care & Quality of Life</h1>
+        <p class="carer-subtitle">Making compassionate decisions with love, dignity, and support for both you and your cat</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Gentle Opening -->
+        <div style="background: #F5F0FA; padding: 24px; border-radius: 12px; border: 2px solid var(--primary-light); margin-bottom: 32px;">
+            <p style="font-size: 16px; line-height: 1.8; color: var(--gray-800); margin: 0;">
+                This is one of the hardest parts of loving a cat. You're here because you want to do right by your companion, and that shows how much you care. There is no "perfect" answer, no exact moment when the decision becomes clear. What matters is that you approach this with love, compassion, and the courage to prioritize your cat's comfort over your own heartbreak.
+            </p>
+            <p style="font-size: 16px; line-height: 1.8; color: var(--gray-800); margin-top: 16px; margin-bottom: 0;">
+                <strong>You are not alone.</strong> These feelings — the guilt, the uncertainty, the grief — are normal. This guide will help you navigate this difficult time with both your cat's needs and your own emotions in mind.
+            </p>
+        </div>
+        
+        <!-- Quality of Life Assessment -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💚</span>
+                <h2 class="section-title">Assessing Quality of Life</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>The hardest question: "Is it time?" There's no single answer, but assessing quality of life helps guide the decision.</p>
+                
+                <h3>The HHHHHMM Scale (Dr. Alice Villalobos)</h3>
+                <p>Rate each category 0-10 (0 = worst, 10 = best). <strong>Score of 35 or higher indicates acceptable quality of life.</strong></p>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">❤️</div>
+                        <div class="card-title">1. HURT (Pain Level)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Is pain controlled? Can they breathe comfortably? Are they suffering?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = constant pain, 10 = pain-free with medication
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🍽️</div>
+                        <div class="card-title">2. HUNGER</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Are they eating enough? Do they show interest in food? Can they swallow?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = refusing all food, 10 = eating normally with appetite
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">💧</div>
+                        <div class="card-title">3. HYDRATION</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Are they drinking? Do they need subcutaneous fluids? Is dehydration controlled?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = severely dehydrated, 10 = hydrated (water or fluids)
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🛁</div>
+                        <div class="card-title">4. HYGIENE</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Can they groom themselves? Are they clean? Can they reach the litter box? Are they lying in their own waste?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = unable to groom, soiled, 10 = clean and groomed
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😊</div>
+                        <div class="card-title">5. HAPPINESS</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Do they respond to affection? Purr? Show interest in surroundings? Or are they withdrawn, depressed, anxious?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = no joy, constant distress, 10 = bright, engaged, responsive
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚶</div>
+                        <div class="card-title">6. MOBILITY</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Can they get to food, water, litter box without excessive struggle? Can they stand? Walk? Or are they immobile, falling?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = unable to move, 10 = mobile enough for basic needs
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">☀️</div>
+                        <div class="card-title">7. MORE GOOD DAYS THAN BAD</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Ask yourself:</strong> Overall, does your cat have more comfortable, content moments than painful, miserable ones?
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Rate 0-10:</strong> 0 = all bad days, 10 = mostly good days
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 INTERPRETING THE SCORE</h4>
+                    <ul>
+                        <li><strong>35-70:</strong> Quality of life is acceptable. Continue monitoring closely.</li>
+                        <li><strong>Below 35:</strong> Quality of life is poor. Consider compassionate euthanasia.</li>
+                        <li><strong>Remember:</strong> This is a guide, not a rule. Trust your instincts and your vet's input.</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px;"><em>Source: Dr. Alice Villalobos, Pawspice Quality of Life Scale</em></p>
+            </div>
+        </div>
+        
+        <!-- When It May Be Time -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🕊️</span>
+                <h2 class="section-title">Signs It May Be Time</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>There's no perfect moment. But these signs suggest suffering outweighs quality of life:</p>
+                
+                <div class="warning-box">
+                    <h4>💔 Consider Euthanasia When...</h4>
+                    <ul>
+                        <li><strong>Pain cannot be controlled</strong> despite maximum medication</li>
+                        <li><strong>They've stopped eating/drinking</strong> for days and refuse all attempts</li>
+                        <li><strong>They cannot stand or walk</strong> and are distressed by immobility</li>
+                        <li><strong>Breathing is labored</strong> and oxygen/medication isn't helping</li>
+                        <li><strong>More bad days than good</strong> — suffering has become their baseline</li>
+                        <li><strong>Dignity is lost</strong> — lying in waste, unable to reach litter box, constant vomiting</li>
+                        <li><strong>Fear or confusion dominates</strong> — they seem lost, distressed, no longer recognize you</li>
+                        <li><strong>Vet says "we've done all we can"</strong> and further treatment would cause suffering without benefit</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #DBEAFE; padding: 16px; border-radius: 12px; border: 2px solid #93C5FD; margin: 16px 0;">
+                    <h4 style="margin-top: 0; color: #1E40AF;">💙 "One Week Too Early" vs. "One Day Too Late"</h4>
+                    <p style="margin-bottom: 0; color: #1E3A8A;">Many vets say: <strong>"It's better to be one week too early than one day too late."</strong> This doesn't mean rush the decision. It means: preventing suffering is an act of love. You don't have to wait until they're actively dying. Letting them go peacefully before the worst suffering begins is a gift.</p>
+                </div>
+                
+                <h3 style="margin-top: 32px;">What About "They Still Have Good Moments"?</h3>
+                <p>This is the hardest part. Yes, they might purr when you pet them. Eat a favorite treat. Sunbathe for a few minutes. But ask yourself honestly:</p>
+                
+                <div class="key-points">
+                    <h4>🤔 HONEST QUESTIONS</h4>
+                    <ul>
+                        <li><strong>Are the good moments fleeting</strong> — brief respites in otherwise constant discomfort?</li>
+                        <li><strong>Are you holding on for YOU</strong> — because you're not ready, even though they're suffering?</li>
+                        <li><strong>Would you want to live this way?</strong> — constant nausea, pain, confusion, inability to do basic functions?</li>
+                        <li><strong>Are they truly enjoying life</strong> — or just enduring it?</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px; font-style: italic; color: var(--gray-700);">It's okay to prioritize their peace over your heartbreak. That's what love looks like in this moment.</p>
+                
+            </div>
+        </div>
+        
+        <!-- Making the Decision -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🤝</span>
+                <h2 class="section-title">Making the Decision</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Talk to Your Vet</h3>
+                <p>Your vet can provide objective perspective. They've seen hundreds of end-of-life cases and can tell you:</p>
+                <ul>
+                    <li>Whether further treatment is likely to help or just prolong suffering</li>
+                    <li>What the disease trajectory looks like (will it get worse? how fast?)</li>
+                    <li>Whether your cat is in pain (they're trained to spot subtle signs)</li>
+                    <li>If this is the "right time" from a medical standpoint</li>
+                </ul>
+                
+                <div class="key-points">
+                    <h4>💬 QUESTIONS TO ASK YOUR VET</h4>
+                    <ul>
+                        <li>"Is my cat suffering, even if they're not showing obvious pain?"</li>
+                        <li>"What does the next week/month look like for them?"</li>
+                        <li>"Are we keeping them alive for quality time, or just keeping them alive?"</li>
+                        <li>"If this were your cat, what would you do?"</li>
+                        <li>"What are the options? (continued treatment, palliative care only, euthanasia)"</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Trust Your Gut</h3>
+                <p><strong>You know your cat better than anyone.</strong> If something feels wrong — if you sense they're suffering, ready to go, or just "not themselves anymore" — trust that instinct.</p>
+                
+                <div style="background: #F5F0FA; padding: 16px; border-radius: 12px; border: 2px solid var(--primary-light); margin: 16px 0;">
+                    <p style="margin: 0; color: var(--gray-800);"><strong>💜 You are not "playing God."</strong> You are making a compassionate choice to end suffering. In the wild, nature doesn't prolong suffering — death comes swiftly. We've extended their lives with modern medicine, and it's our responsibility to also grant them a peaceful death when quality of life is gone.</p>
+                </div>
+                
+                <h3 style="margin-top: 32px;">It's Okay to Cry</h3>
+                <p>Grief starts before they're gone. You're already mourning. That's normal. Cry, feel the weight of this decision. It means you loved them deeply.</p>
+                
+            </div>
+        </div>
+        
+        <!-- What to Expect: Euthanasia -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🕊️</span>
+                <h2 class="section-title">What to Expect: The Euthanasia Process</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Knowing what will happen can ease some anxiety. Euthanasia is peaceful — your cat will simply fall asleep.</p>
+                
+                <h3>Options</h3>
+                <ul>
+                    <li><strong>At-home euthanasia:</strong> Many vets offer this. Cat stays in familiar environment, less stressful. More expensive but worth it for many families.</li>
+                    <li><strong>At the vet clinic:</strong> Standard option. Ask for a quiet room, extra time before/after.</li>
+                </ul>
+                
+                <h3>The Process (Step-by-Step)</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Sedative First (Optional but Recommended)</h4>
+                        <p>Vet gives sedative injection (subcutaneous or intramuscular). Cat becomes drowsy, relaxed within 5-15 minutes. This ensures they're calm and pain-free for the final injection.</p>
+                        <p><strong>You can hold them during this time.</strong> Pet them, talk to them, be present.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Euthanasia Solution (IV Injection)</h4>
+                        <p>Once cat is sedated (or if you decline sedation, vet proceeds directly), vet administers euthanasia solution into vein (usually front leg).</p>
+                        <p><strong>What happens:</strong> Cat becomes unconscious within seconds (like falling asleep). Heart stops within 1-2 minutes.</p>
+                        <p><strong>It is peaceful.</strong> No pain. No panic. Just sleep.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Vet Confirms Passing</h4>
+                        <p>Vet listens with stethoscope to confirm heart has stopped. They'll give you as much time as you need with your cat's body afterward.</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ What May Happen (Normal, Not Distressing)</h4>
+                    <ul>
+                        <li><strong>Eyes stay open:</strong> Cats don't close eyes when unconscious/dead. This is normal.</li>
+                        <li><strong>Muscle twitches:</strong> Brief involuntary movements as muscles relax. Not pain — reflexes.</li>
+                        <li><strong>Release of bladder/bowels:</strong> Muscles relax, waste may release. Normal.</li>
+                        <li><strong>Gasping breath:</strong> Very rarely, one final deep breath (agonal breath). Reflex, not consciousness.</li>
+                    </ul>
+                    <p><strong>These are all normal bodily responses, not signs of pain or consciousness.</strong></p>
+                </div>
+                
+                <div class="key-points">
+                    <h4>💜 YOU CAN STAY OR LEAVE</h4>
+                    <ul>
+                        <li><strong>Staying:</strong> Many people want to be present, hold their cat, be the last thing they sense. This is beautiful.</li>
+                        <li><strong>Leaving:</strong> Some people can't bear to watch. That's okay too. The vet will be gentle and your cat will be peaceful. Do what YOU need.</li>
+                        <li><strong>No judgment either way.</strong> You loved them. That's what matters.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Aftercare Options -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🌸</span>
+                <h2 class="section-title">Aftercare: What Happens to Their Body</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>You'll need to decide what to do with your cat's body. Think about this beforehand if possible.</p>
+                
+                <h3>Options</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔥</div>
+                        <div class="card-title">Private Cremation</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Your cat is cremated alone. You receive their ashes in an urn.
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Cost:</strong> $100-300 typically<br>
+                        <strong>Timeline:</strong> Ashes returned in 1-2 weeks<br>
+                        <strong>Option:</strong> Paw print impressions, fur clippings often included
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🕊️</div>
+                        <div class="card-title">Communal Cremation</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Your cat is cremated with other pets. Ashes are not returned (scattered by crematory).
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Cost:</strong> $50-100 typically<br>
+                        <strong>When to choose:</strong> If ashes aren't important to you, or budget is tight
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌳</div>
+                        <div class="card-title">Home Burial</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Bury your cat on your property (check local laws — some areas prohibit this).
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Requirements:</strong> Dig deep (3-4 feet) to prevent scavengers. Wrap in biodegradable material.<br>
+                        <strong>Consider:</strong> What if you move? Will future owners disturb the grave?
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">📦</div>
+                        <div class="card-title">Take Body Home (Temporary)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it is:</strong> Bring your cat's body home for a day or two to say goodbye before cremation/burial.
+                    </div>
+                    <div class="card-desc" style="margin-top: 8px;">
+                        <strong>Storage:</strong> Keep cool (refrigerator, cool room, or ice packs). Don't wait more than 24-48 hours before final disposition.
+                    </div>
+                </div>
+                
+                <p style="margin-top: 16px;"><strong>There's no "right" choice.</strong> Do what feels meaningful to you.</p>
+                
+            </div>
+        </div>
+        
+        <!-- Grief & Healing -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💙</span>
+                <h2 class="section-title">Grief, Guilt, and Healing</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Your Grief Is Valid</h3>
+                <p>People who haven't loved a pet may not understand. But <strong>your grief is real and legitimate.</strong> You didn't just lose "a pet" — you lost a family member, a companion, a source of daily comfort and joy.</p>
+                
+                <div class="key-points">
+                    <h4>💔 GRIEF LOOKS LIKE</h4>
+                    <ul>
+                        <li><strong>Crying unexpectedly</strong> — triggers everywhere (their food bowl, favorite spot, time of day you'd play)</li>
+                        <li><strong>Feeling their presence</strong> — hearing phantom meows, seeing them out of the corner of your eye</li>
+                        <li><strong>Physical symptoms</strong> — exhaustion, loss of appetite, trouble sleeping, chest tightness</li>
+                        <li><strong>Guilt</strong> — "Did I wait too long? Too soon? Did I do enough? Did they know I loved them?"</li>
+                        <li><strong>Relief</strong> — then guilt about feeling relief (normal! You're relieved their suffering ended)</li>
+                        <li><strong>Numbness</strong> — some days you feel nothing, which is also part of grief</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">The Guilt</h3>
+                <p>Almost everyone feels guilt. "What if I waited too long and they suffered?" "What if I gave up too soon and they could have recovered?" Here's the truth:</p>
+                
+                <div style="background: #F5F0FA; padding: 20px; border-radius: 12px; border: 2px solid var(--primary-light); margin: 16px 0;">
+                    <p style="margin: 0; font-size: 16px; color: var(--gray-800);"><strong>You made the decision with love, with the information you had, in consultation with your vet.</strong> You did your best in an impossible situation. Second-guessing doesn't change that you acted out of compassion.</p>
+                    <p style="margin-top: 12px; margin-bottom: 0; font-size: 16px; color: var(--gray-800);">They knew you loved them. They felt safe with you. That's what mattered in their final moments.</p>
+                </div>
+                
+                <h3 style="margin-top: 32px;">Healing Doesn't Mean Forgetting</h3>
+                <p>You don't "get over" losing them. You learn to carry the loss. It becomes part of you. Eventually, the sharp pain becomes a dull ache. Then, mostly, bittersweet memories.</p>
+                
+                <div class="key-points">
+                    <h4>💙 THINGS THAT MAY HELP</h4>
+                    <ul>
+                        <li><strong>Keep their collar, favorite toy</strong> — tangible reminders</li>
+                        <li><strong>Create a memorial</strong> — photo album, plant a tree, donate to shelter in their name</li>
+                        <li><strong>Talk about them</strong> — say their name, share stories, keep their memory alive</li>
+                        <li><strong>Don't rush to "replace" them</strong> — grieve first. When you're ready, you'll know.</li>
+                        <li><strong>Support groups</strong> — Pet loss hotlines, online forums (you're not alone)</li>
+                        <li><strong>Give yourself time</strong> — there's no timeline for grief</li>
+                        <li><strong>Therapy</strong> — if grief is overwhelming, a therapist can help</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 32px;">When to Get Help</h3>
+                <p>Grief is normal. But if weeks/months pass and you're:</p>
+                <ul>
+                    <li>Unable to function (work, relationships, self-care)</li>
+                    <li>Having thoughts of self-harm</li>
+                    <li>Substance abuse to cope</li>
+                    <li>Isolating completely</li>
+                </ul>
+                <p><strong>Please reach out for professional support.</strong> Your mental health matters.</p>
+                
+                <div style="background: #DBEAFE; padding: 16px; border-radius: 12px; border: 2px solid #93C5FD; margin-top: 16px;">
+                    <h4 style="margin-top: 0; color: #1E40AF;">📞 Pet Loss Support Resources</h4>
+                    <ul style="color: #1E3A8A; margin-bottom: 0;">
+                        <li><strong>ASPCA Pet Loss Hotline:</strong> 877-474-3310</li>
+                        <li><strong>Lap of Love (online support groups):</strong> lapoflove.com/grief-support</li>
+                        <li><strong>Cornell Pet Loss Support:</strong> vet.cornell.edu/pet-loss-support</li>
+                        <li><strong>Crisis Text Line:</strong> Text HOME to 741741 (for your own mental health)</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- For Other Pets -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐾</span>
+                <h2 class="section-title">Helping Other Pets Grieve</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>If you have other cats or pets, they will notice the absence. Animals grieve too.</p>
+                
+                <h3>Signs Your Cat Is Grieving</h3>
+                <ul>
+                    <li>Searching for the deceased cat (meowing, looking in their spots)</li>
+                    <li>Changes in appetite, sleep patterns</li>
+                    <li>Increased clinginess OR withdrawal</li>
+                    <li>Litter box issues (stress-related)</li>
+                    <li>Decreased activity, lethargy</li>
+                </ul>
+                
+                <h3>How to Help</h3>
+                <ul>
+                    <li><strong>Maintain routine</strong> — consistency provides security</li>
+                    <li><strong>Extra attention</strong> — play, cuddles, reassurance</li>
+                    <li><strong>Let them see the body (optional)</strong> — some vets recommend this for closure (they understand death)</li>
+                    <li><strong>Feliway diffuser</strong> — calming pheromones for stress</li>
+                    <li><strong>Give them time</strong> — most pets adjust within weeks to months</li>
+                </ul>
+                
+                <p>If symptoms persist >2 weeks or worsen, consult your vet (grief can suppress immune system).</p>
+                
+            </div>
+        </div>
+        
+        <!-- Final Words -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💜</span>
+                <h2 class="section-title">Final Thoughts</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div style="background: linear-gradient(135deg, #F5F0FA 0%, #E8DAFB 100%); padding: 32px; border-radius: 12px; border: 2px solid var(--primary-light); margin: 24px 0;">
+                    <p style="font-size: 17px; line-height: 1.9; color: var(--gray-900); margin-bottom: 20px;">
+                        You gave them a good life. You loved them. You're now giving them the final gift — freedom from suffering.
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.9; color: var(--gray-900); margin-bottom: 20px;">
+                        The decision to euthanize is made out of love, not giving up. It's the hardest act of love there is.
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.9; color: var(--gray-900); margin-bottom: 20px;">
+                        Grief is the price we pay for love. And they were worth it.
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.9; color: var(--gray-900); margin: 0;">
+                        <strong>You did good. They knew they were loved. That is enough.</strong>
+                    </p>
+                </div>
+                
+                <p style="margin-top: 32px; text-align: center; font-style: italic; color: var(--gray-600);">
+                    "How lucky I am to have something that makes saying goodbye so hard." — Winnie the Pooh
+                </p>
+                
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Resources</h3>
+        <ul>
+            <li>Villalobos, Dr. Alice. "Quality of Life Scale for Pets." <em>Pawspice</em>, 2011.</li>
+            <li>American Animal Hospital Association (AAHA). "End-of-Life Care Guidelines." 2016.</li>
+            <li>Cornell University College of Veterinary Medicine. "Pet Loss Support." <em>vet.cornell.edu</em>, 2024.</li>
+            <li>Lap of Love Veterinary Hospice. "Pet Grief Resources." <em>lapoflove.com</em>, 2024.</li>
+            <li>ASPCA. "Coping with the Loss of a Pet." <em>aspca.org</em>, 2024.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💜 This helped me through a difficult time</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ I have additional questions</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🕊️ I'm still struggling with grief</button>
+        </div>
+        <textarea rows="3" placeholder="Share your thoughts (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='💜 Thank you for sharing';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_endoflife') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_endoflife');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_endoflife', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_endoflife') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('End-of-Life Care Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful during a difficult time: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litter Box Best Practices - Catalyst Cat Care</title>
+    <style>
+        :root {
+            --primary: #C0A0E5; --primary-light: #D4BAF0; --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA; --primary-darker: #8B5FC7;
+            --white: #FFFFFF; --gray-50: #F9FAFB; --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB; --gray-300: #D1D5DB; --gray-400: #9CA3AF;
+            --gray-500: #6B7280; --gray-600: #4B5563; --gray-700: #374151;
+            --gray-800: #1F2937; --gray-900: #111827;
+            --success: #10B981; --warning: #F59E0B; --error: #EF4444;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #E8DAFB; color: var(--gray-900); line-height:1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width:800px; margin:0 auto; padding:24px 16px 100px; }
+        
+        .back-nav { text-align:center; margin-bottom:20px; padding-top:20px; }
+        .back-link {
+            display:inline-block; padding:10px 20px; background:white; color:#8B5FC7;
+            text-decoration:none; border-radius:999px; font-weight:600; font-size:14px;
+            border:2px solid #D4BAF0; transition:all 0.2s;
+        }
+        .back-link:hover { background:#F5F0FA; }
+        
+        .carer-header { text-align:center; margin-bottom:32px; }
+        .carer-icon { font-size:64px; margin-bottom:16px; }
+        .carer-title { font-size:32px; font-weight:700; color:var(--primary-darker); margin-bottom:8px; }
+        .carer-subtitle { font-size:16px; color:var(--gray-600); font-weight:400; }
+        
+        .content-card {
+            background:white; border-radius:16px; padding:32px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1); border:2px solid var(--primary-light);
+            margin-bottom:16px;
+        }
+        
+        /* Progress Bar */
+        .checklist-progress {
+            background:var(--primary-bg); border:2px solid var(--primary-light);
+            border-radius:12px; padding:16px; margin-bottom:24px;
+        }
+        .progress-bar-container { width:100%; height:12px; background:var(--gray-200); border-radius:999px; overflow:hidden; margin-bottom:8px; }
+        .progress-bar-fill { height:100%; background:var(--primary-darker); border-radius:999px; transition:width 0.3s; width:0%; }
+        .progress-text { font-size:14px; font-weight:600; color:var(--gray-900); text-align:center; }
+        .completion-badge { display:none; text-align:center; margin-top:12px; padding:12px; background:var(--success); color:white; border-radius:8px; font-weight:700; }
+        .completion-badge.show { display:block; }
+        
+        /* Section */
+        .section { margin-bottom:32px; }
+        .section:last-child { margin-bottom:0; }
+        .section-header {
+            display:flex; align-items:center; gap:12px; margin-bottom:16px;
+            cursor:pointer; padding:12px; background:var(--gray-50);
+            border-radius:10px; border:2px solid var(--gray-200); transition:all 0.2s;
+        }
+        .section-header:hover { background:var(--primary-bg); border-color:var(--primary-light); }
+        .section-icon { font-size:28px; }
+        .section-title { font-size:20px; font-weight:700; color:var(--gray-900); flex:1; }
+        .expand-icon { font-size:18px; color:var(--gray-500); transition:transform 0.3s; }
+        .section-header.expanded .expand-icon { transform:rotate(180deg); }
+        .section-content { display:none; padding-top:16px; }
+        .section-content.expanded { display:block; animation:fadeIn 0.3s; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        
+        p { font-size:15px; color:var(--gray-700); line-height:1.7; margin-bottom:12px; }
+        strong { color:var(--gray-900); font-weight:600; }
+        
+        /* Checklist Items */
+        .checklist-category { margin-bottom:24px; }
+        .category-title { font-size:18px; font-weight:700; color:var(--gray-900); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+        .checklist-item {
+            display:flex; align-items:flex-start; gap:12px; padding:12px;
+            background:var(--gray-50); border:2px solid var(--gray-200);
+            border-radius:10px; margin-bottom:8px; cursor:pointer; transition:all 0.2s;
+        }
+        .checklist-item:hover { background:var(--primary-bg); border-color:var(--primary-light); }
+        .checklist-item.checked { background:#ECFDF5; border-color:var(--success); }
+        .checklist-checkbox {
+            width:20px; height:20px; border:2px solid var(--gray-400);
+            border-radius:4px; flex-shrink:0; margin-top:2px;
+            display:flex; align-items:center; justify-content:center;
+            transition:all 0.2s;
+        }
+        .checklist-item.checked .checklist-checkbox { background:var(--success); border-color:var(--success); }
+        .checklist-checkbox::after { content:'✓'; color:white; font-weight:700; font-size:14px; opacity:0; }
+        .checklist-item.checked .checklist-checkbox::after { opacity:1; }
+        .item-content { flex:1; }
+        .item-text { font-size:15px; color:var(--gray-900); font-weight:500; margin-bottom:4px; }
+        .item-why { font-size:13px; color:var(--gray-600); font-weight:400; }
+        
+        /* Key Points */
+        .key-points {
+            background:var(--primary-bg); border:2px solid var(--primary-light);
+            border-radius:12px; padding:16px; margin:16px 0;
+        }
+        .key-points h4 { font-size:14px; font-weight:700; color:var(--primary-darker);
+            text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; }
+        .key-points ul { padding-left:20px; }
+        .key-points li { font-size:14px; color:var(--gray-700); margin-bottom:6px; }
+        
+        /* Warning Box */
+        .warning-box {
+            background:#FEF9C3; border:2px solid #FDE68A;
+            border-radius:12px; padding:16px; margin:16px 0;
+        }
+        .warning-box h4 { font-size:15px; font-weight:700; color:#92400E; margin-bottom:8px; }
+        .warning-box p { font-size:14px; color:#92400E; margin-bottom:0; }
+        
+        /* Formula Card */
+        .formula-card {
+            background:var(--gray-50); border:2px solid var(--primary);
+            border-radius:12px; padding:20px; margin:16px 0; text-align:center;
+        }
+        .formula-title { font-size:14px; font-weight:700; color:var(--primary-darker); text-transform:uppercase; margin-bottom:8px; }
+        .formula { font-size:24px; font-weight:700; color:var(--gray-900); margin-bottom:8px; }
+        .formula-example { font-size:14px; color:var(--gray-600); }
+        
+        /* Sources */
+        .sources {
+            background:var(--gray-100); border-radius:12px; padding:20px;
+            margin-top:32px; border:2px solid var(--gray-200);
+        }
+        .sources h3 { font-size:16px; font-weight:700; color:var(--gray-900); margin-bottom:12px; }
+        .sources ul { padding-left:20px; }
+        .sources li { font-size:13px; color:var(--gray-600); margin-bottom:6px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🚽</div>
+        <h1 class="carer-title">Litter Box Best Practices</h1>
+        <p class="carer-subtitle">The complete guide to litter box setup, placement, and maintenance</p>
+    </div>
+    
+    <!-- Progress Tracker -->
+    <div class="checklist-progress">
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">0 of 15 items completed</div>
+        <div class="completion-badge" id="completionBadge">🎉 Perfect! Your litter box setup is complete!</div>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Section 1: The n+1 Rule -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📊</span>
+                <h2 class="section-title">The n+1 Rule (Most Important)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>The single most important rule in litter box management: <strong>Number of cats + 1 = minimum number of litter boxes.</strong></p>
+                
+                <div class="formula-card">
+                    <div class="formula-title">The n+1 Formula</div>
+                    <div class="formula">n + 1 = Minimum Boxes</div>
+                    <div class="formula-example">1 cat = 2 boxes  |  2 cats = 3 boxes  |  3 cats = 4 boxes</div>
+                </div>
+                
+                <p><strong>Why this matters:</strong> Cats are fastidious and prefer clean toileting areas. A cat may refuse to use a box another cat has just used, or may avoid a box that's been used for defecation when they only need to urinate. Multiple boxes prevent "holding it" — which leads to UTIs, crystals, and inappropriate elimination.</p>
+                
+                <div class="key-points">
+                    <h4>🎯 Additional Multi-Level Rules</h4>
+                    <ul>
+                        <li>Multi-story homes: <strong>At least one box per floor</strong></li>
+                        <li>Large homes (2000+ sq ft): Place boxes in multiple zones, not all in one room</li>
+                        <li>Senior or mobility-impaired cats: Box on every level they access</li>
+                        <li>Kittens learning: Extra box in area where they spend most time</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Dr. Tony Buffington (Ohio State Indoor Cat Initiative), Pam Johnson-Bennett (Think Like a Cat)</em></p>
+            </div>
+        </div>
+        
+        <!-- Section 2: Size Matters -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📏</span>
+                <h2 class="section-title">Size: Bigger Is Always Better</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Most commercially sold litter boxes are <strong>too small</strong>. Cats need room to turn around, dig, and cover waste comfortably.</p>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Minimum Size Rule</div>
+                    <div class="formula">1.5 × Cat's Length</div>
+                    <div class="formula-example">Average cat (18" long) = 27" minimum box length</div>
+                </div>
+                
+                <div class="key-points">
+                    <h4>✅ Size Recommendations</h4>
+                    <ul>
+                        <li><strong>Standard adult cat:</strong> 20" × 15" minimum</li>
+                        <li><strong>Large breeds (Maine Coon, Ragdoll):</strong> 24" × 18" or larger</li>
+                        <li><strong>Best budget option:</strong> Large under-bed storage bins (cut an entrance) — bigger and cheaper than pet store boxes</li>
+                        <li><strong>Senior/arthritic cats:</strong> Prioritize low sides (4-5") over small footprint</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚫 Avoid Tiny "Cute" Boxes</h4>
+                    <p>Covered boxes marketed for "discretion" are often cramped. A cat crammed into a small space while eliminating feels trapped and vulnerable — this causes avoidance.</p>
+                </div>
+                
+                <p><em>Source: Jackson Galaxy (Total Cat Mojo), Dr. Bruce Fogle (Complete Cat Care Manual)</em></p>
+            </div>
+        </div>
+        
+        <!-- Section 3: Covered vs Uncovered -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏠</span>
+                <h2 class="section-title">Covered vs Uncovered Boxes</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p><strong>Most cats strongly prefer uncovered boxes.</strong> Covers are designed for human convenience (hiding sight/smell), not feline comfort.</p>
+                
+                <div class="key-points">
+                    <h4>❌ Why Cats Dislike Covered Boxes</h4>
+                    <ul>
+                        <li><strong>Odor trap:</strong> Ammonia concentrates inside, overwhelming a cat's sensitive nose</li>
+                        <li><strong>Claustrophobic:</strong> Cats feel vulnerable when unable to see surroundings while eliminating</li>
+                        <li><strong>Ambush risk:</strong> In multi-cat homes, a covered box is a trap — cats won't use them if they fear being cornered</li>
+                        <li><strong>Small size:</strong> Covered boxes are typically smaller than uncovered ones</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Exception:</strong> A small percentage of cats prefer privacy (often cats raised with covered boxes from kittenhood). Offer both types and let the cat choose.</p>
+                
+                <div class="warning-box">
+                    <h4>💡 If You Must Use a Cover</h4>
+                    <p><strong>Remove the flap door.</strong> The swinging door is the part cats hate most — it touches them while they're in a vulnerable position. A cover without a door is tolerable for some cats.</p>
+                </div>
+                
+                <p><em>Source: Pam Johnson-Bennett (Cat vs. Cat), AVCVB (Decoding Your Cat)</em></p>
+            </div>
+        </div>
+        
+        <!-- Section 4: Location -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📍</span>
+                <h2 class="section-title">Location: Where to Place Boxes</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Box placement is as important as the box itself. Cats need <strong>quiet, accessible, and safe</strong> locations.</p>
+                
+                <div class="key-points">
+                    <h4>✅ Good Locations</h4>
+                    <ul>
+                        <li><strong>Low-traffic areas:</strong> Spare bathroom, laundry room, quiet corner</li>
+                        <li><strong>Multiple locations:</strong> Don't put all boxes in one room — distribute throughout home</li>
+                        <li><strong>Easily accessible:</strong> Cat can reach without navigating obstacles or closed doors</li>
+                        <li><strong>Escape routes:</strong> Box positioned so cat can see exits (not boxed into a corner)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>❌ Bad Locations</h4>
+                    <ul>
+                        <li><strong>Near food/water:</strong> Cats instinctively avoid eliminating near eating areas</li>
+                        <li><strong>High-traffic hallways:</strong> Constant foot traffic = stressful</li>
+                        <li><strong>Basement (only location):</strong> Elderly/arthritic cats may not make it down stairs in time</li>
+                        <li><strong>Next to loud appliances:</strong> Washer/dryer, furnace — sudden noises scare cats mid-use</li>
+                        <li><strong>Enclosed closets:</strong> Feels like a trap, poor ventilation</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Dr. Tony Buffington (Indoor Cat Initiative), Pam Johnson-Bennett (Starting from Scratch)</em></p>
+            </div>
+        </div>
+        
+        <!-- Section 5: Litter Type -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🏖️</span>
+                <h2 class="section-title">Litter Type: What Cats Actually Prefer</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>In preference studies, <strong>most cats prefer unscented, fine-grained clumping litter</strong> — it mimics the sand/soil they would use in nature.</p>
+                
+                <div class="key-points">
+                    <h4>🏆 Most Preferred by Cats</h4>
+                    <ul>
+                        <li><strong>Unscented clumping clay:</strong> Fine texture, easy to dig, odor control from clumping</li>
+                        <li><strong>Depth: 2-3 inches</strong> — enough to dig and cover, not so deep it's hard to navigate</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>🤔 Alternative Litters (Cat-Dependent)</h4>
+                    <ul>
+                        <li><strong>Non-clumping clay:</strong> Some cats prefer it; cheaper; must scoop solids daily and change all litter weekly</li>
+                        <li><strong>Crystal/silica:</strong> Low dust, good odor control; some cats dislike the texture</li>
+                        <li><strong>Natural (corn, wheat, pine pellets):</strong> Eco-friendly; texture varies — some cats refuse pellets</li>
+                        <li><strong>Paper-based (Yesterday's News):</strong> Best for declawed cats or post-surgery (soft on paws)</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚫 Avoid Scented Litters</h4>
+                    <p>What smells "fresh" to humans is overwhelming to a cat's nose. Scented litters often <em>cause</em> litter box avoidance. If odor is a problem, the solution is <strong>scooping more frequently</strong>, not adding fragrance.</p>
+                </div>
+                
+                <p><strong>Preference Test:</strong> Offer 2-3 boxes with different litters side-by-side for a week. The cat will vote by usage.</p>
+                
+                <p><em>Source: Dr. Tony Buffington, Pam Johnson-Bennett (Think Like a Cat)</em></p>
+            </div>
+        </div>
+        
+        <!-- Section 6: Cleaning -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🧹</span>
+                <h2 class="section-title">Cleaning Schedule (Critical)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats have a sense of smell 14 times stronger than humans. A box that seems "fine" to you may be unbearable to a cat.</p>
+                
+                <div class="key-points">
+                    <h4>📅 Required Cleaning Schedule</h4>
+                    <ul>
+                        <li><strong>Daily (minimum once, ideally twice):</strong> Scoop all clumps and solids</li>
+                        <li><strong>Weekly:</strong> Dump all litter, scrub box with mild soap and water, refill with fresh litter</li>
+                        <li><strong>Monthly:</strong> Deep clean — check for scratches in plastic (bacteria harbors there), replace box if heavily scratched</li>
+                        <li><strong>Annual:</strong> Replace plastic boxes entirely (plastic degrades, absorbs odor)</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>🚫 Never Use Harsh Chemicals</h4>
+                    <p>Bleach, ammonia-based cleaners, and strong fragrances will <em>repel</em> cats. Use: mild dish soap + water, or enzymatic pet-safe cleaner. Rinse thoroughly.</p>
+                </div>
+                
+                <p><strong>Multi-cat homes:</strong> Scoop twice daily minimum. Some cats refuse boxes used by others even hours after use.</p>
+                
+                <p><em>Source: Jackson Galaxy (Total Cat Mojo), AVCVB (Decoding Your Cat)</em></p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Interactive Checklist -->
+    <div class="content-card">
+        <h2 style="font-size:24px; font-weight:700; color:var(--primary-darker); margin-bottom:20px; text-align:center;">
+            ✅ Interactive Litter Box Setup Checklist
+        </h2>
+        
+        <div class="checklist-category">
+            <div class="category-title">📊 Number & Distribution</div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Have n+1 boxes (number of cats + 1)</div>
+                    <div class="item-why">Prevents territorial conflicts and ensures clean options</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Boxes distributed in different locations (not all in one room)</div>
+                    <div class="item-why">Multi-cat homes: prevents one cat from guarding all boxes</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">At least one box per floor in multi-level homes</div>
+                    <div class="item-why">Elderly cats may not make it to another floor in time</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="checklist-category">
+            <div class="category-title">📏 Size & Type</div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Boxes are 1.5× cat's length (20"+ for average cats)</div>
+                    <div class="item-why">Small boxes feel cramped and cause avoidance</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Uncovered boxes (or cover without door flap)</div>
+                    <div class="item-why">Most cats prefer open boxes; covers trap odor</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Low sides (4-5") for senior or arthritic cats</div>
+                    <div class="item-why">High walls hurt to climb — causes avoidance in painful cats</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="checklist-category">
+            <div class="category-title">📍 Location</div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Boxes NOT near food or water bowls</div>
+                    <div class="item-why">Cats instinctively avoid eliminating near food</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Quiet, low-traffic locations</div>
+                    <div class="item-why">Cats need privacy and safety while vulnerable</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Boxes positioned with escape routes visible</div>
+                    <div class="item-why">Cats won't use boxes where they feel trapped</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="checklist-category">
+            <div class="category-title">🏖️ Litter</div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Unscented litter (fine-grained clumping preferred)</div>
+                    <div class="item-why">Scented litters overwhelm cats; most prefer sand-like texture</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Litter depth: 2-3 inches</div>
+                    <div class="item-why">Enough to dig and cover; not so deep it's difficult to navigate</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="checklist-category">
+            <div class="category-title">🧹 Maintenance</div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Scoop at least once daily (twice for multi-cat homes)</div>
+                    <div class="item-why">Dirty boxes are the #1 cause of litter box avoidance</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Full litter change & box scrub weekly</div>
+                    <div class="item-why">Prevents odor buildup and bacterial growth</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Use mild soap only (no bleach, ammonia, or strong fragrances)</div>
+                    <div class="item-why">Harsh chemicals repel cats from the box</div>
+                </div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checklist-checkbox"></div>
+                <div class="item-content">
+                    <div class="item-text">Replace plastic boxes annually</div>
+                    <div class="item-why">Scratched plastic harbors bacteria and absorbs odor</div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Sources -->
+    <div class="sources">
+        <h3>📚 Sources</h3>
+        <ul>
+            <li>Buffington, Dr. Tony. Ohio State Indoor Cat Initiative. <em>Litter Box Management Guidelines</em>, 2023.</li>
+            <li>Johnson-Bennett, Pam. <em>Think Like a Cat</em>. Penguin Books, 2011.</li>
+            <li>Johnson-Bennett, Pam. <em>Starting from Scratch</em>. Penguin Books, 2007.</li>
+            <li>Galaxy, Jackson. <em>Total Cat Mojo</em>. TarcherPerigee, 2017.</li>
+            <li>Fogle, Dr. Bruce. <em>The Complete Cat Care Manual</em>. DK Publishing, 2006.</li>
+            <li>American College of Veterinary Behaviorists. <em>Decoding Your Cat</em>. Houghton Mifflin Harcourt, 2020.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Feedback Button (inline styles matching solvers) -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This solution worked for me!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 This solution didn't work</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+<script>
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+});
+
+// Checklist functionality
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+    saveProgress();
+}
+
+function updateProgress() {
+    const total = document.querySelectorAll('.checklist-item').length;
+    const checked = document.querySelectorAll('.checklist-item.checked').length;
+    const percent = Math.round((checked / total) * 100);
+    
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('progressText').textContent = checked + ' of ' + total + ' items completed';
+    
+    if (checked === total) {
+        document.getElementById('completionBadge').classList.add('show');
+    } else {
+        document.getElementById('completionBadge').classList.remove('show');
+    }
+}
+
+function saveProgress() {
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const state = Array.from(checkboxes).map(cb => cb.classList.contains('checked'));
+    localStorage.setItem('litterBoxChecklist', JSON.stringify(state));
+}
+
+function loadProgress() {
+    const saved = localStorage.getItem('litterBoxChecklist');
+    if (saved) {
+        const state = JSON.parse(saved);
+        const checkboxes = document.querySelectorAll('.checklist-item');
+        state.forEach((isChecked, i) => {
+            if (isChecked && checkboxes[i]) {
+                checkboxes[i].classList.add('checked');
+            }
+        });
+        updateProgress();
+    }
+}
+
+loadProgress();
+</script>
+</body>
+</html>

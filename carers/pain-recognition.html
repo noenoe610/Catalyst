@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Recognition in Cats - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../carer-menu.html" class="back-link">← Back to All Carers</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">😿</div>
+        <h1 class="carer-title">Recognizing Pain in Cats</h1>
+        <p class="carer-subtitle">Learn to spot subtle signs of pain and know when to seek veterinary care</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Why Cats Hide Pain -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🎭</span>
+                <h2 class="section-title">Why Cats Are Masters at Hiding Pain</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats evolved as both predators and prey. In the wild, showing weakness attracts larger predators and signals vulnerability to competitors. This survival instinct means cats hide pain incredibly well — often until it's severe.</p>
+                
+                <div class="key-points">
+                    <h4>🧠 The Survival Instinct</h4>
+                    <ul>
+                        <li><strong>Wild ancestors</strong> couldn't show injury without becoming targets</li>
+                        <li><strong>Solitary hunters</strong> didn't have pack support when hurt</li>
+                        <li><strong>Modern cats retain this instinct</strong> — even safe indoor cats hide pain</li>
+                        <li><strong>They can't tell us</strong> what hurts or how much it hurts</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ The Hidden Suffering Problem</h4>
+                    <p>Studies show that <strong>cats in pain often continue normal activities</strong> — eating, grooming, even playing — while suffering silently. By the time obvious symptoms appear (crying, limping, refusing food), pain is usually severe.</p>
+                    <p><strong>This is why recognizing subtle early signs is critical.</strong></p>
+                </div>
+                
+                <p><em>Source: International Society of Feline Medicine (ISFM), Journal of Feline Medicine and Surgery</em></p>
+            </div>
+        </div>
+        
+        <!-- Interactive Pain Assessment -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📋</span>
+                <h2 class="section-title">Interactive Pain Assessment Tool</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Answer these questions based on your cat's recent behavior. Each "yes" increases the likelihood of pain.</p>
+                
+                <div style="background: var(--primary-bg); padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                    <h4 style="margin-top: 0;">🔍 Behavioral Changes (Past 2 Weeks)</h4>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Hiding more than usual</strong> — Under bed, in closets, avoiding family</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Decreased activity</strong> — Less playful, reluctant to jump, sleeping more</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Reduced grooming</strong> — Unkempt fur, greasy coat, matting</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Excessive grooming</strong> — Licking one area repeatedly, bald patches</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Change in appetite</strong> — Eating less, approaching food then walking away, difficulty chewing</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Litter box issues</strong> — Urinating/defecating outside box, straining, avoiding box</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Aggression or irritability</strong> — Hissing, swatting, biting when touched (especially if normally gentle)</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Restlessness</strong> — Can't get comfortable, frequently shifting positions, pacing</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Vocalization changes</strong> — More meowing, yowling (especially at night), or unusual silence</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Avoids being petted</strong> — Especially in areas they used to enjoy (back, belly, head)</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Hunched posture</strong> — Head lowered, back arched, tucked-in abdomen</span>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this); updatePainScore();">
+                        <span class="item-text"><strong>Squinting or half-closed eyes</strong> — "Painful grimace" expression</span>
+                    </div>
+                </div>
+                
+                <!-- Assessment Result -->
+                <div id="painAssessmentResult" style="display: none; padding: 20px; border-radius: 12px; margin-top: 20px;">
+                    <h3 id="resultTitle" style="margin-top: 0;"></h3>
+                    <p id="resultDescription"></p>
+                    <div id="resultActions"></div>
+                </div>
+                
+                <button class="btn-primary" onclick="showPainAssessment()" style="width: 100%; padding: 14px; background: var(--primary); color: white; border: 2px solid var(--primary-dark); border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 16px; font-family: inherit;">
+                    📊 Show Assessment Results
+                </button>
+                
+                <p style="margin-top: 16px; font-size: 14px; color: var(--gray-600); font-style: italic;">
+                    Note: This is a screening tool, not a diagnosis. Only a veterinarian can diagnose and treat pain.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Types of Pain -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🩺</span>
+                <h2 class="section-title">Common Types of Pain in Cats</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Understanding different pain types helps you identify the source and communicate clearly with your vet.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Pain Type</th>
+                            <th>Common Causes</th>
+                            <th>Typical Signs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dental Pain</strong></td>
+                            <td>
+                                • Periodontal disease (gum infection)<br>
+                                • Tooth resorption<br>
+                                • Fractured teeth<br>
+                                • Oral tumors
+                            </td>
+                            <td>
+                                • Drooling, pawing at mouth<br>
+                                • Dropping food, eating on one side<br>
+                                • Bad breath<br>
+                                • Decreased appetite<br>
+                                • Chattering teeth
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Arthritis/Joint Pain</strong></td>
+                            <td>
+                                • Osteoarthritis (very common in seniors)<br>
+                                • Hip dysplasia<br>
+                                • Previous injuries<br>
+                                • Obesity (extra stress on joints)
+                            </td>
+                            <td>
+                                • Difficulty jumping (onto furniture, into litter box)<br>
+                                • Stiffness after sleeping<br>
+                                • Reluctance to use stairs<br>
+                                • Decreased grooming (can't reach)<br>
+                                • Litter box accidents (hurts to climb in)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abdominal Pain</strong></td>
+                            <td>
+                                • Constipation<br>
+                                • Urinary blockage (EMERGENCY)<br>
+                                • Inflammatory bowel disease (IBD)<br>
+                                • Pancreatitis<br>
+                                • Intestinal blockage
+                            </td>
+                            <td>
+                                • Hunched posture, tense abdomen<br>
+                                • Straining to urinate/defecate<br>
+                                • Vomiting<br>
+                                • Won't let you touch belly<br>
+                                • Crying when picked up
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ear Pain</strong></td>
+                            <td>
+                                • Ear infections<br>
+                                • Ear mites<br>
+                                • Polyps or tumors<br>
+                                • Foreign objects
+                            </td>
+                            <td>
+                                • Head shaking, scratching ears<br>
+                                • Holding head tilted<br>
+                                • Discharge or odor from ear<br>
+                                • Sensitivity to touch around ears<br>
+                                • Balance problems
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Skin/Surface Pain</strong></td>
+                            <td>
+                                • Wounds, abscesses (from bites)<br>
+                                • Burns<br>
+                                • Skin infections<br>
+                                • Sunburn
+                            </td>
+                            <td>
+                                • Licking/biting affected area<br>
+                                • Swelling, redness<br>
+                                • Aggression when area touched<br>
+                                • Visible wound or scab<br>
+                                • Hair loss in one area
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Neuropathic Pain</strong></td>
+                            <td>
+                                • Nerve damage from injury<br>
+                                • Diabetes (neuropathy)<br>
+                                • Cancer pressing on nerves<br>
+                                • Spinal issues
+                            </td>
+                            <td>
+                                • Sudden aggression (pain misfiring)<br>
+                                • Hyperesthesia (extreme sensitivity)<br>
+                                • Muscle twitching, skin rippling<br>
+                                • Weakness or dragging limbs<br>
+                                • Unusual vocalizations
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p><em>Source: AAHA Pain Management Guidelines, ISFM Feline Chronic Pain Management</em></p>
+            </div>
+        </div>
+        
+        <!-- Feline Grimace Scale -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">😿</span>
+                <h2 class="section-title">The Feline Grimace Scale</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Researchers developed the <strong>Feline Grimace Scale (FGS)</strong> to detect pain through facial expressions. You can use these cues at home.</p>
+                
+                <div class="key-points">
+                    <h4>🎭 5 Facial Pain Indicators</h4>
+                    
+                    <div style="margin: 16px 0; padding: 16px; background: var(--gray-50); border-radius: 8px; border-left: 4px solid var(--warning);">
+                        <h4 style="margin-top: 0;">1. Ear Position</h4>
+                        <p><strong>No Pain:</strong> Ears forward and upright, normal position</p>
+                        <p><strong>Pain:</strong> Ears flattened to sides or back ("airplane ears"), rotated outward</p>
+                    </div>
+                    
+                    <div style="margin: 16px 0; padding: 16px; background: var(--gray-50); border-radius: 8px; border-left: 4px solid var(--warning);">
+                        <h4 style="margin-top: 0;">2. Orbital Tightening (Eyes)</h4>
+                        <p><strong>No Pain:</strong> Eyes open normally, relaxed eyelids</p>
+                        <p><strong>Pain:</strong> Squinting, half-closed eyes, tension around eyes, appearing "sleepy" when awake</p>
+                    </div>
+                    
+                    <div style="margin: 16px 0; padding: 16px; background: var(--gray-50); border-radius: 8px; border-left: 4px solid var(--warning);">
+                        <h4 style="margin-top: 0;">3. Muzzle Tension</h4>
+                        <p><strong>No Pain:</strong> Relaxed face, soft features</p>
+                        <p><strong>Pain:</strong> Tight, tense muzzle, clenched jaw, whiskers pulled back or flattened</p>
+                    </div>
+                    
+                    <div style="margin: 16px 0; padding: 16px; background: var(--gray-50); border-radius: 8px; border-left: 4px solid var(--warning);">
+                        <h4 style="margin-top: 0;">4. Whisker Position</h4>
+                        <p><strong>No Pain:</strong> Whiskers relaxed, naturally fanned outward</p>
+                        <p><strong>Pain:</strong> Whiskers pulled back against face or pointed straight forward (tense)</p>
+                    </div>
+                    
+                    <div style="margin: 16px 0; padding: 16px; background: var(--gray-50); border-radius: 8px; border-left: 4px solid var(--warning);">
+                        <h4 style="margin-top: 0;">5. Head Position</h4>
+                        <p><strong>No Pain:</strong> Head held at normal height</p>
+                        <p><strong>Pain:</strong> Head lowered below shoulder line, chin tucked in, hunched posture</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>💡 How to Use the Grimace Scale</h4>
+                    <p><strong>3 or more indicators = likely pain.</strong> Take a photo and show your vet. The grimace scale is especially useful for chronic pain that cats hide well (arthritis, dental disease).</p>
+                </div>
+                
+                <p><em>Source: Evangelista et al., "Facial expressions of pain in cats: the development and validation of a Feline Grimace Scale." Scientific Reports, 2019</em></p>
+            </div>
+        </div>
+        
+        <!-- When to See a Vet -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚨</span>
+                <h2 class="section-title">When to See a Vet</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="key-points" style="background: #FEE2E2; border-left-color: var(--error);">
+                    <h4>🔴 EMERGENCY - Go Immediately</h4>
+                    <ul>
+                        <li><strong>Crying out in pain</strong> — Cats rarely vocalize pain unless it's severe</li>
+                        <li><strong>Unable to walk or stand</strong> — Sudden paralysis, dragging limbs</li>
+                        <li><strong>Straining to urinate with nothing coming out</strong> (MALE CATS) — Urinary blockage is FATAL within 24-48 hours</li>
+                        <li><strong>Labored breathing</strong> with open mouth — Chest/lung pain, heart failure</li>
+                        <li><strong>Severe trauma</strong> — Hit by car, high fall, dog attack</li>
+                        <li><strong>Abdomen is hard and distended</strong> — Possible internal bleeding, organ rupture</li>
+                        <li><strong>Seizures or unconsciousness</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="key-points" style="background: #FEF3C7; border-left-color: var(--warning);">
+                    <h4>🟡 URGENT - Within 24 Hours</h4>
+                    <ul>
+                        <li><strong>Not eating for 24+ hours</strong> (risk of liver disease)</li>
+                        <li><strong>Limping or favoring a leg</strong></li>
+                        <li><strong>Hiding and refusing interaction</strong> for 24+ hours</li>
+                        <li><strong>Straining to defecate</strong> with no results</li>
+                        <li><strong>Sudden aggression</strong> when normally friendly</li>
+                        <li><strong>Excessive grooming</strong> of one area (bald spot, red skin)</li>
+                        <li><strong>Visible swelling, wound, or abscess</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="key-points" style="background: #DBEAFE; border-left-color: #3B82F6;">
+                    <h4>📅 SCHEDULE APPOINTMENT - This Week</h4>
+                    <ul>
+                        <li><strong>3+ pain indicators</strong> from the assessment tool above</li>
+                        <li><strong>Decreased activity</strong> over past 2 weeks</li>
+                        <li><strong>Difficulty jumping</strong> onto furniture (arthritis concern)</li>
+                        <li><strong>Behavioral changes</strong> — more withdrawn, sleeping more, less playful</li>
+                        <li><strong>Subtle grimace scale signs</strong> — squinting, lowered head, ear changes</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ "When in Doubt, Check It Out"</h4>
+                    <p>Cats deteriorate rapidly once pain becomes severe. <strong>It's always better to have a vet say "everything's fine" than to wait too long.</strong> Most vets can do phone triage if you're unsure whether to bring your cat in.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pain Management Options -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💊</span>
+                <h2 class="section-title">Pain Management: What Vets Can Do</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Pain in cats is treatable. Your vet has multiple options depending on the type and severity of pain.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Treatment Type</th>
+                            <th>Used For</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>NSAIDs (Anti-inflammatories)</strong></td>
+                            <td>Arthritis, post-surgery, acute injuries</td>
+                            <td>Meloxicam, Robenacoxib — Vet prescription only! Never give human NSAIDs (Advil, Tylenol = TOXIC)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Opioids</strong></td>
+                            <td>Severe acute pain (post-surgery, trauma)</td>
+                            <td>Buprenorphine, Tramadol — Short-term use, closely monitored</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gabapentin</strong></td>
+                            <td>Nerve pain, chronic pain, anxiety</td>
+                            <td>Also used to calm cats before vet visits</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Joint Supplements</strong></td>
+                            <td>Arthritis (mild-moderate), preventive care</td>
+                            <td>Glucosamine, chondroitin, omega-3 fatty acids — Takes weeks to show effect</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Physical Therapy</strong></td>
+                            <td>Arthritis, mobility issues, post-surgery rehab</td>
+                            <td>Laser therapy, massage, controlled exercise, hydrotherapy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Environmental Modifications</strong></td>
+                            <td>Arthritis, senior cats</td>
+                            <td>Ramps, lower litter boxes, orthopedic beds, heated pads, stairs to furniture</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dental Treatment</strong></td>
+                            <td>Dental disease, tooth resorption</td>
+                            <td>Professional cleaning, extractions — Often provides immediate relief</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Surgery</strong></td>
+                            <td>Blockages, tumors, fractures, bladder stones</td>
+                            <td>Removes source of pain</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <h4>🚫 NEVER Give These to Cats</h4>
+                    <ul>
+                        <li><strong>Ibuprofen (Advil, Motrin)</strong> — Causes kidney failure, stomach ulcers, FATAL</li>
+                        <li><strong>Acetaminophen (Tylenol)</strong> — EXTREMELY TOXIC, destroys red blood cells, liver failure, FATAL</li>
+                        <li><strong>Aspirin</strong> — Toxic in most doses, only use if vet specifically prescribes (rare)</li>
+                        <li><strong>Naproxen (Aleve)</strong> — Toxic to cats</li>
+                        <li><strong>Any human pain medication</strong> unless explicitly prescribed by your vet for your cat</li>
+                    </ul>
+                    <p><strong>Even one pill can kill a cat.</strong> If your cat ingests any human medication, call Pet Poison Helpline (855-764-7661) or emergency vet IMMEDIATELY.</p>
+                </div>
+                
+                <p><em>Source: AAHA Pain Management Guidelines, International Cat Care</em></p>
+            </div>
+        </div>
+        
+        <!-- Quality of Life Assessment -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">💚</span>
+                <h2 class="section-title">Quality of Life Assessment</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>For cats with chronic pain or terminal illness, assessing quality of life helps guide difficult decisions.</p>
+                
+                <div class="key-points">
+                    <h4>💚 The HHHHHMM Scale (Dr. Alice Villalobos)</h4>
+                    <p>Rate each category 0-10 (0 = worst, 10 = best). <strong>Score of 35+ indicates acceptable quality of life.</strong></p>
+                    
+                    <ul>
+                        <li><strong>Hurt (Pain)</strong> — Is pain controlled? Can they breathe comfortably?</li>
+                        <li><strong>Hunger</strong> — Are they eating enough? Do they enjoy food?</li>
+                        <li><strong>Hydration</strong> — Are they drinking? Do they need subcutaneous fluids?</li>
+                        <li><strong>Hygiene</strong> — Can they groom? Are they clean and dry?</li>
+                        <li><strong>Happiness</strong> — Do they respond to affection? Enjoy favorite activities?</li>
+                        <li><strong>Mobility</strong> — Can they get to food, water, litter box without struggle?</li>
+                        <li><strong>More Good Days than Bad</strong> — Overall, are they having more comfortable, content days than painful, miserable days?</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Important:</strong> This scale is a guide, not a rule. Discuss quality of life honestly with your vet. They can provide perspective and help you make the most compassionate decision for your cat.</p>
+                
+                <p><em>For more on end-of-life care, see our dedicated guide: <a href="#" style="color: var(--primary-darker); font-weight: 600;">End-of-Life Care & Quality of Life</a></em></p>
+                
+                <p><em>Source: Dr. Alice Villalobos, Pawspice and Animal Oncology Consultation Service</em></p>
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Cats hide pain</strong> — it's a survival instinct. Subtle changes matter.</li>
+                        <li><strong>Behavioral changes are pain signals</strong> — hiding, decreased activity, aggression, litter box issues</li>
+                        <li><strong>Feline Grimace Scale</strong> — Watch for squinting, flattened ears, lowered head, tense muzzle, pulled-back whiskers</li>
+                        <li><strong>3+ pain indicators = vet visit</strong> — Don't wait for obvious symptoms</li>
+                        <li><strong>Continuing to eat ≠ no pain</strong> — Cats eat through severe pain</li>
+                        <li><strong>Never give human pain meds</strong> — Tylenol, Advil, Aleve are TOXIC and FATAL to cats</li>
+                        <li><strong>Pain is treatable</strong> — Vets have many options (NSAIDs, gabapentin, physical therapy, environmental changes)</li>
+                        <li><strong>Dental disease is painful</strong> — 70% of cats over 3 have it. Regular dental care prevents suffering.</li>
+                        <li><strong>Arthritis is common in seniors</strong> — Watch for difficulty jumping, decreased grooming, stiffness</li>
+                        <li><strong>Trust your instincts</strong> — You know your cat best. If something feels off, check with your vet.</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border-left: 4px solid #C0A0E5;">
+                    <strong>💡 Remember:</strong> Pain-free cats are happier, more active, and live longer. Recognizing and treating pain is one of the most important things you can do for your cat's wellbeing.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>International Society of Feline Medicine (ISFM). "Feline Chronic Pain Management." <em>Journal of Feline Medicine and Surgery</em>, 2020.</li>
+            <li>American Animal Hospital Association (AAHA). "AAHA Pain Management Guidelines for Dogs and Cats." 2015.</li>
+            <li>Evangelista, M.C., et al. "Facial expressions of pain in cats: the development and validation of a Feline Grimace Scale." <em>Scientific Reports</em>, 2019; 9: 19128.</li>
+            <li>International Cat Care. "Recognising Pain in Cats." <em>icatcare.org</em>, 2023.</li>
+            <li>Villalobos, A. "Quality of Life Scale Helps Make Final Call." <em>Veterinary Practice News</em>, 2011.</li>
+            <li>Taylor, S. & Robertson, S. "Pain Management in Cats - Past, Present and Future." <em>Journal of Feline Medicine and Surgery</em>, 2015; 17: 887-897.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 I didn't understand something</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+}
+
+// Pain Assessment Score
+function updatePainScore() {
+    // Score is updated but not shown until user clicks button
+}
+
+function showPainAssessment() {
+    const checkedItems = document.querySelectorAll('.checklist-item.checked').length;
+    const resultDiv = document.getElementById('painAssessmentResult');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultDescription = document.getElementById('resultDescription');
+    const resultActions = document.getElementById('resultActions');
+    
+    resultDiv.style.display = 'block';
+    
+    if (checkedItems === 0) {
+        resultDiv.style.background = '#D1FAE5';
+        resultDiv.style.borderLeft = '4px solid var(--success)';
+        resultTitle.textContent = '✅ Low Likelihood of Pain';
+        resultDescription.textContent = 'Your cat is not showing obvious pain indicators. Continue monitoring for changes in behavior. Schedule annual vet wellness exams to catch problems early.';
+        resultActions.innerHTML = '<p style="margin-top: 12px;"><strong>What to do:</strong> Keep observing your cat daily. Bookmark this page for future reference.</p>';
+    } else if (checkedItems >= 1 && checkedItems <= 2) {
+        resultDiv.style.background = '#FEF3C7';
+        resultDiv.style.borderLeft = '4px solid var(--warning)';
+        resultTitle.textContent = '🟡 Possible Pain - Monitor Closely';
+        resultDescription.textContent = 'Your cat is showing ' + checkedItems + ' pain indicator(s). This could be early pain or stress. Monitor for 24-48 hours and note if symptoms worsen or new signs appear.';
+        resultActions.innerHTML = '<p style="margin-top: 12px;"><strong>What to do:</strong></p><ul style="margin-left: 20px;"><li>Watch for additional symptoms over next 2 days</li><li>Note which specific behaviors you checked</li><li>If symptoms persist or worsen, schedule vet appointment</li><li>Call vet if any emergency signs develop</li></ul>';
+    } else if (checkedItems >= 3 && checkedItems <= 5) {
+        resultDiv.style.background = '#FED7AA';
+        resultDiv.style.borderLeft = '4px solid var(--warning)';
+        resultTitle.textContent = '🟠 Moderate Concern - Schedule Vet Visit';
+        resultDescription.textContent = 'Your cat is showing ' + checkedItems + ' pain indicators. This suggests your cat is likely experiencing pain or discomfort. A veterinary examination is recommended this week.';
+        resultActions.innerHTML = '<p style="margin-top: 12px;"><strong>What to do:</strong></p><ul style="margin-left: 20px;"><li><strong>Schedule a vet appointment within 3-5 days</strong></li><li>Take photos/videos of concerning behaviors</li><li>Write down all symptoms with dates</li><li>Note any recent changes (diet, litter, environment)</li><li>If symptoms worsen or cat stops eating, call vet immediately</li></ul>';
+    } else {
+        resultDiv.style.background = '#FEE2E2';
+        resultDiv.style.borderLeft = '4px solid var(--error)';
+        resultTitle.textContent = '🔴 High Likelihood of Pain - Urgent Vet Care Needed';
+        resultDescription.textContent = 'Your cat is showing ' + checkedItems + ' pain indicators. This suggests significant pain that requires prompt veterinary attention.';
+        resultActions.innerHTML = '<p style="margin-top: 12px;"><strong>What to do NOW:</strong></p><ul style="margin-left: 20px;"><li><strong>Call your vet today for urgent appointment (within 24 hours)</strong></li><li>If it\'s after hours and symptoms are severe, contact emergency vet</li><li>Do not give any human pain medications (toxic to cats!)</li><li>Keep cat comfortable and calm</li><li>Bring list of symptoms to vet appointment</li></ul><p style="margin-top: 12px; font-weight: 600;">Your cat needs professional evaluation and likely pain management. Early intervention prevents suffering and improves outcomes.</p>';
+    }
+    
+    // Scroll to result
+    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_pain') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_pain');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_pain', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_pain') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Recognizing Pain in Cats - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

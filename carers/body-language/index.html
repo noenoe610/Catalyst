@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Body Language Decoder - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 24px 16px 80px;
+            min-height: 100vh;
+        }
+
+        /* ── Back Nav ── */
+        .back-nav { text-align: center; margin-bottom: 20px; padding-top: 20px; }
+        .back-link {
+            display: inline-block; padding: 10px 20px;
+            background: white; color: #8B5FC7; text-decoration: none;
+            border-radius: 999px; font-weight: 600; font-size: 14px;
+            border: 2px solid #D4BAF0; transition: all 0.2s;
+        }
+        .back-link:hover { background: #F5F0FA; border-color: #C0A0E5; }
+
+        /* ── Header ── */
+        .carer-header { text-align: center; margin-bottom: 28px; }
+        .carer-icon { font-size: 64px; margin-bottom: 14px; }
+        .carer-title {
+            font-size: 28px; font-weight: 700;
+            color: var(--primary-darker); margin-bottom: 8px;
+        }
+        .carer-subtitle { font-size: 15px; color: var(--gray-600); line-height: 1.6; }
+        .source-badge {
+            display: inline-block; margin-top: 12px; padding: 5px 14px;
+            background: var(--primary-bg); border: 1px solid var(--primary-light);
+            border-radius: 999px; font-size: 12px; font-weight: 600;
+            color: var(--primary-darker);
+        }
+
+        /* ── Intro card ── */
+        .intro-card {
+            background: var(--white); border-radius: 16px; padding: 20px 24px;
+            margin-bottom: 24px; border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .intro-card p { font-size: 14px; color: var(--gray-700); line-height: 1.7; font-weight: 400; }
+        .intro-card strong { font-weight: 600; color: var(--gray-900); }
+
+        /* ── Emotion Tab Bar ── */
+        .tab-bar-wrap {
+            background: var(--white); border-radius: 16px; padding: 16px;
+            margin-bottom: 20px; border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .tab-bar-label {
+            font-size: 11px; font-weight: 700; color: var(--gray-400);
+            text-transform: uppercase; letter-spacing: 0.07em;
+            margin-bottom: 12px; padding-left: 2px;
+        }
+        .tab-bar {
+            display: flex; gap: 8px; flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 8px 14px; border-radius: 999px;
+            border: 2px solid var(--primary-light);
+            background: var(--white); cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            font-size: 13px; font-weight: 600; color: var(--gray-700);
+            transition: all 0.2s; white-space: nowrap;
+        }
+        .tab-btn:hover { background: var(--primary-bg); border-color: var(--primary); }
+        .tab-btn.active {
+            background: var(--primary); border-color: var(--primary-dark); color: var(--white);
+        }
+
+        /* ── Emotion Card ── */
+        .emotion-card {
+            background: var(--white); border-radius: 20px; padding: 28px 24px;
+            margin-bottom: 20px; border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            animation: fadeSlide 0.35s ease-out;
+            display: none;
+        }
+        .emotion-card.active { display: block; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Cat Visual ── */
+        .cat-visual {
+            text-align: center; margin-bottom: 24px;
+            padding: 24px 16px 16px;
+            border-radius: 16px; position: relative;
+        }
+        .cat-emoji { font-size: 88px; display: block; margin-bottom: 8px; line-height: 1; }
+        .emotion-label {
+            display: inline-block; padding: 6px 18px; border-radius: 999px;
+            font-size: 15px; font-weight: 700; margin-bottom: 4px;
+        }
+        .emotion-description {
+            font-size: 13px; font-weight: 400; color: var(--gray-600); margin-top: 4px;
+        }
+
+        /* emotion color themes */
+        .theme-happy    { background: #ECFDF5; }
+        .theme-relaxed  { background: #EFF6FF; }
+        .theme-playful  { background: #FFF7ED; }
+        .theme-over     { background: #FFFBEB; }
+        .theme-fearful  { background: #FEF2F2; }
+        .theme-aggro    { background: #FEF2F2; }
+        .theme-pain     { background: #F5F3FF; }
+        .theme-blink    { background: var(--primary-bg); }
+
+        .badge-happy    { background: #D1FAE5; color: #065F46; }
+        .badge-relaxed  { background: #DBEAFE; color: #1E40AF; }
+        .badge-playful  { background: #FFEDD5; color: #9A3412; }
+        .badge-over     { background: #FEF3C7; color: #92400E; }
+        .badge-fearful  { background: #FEE2E2; color: #991B1B; }
+        .badge-aggro    { background: #FEE2E2; color: #7F1D1D; }
+        .badge-pain     { background: #EDE9FE; color: #5B21B6; }
+        .badge-blink    { background: var(--primary-light); color: var(--primary-darker); }
+
+        /* ── Signal Grid ── */
+        .signals-section { margin-bottom: 20px; }
+        .signals-title {
+            font-size: 13px; font-weight: 700; color: var(--gray-400);
+            text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px;
+        }
+        .signal-grid { display: flex; flex-direction: column; gap: 10px; }
+        .signal-row {
+            display: flex; align-items: flex-start; gap: 12px;
+            background: var(--gray-50); border-radius: 12px; padding: 12px 14px;
+        }
+        .signal-part {
+            font-size: 13px; font-weight: 700; color: var(--primary-darker);
+            min-width: 70px; flex-shrink: 0; padding-top: 1px;
+        }
+        .signal-desc { font-size: 14px; font-weight: 400; color: var(--gray-700); line-height: 1.5; }
+
+        /* ── Meaning & Action ── */
+        .meaning-box {
+            border-radius: 12px; padding: 16px; margin-bottom: 12px;
+        }
+        .meaning-box-label {
+            font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.06em; margin-bottom: 6px;
+        }
+        .meaning-box p { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+        .meaning-what { background: var(--gray-50); border: 1px solid var(--gray-200); }
+        .meaning-what .meaning-box-label { color: var(--gray-500); }
+        .meaning-what p { color: var(--gray-700); }
+
+        .meaning-do { background: var(--primary-bg); border: 1px solid var(--primary-light); }
+        .meaning-do .meaning-box-label { color: var(--primary-darker); }
+        .meaning-do p { color: var(--gray-800); font-weight: 500; }
+
+        /* ── Warning box ── */
+        .warning-box {
+            background: #FFFBEB; border: 1.5px solid #FCD34D;
+            border-radius: 12px; padding: 14px 16px; margin-top: 12px;
+        }
+        .warning-box p { font-size: 13px; color: #92400E; font-weight: 400; }
+        .warning-box strong { font-weight: 700; }
+
+        /* ── Divider ── */
+        .section-divider {
+            height: 1px; background: var(--gray-200); margin: 20px 0;
+        }
+
+        /* ── Stacked Signals Section ── */
+        .stacked-card {
+            background: var(--white); border-radius: 20px; padding: 28px 24px;
+            margin-bottom: 20px; border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .stacked-title {
+            font-size: 20px; font-weight: 700; color: var(--primary-darker); margin-bottom: 6px;
+        }
+        .stacked-intro { font-size: 14px; font-weight: 400; color: var(--gray-600); margin-bottom: 20px; line-height: 1.6; }
+
+        .combo-example {
+            border-radius: 14px; padding: 18px; margin-bottom: 14px;
+            border: 2px solid;
+        }
+        .combo-example.positive { background: #ECFDF5; border-color: #6EE7B7; }
+        .combo-example.caution  { background: #FFFBEB; border-color: #FCD34D; }
+        .combo-example.danger   { background: #FEF2F2; border-color: #FCA5A5; }
+
+        .combo-header {
+            font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .combo-signals {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+        }
+        .combo-signal-tag {
+            font-size: 12px; font-weight: 600; padding: 4px 10px;
+            border-radius: 999px; background: rgba(255,255,255,0.7);
+            color: var(--gray-700);
+        }
+        .combo-meaning { font-size: 13px; font-weight: 400; color: var(--gray-700); line-height: 1.5; }
+
+        /* ── Quick Reference ── */
+        .quick-ref-card {
+            background: var(--white); border-radius: 20px; padding: 24px;
+            margin-bottom: 20px; border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .quick-ref-title {
+            font-size: 20px; font-weight: 700; color: var(--primary-darker); margin-bottom: 16px;
+        }
+        .quick-ref-row {
+            display: flex; align-items: center; gap: 14px;
+            padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+        }
+        .quick-ref-row:last-child { border-bottom: none; }
+        .quick-ref-emoji { font-size: 28px; flex-shrink: 0; width: 36px; text-align: center; }
+        .quick-ref-info { flex: 1; }
+        .quick-ref-name { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+        .quick-ref-cue  { font-size: 13px; font-weight: 400; color: var(--gray-600); margin-top: 2px; }
+        .quick-ref-badge {
+            font-size: 11px; font-weight: 700; padding: 3px 10px;
+            border-radius: 999px; flex-shrink: 0;
+        }
+        .qr-safe    { background: #D1FAE5; color: #065F46; }
+        .qr-caution { background: #FEF3C7; color: #92400E; }
+        .qr-stop    { background: #FEE2E2; color: #991B1B; }
+
+        /* ── Source footer ── */
+        .source-footer {
+            background: var(--white); border-radius: 16px; padding: 20px 24px;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .source-footer-title { font-size: 13px; font-weight: 700; color: var(--gray-500); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+        .source-footer p { font-size: 13px; font-weight: 400; color: var(--gray-500); line-height: 1.7; }
+
+        /* ── Nav ── */
+        .card-nav {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--gray-100);
+        }
+        .nav-arrow {
+            display: flex; align-items: center; gap: 6px;
+            padding: 10px 16px; border-radius: 999px; border: 2px solid var(--primary-light);
+            background: var(--white); cursor: pointer; font-size: 14px; font-weight: 600;
+            color: var(--primary-darker); transition: all 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .nav-arrow:hover { background: var(--primary-bg); }
+        .nav-arrow:disabled { opacity: 0.3; cursor: default; }
+        .nav-counter { font-size: 13px; font-weight: 600; color: var(--gray-500); }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Back Navigation -->
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+
+    <!-- Header -->
+    <div class="carer-header">
+        <div class="carer-icon">😺</div>
+        <h1 class="carer-title">Cat Body Language Decoder</h1>
+        <p class="carer-subtitle">Learn to read what your cat is communicating — before they feel the need to escalate</p>
+        <span class="source-badge">📚 Based on Cat Sense · Think Like a Cat · Decoding Your Cat</span>
+    </div>
+
+    <!-- Intro -->
+    <div class="intro-card">
+        <p>Cats don't meow to each other — they meow <strong>at us</strong>. Their real language is body language: ears, tail, eyes, posture, and whiskers working together. <strong>Reading the whole body — not just one signal — is the key.</strong> A tail held high means something very different depending on what the ears and pupils are doing simultaneously.</p>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar-wrap">
+        <div class="tab-bar-label">Choose an emotional state</div>
+        <div class="tab-bar" id="tabBar">
+            <button class="tab-btn active" onclick="showEmotion('relaxed')">😌 Relaxed</button>
+            <button class="tab-btn" onclick="showEmotion('happy')">😊 Happy</button>
+            <button class="tab-btn" onclick="showEmotion('playful')">🎯 Playful</button>
+            <button class="tab-btn" onclick="showEmotion('overstimulated')">⚡ Overstimulated</button>
+            <button class="tab-btn" onclick="showEmotion('fearful')">😰 Fearful</button>
+            <button class="tab-btn" onclick="showEmotion('aggressive')">😾 Defensive</button>
+            <button class="tab-btn" onclick="showEmotion('pain')">🤕 In Pain</button>
+            <button class="tab-btn" onclick="showEmotion('blink')">💚 Slow Blink</button>
+        </div>
+    </div>
+
+    <!-- ══ EMOTION CARDS ══ -->
+
+    <!-- RELAXED -->
+    <div class="emotion-card active" id="card-relaxed">
+        <div class="cat-visual theme-relaxed">
+            <span class="cat-emoji">😴</span>
+            <div class="emotion-label badge-relaxed">Relaxed & Content</div>
+            <div class="emotion-description">The baseline every cat owner should know</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Body signals</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👂 Ears</span><span class="signal-desc">Forward or slightly to the side — neutral, not pinned back or swiveling</span></div>
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Half-closed or blinking slowly — pupils normal size for the lighting</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Whiskers</span><span class="signal-desc">Relaxed and fanned to the sides — not pulled back flat or pushed forward</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Body</span><span class="signal-desc">Loose and soft — may be lying on side, paws tucked, or loaf position</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Tail</span><span class="signal-desc">Still, loosely wrapped around body, or hanging softly</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"I feel completely safe. There is no threat. I have everything I need." This is your goal state — a cat spending most of their time here is a cat with good welfare.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>This is a good moment for gentle interaction if the cat invites it. Let them set the pace. If they're sleeping — let them sleep. A relaxed cat doesn't need entertainment.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()" id="prevBtn" disabled>← Previous</button>
+            <span class="nav-counter" id="navCounter">1 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- HAPPY / FRIENDLY -->
+    <div class="emotion-card" id="card-happy">
+        <div class="cat-visual theme-happy">
+            <span class="cat-emoji">😸</span>
+            <div class="emotion-label badge-happy">Happy & Friendly</div>
+            <div class="emotion-description">Actively approaching and engaging with you</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Body signals</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👂 Ears</span><span class="signal-desc">Forward and upright — pointed toward you with interest</span></div>
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Bright and open, normal pupils — may slow-blink at you</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Whiskers</span><span class="signal-desc">Fanned forward slightly — curious and open</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Body</span><span class="signal-desc">Upright, approaching confidently — may rub against you (bunting)</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Tail</span><span class="signal-desc">Held high with a slight curve or quiver at the tip — the cat's version of a wave</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"I want to connect with you. I trust you." Rubbing their face on you (bunting) is scent-marking — they're saying you belong to their social group. The tail quiver is seen specifically in cats greeting the humans they're most bonded to.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Respond! Slow-blink back. Let them rub against your hand. Offer chin or cheek scratches if they lean in. This is the moment for connection — don't ignore it by staring at your phone.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">2 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- PLAYFUL -->
+    <div class="emotion-card" id="card-playful">
+        <div class="cat-visual theme-playful">
+            <span class="cat-emoji">🐱</span>
+            <div class="emotion-label badge-playful">Playful & Hunting</div>
+            <div class="emotion-description">The predator is activated — in a good way</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Body signals</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👂 Ears</span><span class="signal-desc">Forward and alert, rotating toward movement and sound</span></div>
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Wide and focused — pupils may dilate with excitement, tracking movement</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Whiskers</span><span class="signal-desc">Pushed forward to sense the "prey" — proprioceptive hunting tool</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Body</span><span class="signal-desc">Low crouch, rear end may wiggle before pounce — weight shifting to back feet</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Tail</span><span class="signal-desc">Low and still during stalk, or twitching at tip with excitement</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"My prey drive is activated and I'm ready to hunt." The crouch-wiggle-pounce sequence is the predatory hunting pattern — stalk, rush, grab, bite, kick. This is healthy and necessary to express.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Engage with a wand toy — move it like prey (slow and lurking, then sudden bursts, hide behind furniture). Always end with a "kill" (let them catch and hold it), then offer a small meal. This completes the hunt-eat-groom-sleep cycle and leaves them satisfied, not frustrated.</p>
+        </div>
+        <div class="warning-box">
+            <p><strong>⚠️ Important:</strong> Never use hands or feet as toys during this state. You are training them to hunt you. Even "cute" rough play with kittens creates adult cats with bite problems.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">3 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- OVERSTIMULATED -->
+    <div class="emotion-card" id="card-overstimulated">
+        <div class="cat-visual theme-over">
+            <span class="cat-emoji">😤</span>
+            <div class="emotion-label badge-over">Overstimulated</div>
+            <div class="emotion-description">The warning system — learn to read this before the bite</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Body signals — appearing in this order</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">🐈 Skin</span><span class="signal-desc">Rippling or twitching along the back — first and most subtle sign</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Tail</span><span class="signal-desc">Beginning to flick or thump — starts slow, escalates</span></div>
+                <div class="signal-row"><span class="signal-part">👂 Ears</span><span class="signal-desc">Rotating backward or flattening slightly</span></div>
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Pupils beginning to dilate despite normal lighting</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Head</span><span class="signal-desc">May turn toward your hand — the last warning before the bite</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"I've reached my limit. What felt pleasant is now overwhelming. I need this to stop." Cat skin has an unusually high density of nerve endings — what feels like petting to you becomes genuinely painful overstimulation as it accumulates. The bite is their last resort.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Stop immediately at the first sign — the skin ripple or tail flick. Slowly withdraw your hand. Don't move suddenly. Give the cat space to reset. The goal is to stop before they feel they need to bite — a cat that never has to bite learns to trust that you'll read their signals.</p>
+        </div>
+        <div class="warning-box">
+            <p><strong>⚠️ Never punish the bite:</strong> if a cat bites during petting, the warning system worked correctly — you missed the earlier signals. Punishment teaches them to skip warnings and bite sooner next time.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">4 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- FEARFUL -->
+    <div class="emotion-card" id="card-fearful">
+        <div class="cat-visual theme-fearful">
+            <span class="cat-emoji">😱</span>
+            <div class="emotion-label badge-fearful">Fearful</div>
+            <div class="emotion-description">Fight or flight — they want to escape</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Body signals</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👂 Ears</span><span class="signal-desc">Flattened back against the head — "airplane ears"</span></div>
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Pupils fully dilated — large, round, dark</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Whiskers</span><span class="signal-desc">Pulled flat against the face</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Body</span><span class="signal-desc">Low to the ground, crouched, may be tucked into a corner — trying to disappear</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Tail</span><span class="signal-desc">Tucked under the body or wrapped tightly around themselves</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"I am scared and I want to escape. Please don't come closer." A fearful cat is not being aggressive — they are desperately trying not to be. If their escape route is blocked, fear will convert directly to defensive aggression.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Move away. Make yourself smaller — crouch or sit on the floor. Avoid direct eye contact (it's threatening). Ensure there's an obvious escape route. Do not approach, reach toward them, or try to comfort with touch. Silence and distance are the kindest response.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">5 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- DEFENSIVE / AGGRESSIVE -->
+    <div class="emotion-card" id="card-aggressive">
+        <div class="cat-visual theme-aggro">
+            <span class="cat-emoji">😾</span>
+            <div class="emotion-label badge-aggro">Defensive & Aggressive</div>
+            <div class="emotion-description">The escape failed — now they'll fight</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Body signals</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👂 Ears</span><span class="signal-desc">Completely flat against skull, rotated backward</span></div>
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Fully dilated pupils, hard direct stare</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Whiskers</span><span class="signal-desc">Pushed forward (offensive) or flat back (defensive)</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Body</span><span class="signal-desc">Arched back, fur standing on end (piloerection) — making themselves look larger</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Tail</span><span class="signal-desc">Puffed up like a bottle brush, or lashing hard and fast</span></div>
+                <div class="signal-row"><span class="signal-part">🔊 Sound</span><span class="signal-desc">Hissing, growling, spitting — these are warnings, not attacks</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"I will defend myself. This is your last warning." A hissing, growling cat is actually communicating — they are telling you to back off before they attack. A cat that hisses is a cat trying to avoid a fight. Respect the warning.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Back away slowly. No sudden movements. Do not stare — break eye contact. Give them complete space and an exit route. Do not attempt to comfort or pick up. Wait until they leave the space on their own before re-entering the area. Never punish hissing — it's communication.</p>
+        </div>
+        <div class="warning-box">
+            <p><strong>⚠️ A cat that skips hissing and goes straight to biting</strong> has likely been punished for warning signals before. They've learned warnings don't work — which makes them more dangerous, not better behaved.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">6 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- IN PAIN -->
+    <div class="emotion-card" id="card-pain">
+        <div class="cat-visual theme-pain">
+            <span class="cat-emoji">🙀</span>
+            <div class="emotion-label badge-pain">Possible Pain or Illness</div>
+            <div class="emotion-description">The hardest to read — cats hide pain instinctively</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">Subtle signals to watch for</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Squinting or partially closed — the "pain face" (orbital tightening)</span></div>
+                <div class="signal-row"><span class="signal-part">🐱 Face</span><span class="signal-desc">Whiskers pulled back, nose and cheek flattened — tense facial muscles</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Posture</span><span class="signal-desc">Hunched with back arched, weight shifted, reluctant to move</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Grooming</span><span class="signal-desc">Decreased (coat becomes unkempt) OR obsessively licking one spot</span></div>
+                <div class="signal-row"><span class="signal-part">🏃 Movement</span><span class="signal-desc">Reluctant to jump, stiff gait, hesitating at stairs</span></div>
+                <div class="signal-row"><span class="signal-part">📍 Location</span><span class="signal-desc">Hiding in unusual spots, not coming to usual resting places</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>Cats are prey animals — showing pain in the wild makes them vulnerable, so they suppress it instinctively. By the time a cat's pain is obvious, it's usually been present for a long time. The subtle signals above are your early warning system. <strong>Sudden behavior changes always warrant a vet visit.</strong></p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Note exactly what you're observing and when it started. Schedule a vet appointment — mention the specific behavioral changes you've noticed. Don't wait to see if it resolves. Pain that goes untreated becomes chronic, and chronic pain fundamentally changes a cat's personality and behavior.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">7 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()">Next →</button>
+        </div>
+    </div>
+
+    <!-- SLOW BLINK -->
+    <div class="emotion-card" id="card-blink">
+        <div class="cat-visual theme-blink">
+            <span class="cat-emoji">😊</span>
+            <div class="emotion-label badge-blink">The Slow Blink 💚</div>
+            <div class="emotion-description">The cat equivalent of "I love you"</div>
+        </div>
+        <div class="signals-section">
+            <div class="signals-title">What it looks like</div>
+            <div class="signal-grid">
+                <div class="signal-row"><span class="signal-part">👁️ Eyes</span><span class="signal-desc">Gradually close — not a blink, more of a long, deliberate squint — then open again slowly</span></div>
+                <div class="signal-row"><span class="signal-part">🐈 Body</span><span class="signal-desc">Relaxed, soft posture — often while resting or looking at you from across the room</span></div>
+                <div class="signal-row"><span class="signal-part">🐾 Context</span><span class="signal-desc">Unprompted, directed toward you — not triggered by tiredness</span></div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="meaning-box meaning-what">
+            <div class="meaning-box-label">💬 What this means</div>
+            <p>"I trust you completely. You are not a threat. I am at peace with you." In cat communication, closing your eyes in front of another being is an act of profound trust — it means you don't feel the need to monitor for danger. Research by Dr. Karen McComb (University of Sussex, 2020) confirmed that cats slow-blink more in response to humans who slow-blink at them first.</p>
+        </div>
+        <div class="meaning-box meaning-do">
+            <div class="meaning-box-label">✅ What you can do</div>
+            <p>Slow-blink back. Look at your cat softly, then slowly close your eyes for 2–3 seconds, then open them slowly. Look away gently afterward. You can initiate this with a cat you don't know well — it's one of the fastest ways to build initial trust. Don't stare intensely while doing it; keep your gaze soft.</p>
+        </div>
+        <div class="card-nav">
+            <button class="nav-arrow" onclick="prevEmotion()">← Previous</button>
+            <span class="nav-counter">8 of 8</span>
+            <button class="nav-arrow" onclick="nextEmotion()" disabled>Next →</button>
+        </div>
+    </div>
+
+    <!-- ══ STACKED SIGNALS ══ -->
+    <div class="stacked-card">
+        <h2 class="stacked-title">📖 Reading the Whole Body</h2>
+        <p class="stacked-intro">Never read one signal in isolation. The same signal means different things depending on what the rest of the body is doing. Here are three examples of how signals combine:</p>
+
+        <div class="combo-example positive">
+            <div class="combo-header">✅ Safe to approach</div>
+            <div class="combo-signals">
+                <span class="combo-signal-tag">Tail up + curved tip</span>
+                <span class="combo-signal-tag">Ears forward</span>
+                <span class="combo-signal-tag">Pupils normal</span>
+                <span class="combo-signal-tag">Body loose</span>
+            </div>
+            <div class="combo-meaning">All signals aligned = confident friendliness. This cat wants to interact and feels safe doing so.</div>
+        </div>
+
+        <div class="combo-example caution">
+            <div class="combo-header">⚠️ Approach with care</div>
+            <div class="combo-signals">
+                <span class="combo-signal-tag">Tail up</span>
+                <span class="combo-signal-tag">Ears slightly back</span>
+                <span class="combo-signal-tag">Pupils slightly wide</span>
+                <span class="combo-signal-tag">Body tense</span>
+            </div>
+            <div class="combo-meaning">Mixed signals = conflicted state. Cat may want contact but is uncertain or mildly stressed. Proceed slowly, let them set the pace.</div>
+        </div>
+
+        <div class="combo-example danger">
+            <div class="combo-header">🛑 Do not approach</div>
+            <div class="combo-signals">
+                <span class="combo-signal-tag">Tail lashing</span>
+                <span class="combo-signal-tag">Ears flat back</span>
+                <span class="combo-signal-tag">Pupils fully dilated</span>
+                <span class="combo-signal-tag">Body crouched or arched</span>
+            </div>
+            <div class="combo-meaning">All signals aligned = high arousal, fearful or aggressive state. Any approach risks a bite or scratch. Give space immediately.</div>
+        </div>
+    </div>
+
+    <!-- ══ QUICK REFERENCE ══ -->
+    <div class="quick-ref-card">
+        <h2 class="quick-ref-title">⚡ Quick Reference</h2>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">🐾</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Tail straight up</div>
+                <div class="quick-ref-cue">Greeting signal — happy to see you</div>
+            </div>
+            <span class="quick-ref-badge qr-safe">Safe</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">🐾</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Tail lashing side to side</div>
+                <div class="quick-ref-cue">Irritation or high arousal — back off</div>
+            </div>
+            <span class="quick-ref-badge qr-stop">Stop</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">👁️</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Slow blink at you</div>
+                <div class="quick-ref-cue">Trust and affection — slow blink back</div>
+            </div>
+            <span class="quick-ref-badge qr-safe">Safe</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">👁️</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Hard, unblinking stare</div>
+                <div class="quick-ref-cue">Threat or challenge — look away slowly</div>
+            </div>
+            <span class="quick-ref-badge qr-stop">Stop</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">👂</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Ears forward</div>
+                <div class="quick-ref-cue">Alert and interested</div>
+            </div>
+            <span class="quick-ref-badge qr-safe">Safe</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">👂</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Ears flat back ("airplane ears")</div>
+                <div class="quick-ref-cue">Fear or aggression — give space</div>
+            </div>
+            <span class="quick-ref-badge qr-stop">Stop</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">🐱</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Belly exposure</div>
+                <div class="quick-ref-cue">Trust display — NOT always an invitation to pet</div>
+            </div>
+            <span class="quick-ref-badge qr-caution">Caution</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">🐈</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Skin rippling on back</div>
+                <div class="quick-ref-cue">Overstimulation starting — stop petting now</div>
+            </div>
+            <span class="quick-ref-badge qr-caution">Stop petting</span>
+        </div>
+        <div class="quick-ref-row">
+            <span class="quick-ref-emoji">🐾</span>
+            <div class="quick-ref-info">
+                <div class="quick-ref-name">Head bunting / cheek rubbing on you</div>
+                <div class="quick-ref-cue">Scent marking — you're part of their family</div>
+            </div>
+            <span class="quick-ref-badge qr-safe">Affection</span>
+        </div>
+    </div>
+
+    <!-- Source Footer -->
+    <div class="source-footer">
+        <div class="source-footer-title">Sources</div>
+        <p>John Bradshaw — <em>Cat Sense</em> (2013) · Pam Johnson-Bennett — <em>Think Like a Cat</em> · AVCVB — <em>Decoding Your Cat</em> · Arden Moore — <em>The Cat Behavior Answer Book</em> · McComb et al. (2020), <em>Scientific Reports</em> — slow blink research</p>
+    </div>
+
+</div>
+
+<script>
+    const emotions = ['relaxed','happy','playful','overstimulated','fearful','aggressive','pain','blink'];
+    let currentIndex = 0;
+
+    function showEmotion(name) {
+        // Hide all cards
+        document.querySelectorAll('.emotion-card').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+        // Show selected
+        document.getElementById('card-' + name).classList.add('active');
+
+        // Activate tab
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            if (btn.getAttribute('onclick').includes("'" + name + "'")) {
+                btn.classList.add('active');
+            }
+        });
+
+        currentIndex = emotions.indexOf(name);
+        window.scrollTo({ top: document.querySelector('.tab-bar-wrap').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function nextEmotion() {
+        if (currentIndex < emotions.length - 1) {
+            showEmotion(emotions[currentIndex + 1]);
+        }
+    }
+
+    function prevEmotion() {
+        if (currentIndex > 0) {
+            showEmotion(emotions[currentIndex - 1]);
+        }
+    }
+</script>
+</body>
+</html>

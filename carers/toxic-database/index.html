@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toxic Foods & Plants Database - Catalyst</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            --danger: #EF4444;
+            --danger-light: #FEE2E2;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --success: #10B981;
+            --success-light: #D1FAE5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--primary);
+            border-bottom: 2px solid var(--primary-dark);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.2s;
+            font-size: 24px;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .top-bar-title {
+            flex: 1;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--white);
+            padding-right: 40px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 72px 16px 24px;
+        }
+
+        /* Header */
+        .carer-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .carer-icon-large {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .carer-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-darker);
+            margin-bottom: 8px;
+        }
+
+        .carer-subtitle {
+            font-size: 15px;
+            color: var(--gray-600);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border: 2px solid var(--danger);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #991B1B;
+            line-height: 1.7;
+        }
+
+        .warning-banner strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        /* Search Container */
+        .search-container {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-light);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: var(--gray-500);
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid var(--gray-300);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filter-tabs::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            background: var(--gray-100);
+            border: 2px solid transparent;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab:hover {
+            background: var(--gray-200);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary-dark);
+        }
+
+        /* Results Container */
+        .results-container {
+            margin-top: 24px;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        /* Section Headers */
+        .danger-section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .section-header.critical {
+            background: var(--danger-light);
+            color: #991B1B;
+            border: 2px solid var(--danger);
+        }
+
+        .section-header.moderate {
+            background: var(--warning-light);
+            color: #92400E;
+            border: 2px solid var(--warning);
+        }
+
+        .section-header.safe {
+            background: var(--success-light);
+            color: #065F46;
+            border: 2px solid var(--success);
+        }
+
+        /* Toxic Item Cards */
+        .toxic-item {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .toxic-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .toxic-item.hidden {
+            display: none;
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .item-header:hover {
+            background: var(--gray-50);
+        }
+
+        .item-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .item-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .danger-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .badge-fatal {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .badge-severe {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .badge-moderate {
+            background: #F59E0B;
+            color: var(--white);
+        }
+
+        .badge-safe {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .expand-icon {
+            font-size: 18px;
+            color: var(--gray-400);
+            transition: transform 0.3s;
+            margin-left: 8px;
+        }
+
+        .item-header.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Item Details */
+        .item-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .item-details.expanded {
+            max-height: 1000px;
+            transition: max-height 0.6s ease-in;
+        }
+
+        .item-details-inner {
+            padding: 0 16px 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .detail-row {
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: var(--gray-900);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .detail-text {
+            color: var(--gray-700);
+        }
+
+        .detail-text.danger {
+            color: #991B1B;
+            background: var(--danger-light);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-500);
+        }
+
+        .no-results-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .no-results-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 72px 12px 24px;
+            }
+
+            .carer-title {
+                font-size: 24px;
+            }
+
+            .filter-tabs {
+                gap: 6px;
+            }
+
+            .tab {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <button class="back-btn" onclick="window.history.back()">←</button>
+        <div class="top-bar-title">Knowledge Library</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="carer-header">
+            <div class="carer-icon-large">⚠️</div>
+            <h1 class="carer-title">Toxic Foods & Plants</h1>
+            <p class="carer-subtitle">
+                Searchable database of dangerous and safe items for cats
+            </p>
+        </div>
+
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            <strong>🚨 If Your Cat Ate Something Toxic</strong>
+            Call your vet or Pet Poison Helpline immediately: <strong>(855) 764-7661</strong><br>
+            Do NOT wait for symptoms. Many toxins are fatal if not treated within hours.
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search: chocolate, lily, onion, etc..."
+                    autocomplete="off"
+                    oninput="filterItems()"
+                >
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab active" onclick="filterCategory('all')">All</button>
+                <button class="tab" onclick="filterCategory('foods')">🍎 Foods</button>
+                <button class="tab" onclick="filterCategory('plants')">🌿 Plants</button>
+                <button class="tab" onclick="filterCategory('household')">🧴 Household</button>
+                <button class="tab" onclick="filterCategory('medications')">💊 Medications</button>
+            </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="results-count" id="resultsCount">Showing all items</div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="resultsContainer">
+            <!-- Items will be populated by JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results hidden" id="noResults">
+            <div class="no-results-icon">🔍</div>
+            <div class="no-results-text">No items found</div>
+            <p style="font-size: 14px; margin-top: 8px;">Try a different search term</p>
+        </div>
+    </div>
+
+    <script>
+        // Toxic Items Database
+        const toxicDatabase = [
+            // HIGHLY TOXIC - FOODS
+            {
+                name: 'Chocolate',
+                icon: '🍫',
+                category: 'foods',
+                danger: 'fatal',
+                whyToxic: 'Contains theobromine and caffeine - cats cannot metabolize these compounds. Dark chocolate and baking chocolate are most dangerous (higher theobromine content).',
+                symptoms: 'Vomiting, diarrhea, rapid heart rate, tremors, seizures, death. Symptoms appear within 2-12 hours.',
+                whatToDo: 'EMERGENCY VET immediately. Bring chocolate wrapper (vet needs to know type and amount). Treatment most effective within 2 hours of ingestion.',
+                notes: 'Even small amounts can be toxic. A single ounce of dark chocolate can kill a 10-pound cat.'
+            },
+            {
+                name: 'Onions & Garlic',
+                icon: '🧅',
+                category: 'foods',
+                danger: 'severe',
+                whyToxic: 'Contains compounds (N-propyl disulfide, thiosulfate) that destroy red blood cells, causing hemolytic anemia. ALL forms toxic: raw, cooked, powdered, dehydrated.',
+                symptoms: 'Weakness, lethargy, pale gums, red/brown urine, vomiting, diarrhea. Symptoms may not appear for 1-5 days after ingestion.',
+                whatToDo: 'Call vet immediately. May need blood transfusion if severe anemia develops. Even "small amounts" over time are dangerous.',
+                notes: 'Garlic is 5x more toxic than onions. Baby food often contains onion powder - never feed to cats.'
+            },
+            {
+                name: 'Grapes & Raisins',
+                icon: '🍇',
+                category: 'foods',
+                danger: 'severe',
+                whyToxic: 'Unknown toxin causes acute kidney failure. Even tiny amounts (1-2 grapes) can be fatal. All types dangerous: red, green, seedless, organic.',
+                symptoms: 'Vomiting within 12 hours, then lethargy, decreased appetite, abdominal pain. Kidney failure develops within 24-72 hours.',
+                whatToDo: 'EMERGENCY VET within 2 hours. Induce vomiting if recent (under vet guidance). IV fluids critical to prevent kidney damage.',
+                notes: 'Severity unpredictable - some cats tolerate small amounts, others die from one grape. Never risk it.'
+            },
+            {
+                name: 'Xylitol (Artificial Sweetener)',
+                icon: '🍬',
+                category: 'foods',
+                danger: 'fatal',
+                whyToxic: 'Causes massive insulin release → severe hypoglycemia (low blood sugar) and liver failure. Found in sugar-free gum, candy, peanut butter, baked goods.',
+                symptoms: 'Weakness, collapse, seizures, liver failure within 12-24 hours. Hypoglycemia can occur within 30 minutes.',
+                whatToDo: 'EMERGENCY VET immediately. Even tiny amounts are deadly. Bring product packaging.',
+                notes: 'More toxic than chocolate. One piece of sugar-free gum can kill a cat. Check peanut butter labels!'
+            },
+            {
+                name: 'Alcohol',
+                icon: '🍺',
+                category: 'foods',
+                danger: 'fatal',
+                whyToxic: 'Cats have no tolerance for alcohol. Even small amounts cause severe intoxication, respiratory failure, coma, death.',
+                symptoms: 'Disorientation, vomiting, seizures, difficulty breathing, coma. Symptoms rapid (within 30-60 min).',
+                whatToDo: 'EMERGENCY VET. Treatment may include IV fluids, oxygen, warming (body temp drops).',
+                notes: 'Found in beer, wine, liquor, raw bread dough (ferments in stomach), mouthwash, hand sanitizer.'
+            },
+            {
+                name: 'Caffeine',
+                icon: '☕',
+                category: 'foods',
+                danger: 'severe',
+                whyToxic: 'Stimulates nervous system and heart. Found in coffee, tea, energy drinks, diet pills, chocolate.',
+                symptoms: 'Restlessness, rapid breathing, heart palpitations, tremors, seizures.',
+                whatToDo: 'Call vet immediately. No antidote - supportive care only.',
+                notes: 'One caffeine pill or energy drink can be fatal to cats.'
+            },
+            {
+                name: 'Raw Eggs, Meat & Fish',
+                icon: '🥚',
+                category: 'foods',
+                danger: 'moderate',
+                whyToxic: 'Bacteria risk (Salmonella, E. coli). Raw egg whites contain avidin (blocks biotin absorption). Raw fish contains thiaminase (destroys vitamin B1).',
+                symptoms: 'Vomiting, diarrhea, lethargy from bacteria. Thiamine deficiency: neurological problems, seizures (if fed regularly).',
+                whatToDo: 'Cooked is safe. If ate raw and shows symptoms, see vet for antibiotics/supportive care.',
+                notes: 'Occasional small amounts usually okay, but not worth the risk. Always cook meat, eggs, fish.'
+            },
+
+            // HIGHLY TOXIC - PLANTS
+            {
+                name: 'Lilies (All Types)',
+                icon: '🌺',
+                category: 'plants',
+                danger: 'fatal',
+                whyToxic: 'ALL parts of true lilies are deadly to cats (petals, leaves, pollen, water in vase). Causes acute kidney failure. Even tiny amounts (2-3 petals, pollen on fur) are FATAL.',
+                symptoms: 'Vomiting, lethargy, loss of appetite within 2 hours. Kidney failure develops within 24-72 hours if untreated.',
+                whatToDo: 'EMERGENCY VET immediately - even if you just SUSPECT exposure. Treatment must begin within 18 hours for survival. Aggressive IV fluids for 48+ hours.',
+                notes: 'Toxic types: Easter lily, Tiger lily, Stargazer, Day lily, Asiatic lily. Daylilies and Peace lilies also toxic (not "true" lilies but still dangerous). NEVER have lilies in home with cats.'
+            },
+            {
+                name: 'Sago Palm',
+                icon: '🌴',
+                category: 'plants',
+                danger: 'fatal',
+                whyToxic: 'ALL parts highly toxic, especially seeds. Contains cycasin - causes liver failure. 1-2 seeds can kill a cat.',
+                symptoms: 'Vomiting, diarrhea (often bloody), seizures, liver failure within 2-3 days.',
+                whatToDo: 'EMERGENCY VET. Even with treatment, survival rate is low (50% or less).',
+                notes: 'Common houseplant and outdoor ornamental. Seeds most toxic but ALL parts dangerous.'
+            },
+            {
+                name: 'Tulips & Daffodils',
+                icon: '🌷',
+                category: 'plants',
+                danger: 'severe',
+                whyToxic: 'Bulbs most toxic (contain toxalbumin, lycorine). Flowers and leaves also toxic but less concentrated.',
+                symptoms: 'Drooling, vomiting, diarrhea. Large ingestion: abnormal heart rate, difficulty breathing.',
+                whatToDo: 'Call vet. Usually supportive care (fluids, anti-nausea). Monitor for cardiac issues.',
+                notes: 'Cats rarely eat bulbs (taste bad) but may dig them up while playing.'
+            },
+            {
+                name: 'Azalea & Rhododendron',
+                icon: '🌸',
+                category: 'plants',
+                danger: 'severe',
+                whyToxic: 'Contains grayanotoxins. Affects sodium channels in cells → heart, nervous system, GI issues.',
+                symptoms: 'Drooling, vomiting, diarrhea, weakness. Severe: abnormal heart rate, low blood pressure, coma.',
+                whatToDo: 'VET immediately. May need IV fluids, heart monitoring, activated charcoal.',
+                notes: 'All parts toxic. Common outdoor shrubs and indoor decorative plants.'
+            },
+            {
+                name: 'Oleander',
+                icon: '🌺',
+                category: 'plants',
+                danger: 'fatal',
+                whyToxic: 'Contains cardiac glycosides (similar to digitalis). Affects heart muscle.',
+                symptoms: 'Drooling, vomiting, diarrhea, abnormal heart rate, death.',
+                whatToDo: 'EMERGENCY VET. May need ECG monitoring, IV fluids.',
+                notes: 'ALL parts extremely toxic. Common outdoor ornamental shrub.'
+            },
+            {
+                name: 'Dieffenbachia (Dumb Cane)',
+                icon: '🌿',
+                category: 'plants',
+                danger: 'moderate',
+                whyToxic: 'Contains calcium oxalate crystals - cause severe mouth/throat irritation.',
+                symptoms: 'Immediate oral pain, drooling, pawing at mouth, difficulty swallowing. Rarely fatal but very painful.',
+                whatToDo: 'Rinse mouth with water. Call vet if severe swelling or breathing difficulty.',
+                notes: 'Common houseplant. Usually cats stop after one bite (painful). Keep away from curious cats.'
+            },
+            {
+                name: 'Pothos (Devil\'s Ivy)',
+                icon: '🌿',
+                category: 'plants',
+                danger: 'moderate',
+                whyToxic: 'Calcium oxalate crystals. Same mechanism as Dieffenbachia.',
+                symptoms: 'Oral irritation, drooling, vomiting.',
+                whatToDo: 'Rinse mouth. Monitor for difficulty breathing (rare).',
+                notes: 'Very common houseplant. Hanging helps keep away from cats.'
+            },
+            {
+                name: 'Philodendron',
+                icon: '🌿',
+                category: 'plants',
+                danger: 'moderate',
+                whyToxic: 'Calcium oxalate crystals.',
+                symptoms: 'Oral pain, drooling, vomiting, difficulty swallowing.',
+                whatToDo: 'Rinse mouth, call vet if severe.',
+                notes: 'Many varieties - all toxic to cats.'
+            },
+            {
+                name: 'Aloe Vera',
+                icon: '🌵',
+                category: 'plants',
+                danger: 'moderate',
+                whyToxic: 'Contains anthraquinone glycosides. Causes GI upset.',
+                symptoms: 'Vomiting, diarrhea, lethargy, tremors (if large amount).',
+                whatToDo: 'Call vet if symptoms severe or persistent.',
+                notes: 'Gel inside leaves less toxic than outer skin. Still avoid.'
+            },
+
+            // HOUSEHOLD ITEMS
+            {
+                name: 'Antifreeze (Ethylene Glycol)',
+                icon: '🧪',
+                category: 'household',
+                danger: 'fatal',
+                whyToxic: 'Sweet taste attracts cats. Extremely toxic - as little as 1 teaspoon can be FATAL. Causes acute kidney failure.',
+                symptoms: 'Stage 1 (30min-12hrs): Appears drunk, vomiting, increased thirst. Stage 2 (12-24hrs): Seems to improve. Stage 3 (24-72hrs): Severe kidney failure, death.',
+                whatToDo: 'EMERGENCY VET within 3 hours. Antidote (fomepizole, ethanol) only works if given early. After 8 hours, usually fatal.',
+                notes: 'Found in car radiators, windshield fluid, de-icers. Clean spills immediately. Use pet-safe antifreeze (propylene glycol).'
+            },
+            {
+                name: 'Household Cleaners',
+                icon: '🧴',
+                category: 'household',
+                danger: 'severe',
+                whyToxic: 'Bleach, ammonia, drain cleaners, toilet bowl cleaners - cause chemical burns, respiratory damage.',
+                symptoms: 'Drooling, vomiting, difficulty breathing, burns in mouth/throat.',
+                whatToDo: 'Do NOT induce vomiting (causes more burns). Rinse mouth with water. EMERGENCY VET.',
+                notes: 'Store securely. Never mix cleaners (creates toxic fumes). Keep cats away from wet floors.'
+            },
+            {
+                name: 'Essential Oils',
+                icon: '🌿',
+                category: 'household',
+                danger: 'severe',
+                whyToxic: 'Cats lack enzyme to metabolize many essential oils. Especially toxic: tea tree, eucalyptus, peppermint, cinnamon, citrus oils.',
+                symptoms: 'Drooling, vomiting, tremors, difficulty breathing, liver damage.',
+                whatToDo: 'Stop exposure immediately. Bathe cat if oil on fur. Call vet.',
+                notes: 'Diffusers, topical applications, concentrated oils all dangerous. Use in well-ventilated areas away from cats.'
+            },
+            {
+                name: 'Rat & Mouse Poison',
+                icon: '🐀',
+                category: 'household',
+                danger: 'fatal',
+                whyToxic: 'Types: anticoagulants (prevent blood clotting), bromethalin (brain swelling), cholecalciferol (kidney failure).',
+                symptoms: 'Depend on type. Anticoagulant: bleeding, weakness, pale gums. Bromethalin: tremors, seizures. Cholecalciferol: increased thirst, vomiting, kidney failure.',
+                whatToDo: 'EMERGENCY VET. Bring poison packaging (vet needs to know type for treatment). Vitamin K for anticoagulants.',
+                notes: 'Cats can be poisoned by eating poisoned rodents. Use traps instead of poison if you have cats.'
+            },
+
+            // MEDICATIONS
+            {
+                name: 'Ibuprofen (Advil, Motrin)',
+                icon: '💊',
+                category: 'medications',
+                danger: 'fatal',
+                whyToxic: 'Cats extremely sensitive to NSAIDs. Causes stomach ulcers, kidney failure. Even one pill can be toxic.',
+                symptoms: 'Vomiting (possibly bloody), loss of appetite, lethargy, abdominal pain, seizures, kidney failure.',
+                whatToDo: 'EMERGENCY VET immediately. May need IV fluids, stomach protection, kidney monitoring.',
+                notes: 'NEVER give human pain meds to cats. No safe dose. One 200mg pill can kill a cat.'
+            },
+            {
+                name: 'Acetaminophen (Tylenol)',
+                icon: '💊',
+                category: 'medications',
+                danger: 'fatal',
+                whyToxic: 'Cats lack enzyme to metabolize acetaminophen. Causes methemoglobinemia (blood can\'t carry oxygen), liver failure.',
+                symptoms: 'Brown gums, difficulty breathing, facial swelling, liver failure. Death within 24-72 hours if untreated.',
+                whatToDo: 'EMERGENCY VET. May need blood transfusion, oxygen, N-acetylcysteine (antidote).',
+                notes: 'ONE regular-strength Tylenol (325mg) can kill a cat. Never give to cats.'
+            },
+            {
+                name: 'Aspirin',
+                icon: '💊',
+                category: 'medications',
+                danger: 'severe',
+                whyToxic: 'Cats metabolize aspirin very slowly (takes 3 days vs. 4 hours in humans). Builds up to toxic levels quickly.',
+                symptoms: 'Vomiting, loss of appetite, lethargy, bleeding disorders.',
+                whatToDo: 'Call vet. May need fluids, stomach protection.',
+                notes: 'Sometimes vets prescribe baby aspirin for cats - but ONLY under vet guidance with specific dosing.'
+            },
+            {
+                name: 'Antidepressants (SSRIs, etc.)',
+                icon: '💊',
+                category: 'medications',
+                danger: 'severe',
+                whyToxic: 'Causes serotonin syndrome. Examples: Prozac, Zoloft, Lexapro.',
+                symptoms: 'Agitation, tremors, high body temperature, rapid heart rate, seizures.',
+                whatToDo: 'EMERGENCY VET. May need sedation, temperature control.',
+                notes: 'Even one pill dangerous. Cats may be attracted to pill bottles (play with them).'
+            },
+            {
+                name: 'ADHD Medications',
+                icon: '💊',
+                category: 'medications',
+                danger: 'severe',
+                whyToxic: 'Stimulants (Adderall, Ritalin) - cause hyperactivity, seizures, heart problems.',
+                symptoms: 'Hyperactivity, tremors, seizures, abnormal heart rate.',
+                whatToDo: 'EMERGENCY VET immediately.',
+                notes: 'Very small doses toxic. Secure medications away from curious cats.'
+            },
+
+            // SAFE ITEMS
+            {
+                name: 'Catnip',
+                icon: '🌿',
+                category: 'plants',
+                danger: 'safe',
+                whyToxic: 'Non-toxic. Natural plant cats can safely enjoy.',
+                symptoms: 'None. May cause excitement, rolling, drooling (normal reaction).',
+                whatToDo: 'Enjoy! Catnip is safe for cats.',
+                notes: 'About 70% of cats react to catnip. Effect wears off in 10-15 minutes. Safe to use daily.'
+            },
+            {
+                name: 'Cat Grass',
+                icon: '🌾',
+                category: 'plants',
+                danger: 'safe',
+                whyToxic: 'Non-toxic. Provides fiber, aids digestion.',
+                symptoms: 'None. May cause vomiting (normal - cats eat grass to help regurgitate hairballs).',
+                whatToDo: 'Safe to grow indoors for cats. Available at pet stores.',
+                notes: 'Wheat grass, oat grass, barley grass all safe. Helps with hairballs.'
+            },
+            {
+                name: 'Spider Plant',
+                icon: '🌿',
+                category: 'plants',
+                danger: 'safe',
+                whyToxic: 'Non-toxic. Safe houseplant.',
+                symptoms: 'None. Cats may be attracted to dangling leaves (play, chew).',
+                whatToDo: 'Safe for cats. May cause mild stomach upset if eaten in large quantities (just like eating too much of anything).',
+                notes: 'One of the few common houseplants safe for cats. Good alternative to toxic plants.'
+            },
+            {
+                name: 'Cooked Chicken, Turkey, Fish',
+                icon: '🍗',
+                category: 'foods',
+                danger: 'safe',
+                whyToxic: 'Non-toxic. Safe protein source.',
+                symptoms: 'None if plain (no bones, seasoning, sauce).',
+                whatToDo: 'Safe in moderation as treats. Remove bones, cook thoroughly, no seasoning.',
+                notes: 'Plain cooked meat is safe. Avoid bones (choking, splintering), skin (fatty), seasoning (garlic, onion toxic).'
+            },
+            {
+                name: 'Blueberries',
+                icon: '🫐',
+                category: 'foods',
+                danger: 'safe',
+                whyToxic: 'Non-toxic. Safe fruit.',
+                symptoms: 'None. Most cats won\'t eat them (not appealing).',
+                whatToDo: 'Safe in small amounts. Wash first.',
+                notes: 'Low-sugar fruit. Safe but cats are carnivores - not necessary in diet.'
+            },
+            {
+                name: 'Pumpkin (Plain)',
+                icon: '🎃',
+                category: 'foods',
+                danger: 'safe',
+                whyToxic: 'Non-toxic. Actually beneficial for digestion.',
+                symptoms: 'None. May help with diarrhea or constipation.',
+                whatToDo: 'Safe. Use plain canned pumpkin (NOT pie filling). 1-2 teaspoons per meal.',
+                notes: 'High in fiber. Vets often recommend for digestive issues.'
+            }
+        ];
+
+        // Initialize page
+        let currentCategory = 'all';
+
+        function initializePage() {
+            renderAllItems();
+            updateResultsCount();
+        }
+
+        // Render all items grouped by danger level
+        function renderAllItems() {
+            const container = document.getElementById('resultsContainer');
+            
+            // Group items by danger level
+            const fatal = toxicDatabase.filter(item => item.danger === 'fatal');
+            const severe = toxicDatabase.filter(item => item.danger === 'severe');
+            const moderate = toxicDatabase.filter(item => item.danger === 'moderate');
+            const safe = toxicDatabase.filter(item => item.danger === 'safe');
+
+            let html = '';
+
+            // Highly Toxic Section
+            if (fatal.length > 0) {
+                html += `
+                    <div class="danger-section">
+                        <div class="section-header critical">
+                            🔴 HIGHLY TOXIC - Never Allow
+                        </div>
+                        ${fatal.map(item => renderItem(item)).join('')}
+                    </div>
+                `;
+            }
+
+            // Severely Toxic Section
+            if (severe.length > 0) {
+                html += `
+                    <div class="danger-section">
+                        <div class="section-header moderate">
+                            🟠 SEVERELY TOXIC - Avoid
+                        </div>
+                        ${severe.map(item => renderItem(item)).join('')}
+                    </div>
+                `;
+            }
+
+            // Moderately Toxic Section
+            if (moderate.length > 0) {
+                html += `
+                    <div class="danger-section">
+                        <div class="section-header moderate">
+                            🟡 MODERATELY TOXIC - Keep Away
+                        </div>
+                        ${moderate.map(item => renderItem(item)).join('')}
+                    </div>
+                `;
+            }
+
+            // Safe Section
+            if (safe.length > 0) {
+                html += `
+                    <div class="danger-section">
+                        <div class="section-header safe">
+                            🟢 SAFE - Okay for Cats
+                        </div>
+                        ${safe.map(item => renderItem(item)).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Render individual item
+        function renderItem(item) {
+            const badgeClass = {
+                'fatal': 'badge-fatal',
+                'severe': 'badge-severe',
+                'moderate': 'badge-moderate',
+                'safe': 'badge-safe'
+            }[item.danger];
+
+            const badgeText = {
+                'fatal': 'FATAL',
+                'severe': 'SEVERE',
+                'moderate': 'MODERATE',
+                'safe': 'SAFE'
+            }[item.danger];
+
+            return `
+                <div class="toxic-item" data-name="${item.name.toLowerCase()}" data-category="${item.category}">
+                    <div class="item-header" onclick="toggleDetails(this)">
+                        <div class="item-header-left">
+                            <span class="item-icon">${item.icon}</span>
+                            <span class="item-name">${item.name}</span>
+                        </div>
+                        <span class="danger-badge ${badgeClass}">${badgeText}</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    
+                    <div class="item-details">
+                        <div class="item-details-inner">
+                            <div class="detail-row">
+                                <span class="detail-label">Why Toxic:</span>
+                                <span class="detail-text">${item.whyToxic}</span>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <span class="detail-label">Symptoms:</span>
+                                <span class="detail-text">${item.symptoms}</span>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <span class="detail-label">What to Do:</span>
+                                <span class="detail-text danger">${item.whatToDo}</span>
+                            </div>
+                            
+                            ${item.notes ? `
+                                <div class="detail-row">
+                                    <span class="detail-label">Important Notes:</span>
+                                    <span class="detail-text">${item.notes}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toggle item details
+        function toggleDetails(header) {
+            const details = header.nextElementSibling;
+            const isExpanded = details.classList.contains('expanded');
+            
+            if (isExpanded) {
+                details.classList.remove('expanded');
+                header.classList.remove('expanded');
+            } else {
+                details.classList.add('expanded');
+                header.classList.add('expanded');
+            }
+        }
+
+        // Filter by category
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            filterItems();
+        }
+
+        // Filter items by search and category
+        function filterItems() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.toxic-item');
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const name = item.getAttribute('data-name');
+                const category = item.getAttribute('data-category');
+                
+                const matchesSearch = name.includes(searchTerm);
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                
+                if (matchesSearch && matchesCategory) {
+                    item.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            updateResultsCount(visibleCount, searchTerm);
+        }
+
+        // Update results count
+        function updateResultsCount(count, searchTerm) {
+            const resultsCount = document.getElementById('resultsCount');
+            const noResults = document.getElementById('noResults');
+            
+            if (count === undefined) {
+                count = toxicDatabase.length;
+                resultsCount.textContent = `Showing all ${count} items`;
+                noResults.classList.add('hidden');
+            } else if (count === 0) {
+                resultsCount.textContent = 'No items found';
+                noResults.classList.remove('hidden');
+            } else {
+                const categoryText = currentCategory === 'all' ? '' : ` in ${currentCategory}`;
+                const searchText = searchTerm ? ` matching "${searchTerm}"` : '';
+                resultsCount.textContent = `Showing ${count} item${count !== 1 ? 's' : ''}${categoryText}${searchText}`;
+                noResults.classList.add('hidden');
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

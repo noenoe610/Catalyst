@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Cat Compatibility - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .back-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s;
+            font-size: 22px; text-decoration: none;
+        }
+        .back-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Progress Bar ── */
+        .progress-container {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: var(--space-4); margin-bottom: var(--space-4);
+            border: 2px solid var(--primary-light);
+        }
+        .progress-bar {
+            height: 8px; background: var(--gray-200);
+            border-radius: var(--radius-full); overflow: hidden;
+            margin-bottom: var(--space-2);
+        }
+        .progress-fill {
+            height: 100%; background: var(--primary);
+            border-radius: var(--radius-full); transition: width 0.3s;
+        }
+        .progress-text {
+            font-size: 13px; color: var(--gray-600); text-align: center;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4); border: 2px solid var(--primary-light);
+        }
+        .card-title {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-4); display: flex; align-items: center;
+            gap: var(--space-2);
+        }
+
+        /* ── Form ── */
+        .form-group {
+            margin-bottom: var(--space-5);
+        }
+        .form-label {
+            font-size: 15px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-3); display: block;
+        }
+        .form-desc {
+            font-size: 13px; color: var(--gray-600);
+            margin-bottom: var(--space-3);
+        }
+        .radio-group, .checkbox-group {
+            display: flex; flex-direction: column; gap: var(--space-2);
+        }
+        .radio-option, .checkbox-option {
+            display: flex; align-items: center; gap: var(--space-3);
+            padding: var(--space-3); background: var(--gray-50);
+            border: 2px solid var(--gray-200); border-radius: var(--radius-md);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .radio-option:hover, .checkbox-option:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .radio-option.selected, .checkbox-option.selected {
+            background: var(--primary-bg); border-color: var(--primary);
+        }
+        .radio-circle, .checkbox-box {
+            width: 20px; height: 20px; border: 2px solid var(--gray-300);
+            border-radius: 50%; flex-shrink: 0; position: relative;
+            background: white;
+        }
+        .checkbox-box { border-radius: 4px; }
+        .radio-option.selected .radio-circle::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 10px; height: 10px;
+            background: var(--primary); border-radius: 50%;
+        }
+        .checkbox-option.selected .checkbox-box {
+            background: var(--primary); border-color: var(--primary);
+        }
+        .checkbox-option.selected .checkbox-box::after {
+            content: '✓'; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); color: white;
+            font-size: 12px; font-weight: 700;
+        }
+        .option-label {
+            flex: 1; font-size: 14px; color: var(--gray-900);
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 14px 24px; border-radius: var(--radius-full);
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            border: 2px solid; font-family: inherit; transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--primary); border-color: var(--primary-dark);
+            color: white; width: 100%;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:disabled {
+            background: var(--gray-300); border-color: var(--gray-400);
+            color: var(--gray-600); cursor: not-allowed;
+        }
+        .btn-secondary {
+            background: white; border-color: var(--gray-300);
+            color: var(--gray-700);
+        }
+        .btn-secondary:hover { background: var(--gray-50); }
+
+        /* ── Results ── */
+        .score-card {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg); padding: var(--space-6);
+            text-align: center; margin-bottom: var(--space-4);
+        }
+        .score-number {
+            font-size: 72px; font-weight: 900; color: var(--primary-darker);
+            margin-bottom: var(--space-2);
+        }
+        .score-label {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .score-desc {
+            font-size: 14px; color: var(--gray-700);
+        }
+
+        /* ── Analysis ── */
+        .analysis-item {
+            padding: var(--space-4); border-left: 4px solid;
+            border-radius: var(--radius-md); margin-bottom: var(--space-3);
+        }
+        .analysis-item.positive {
+            background: #D1FAE5; border-color: var(--success);
+        }
+        .analysis-item.warning {
+            background: #FEF3C7; border-color: var(--warning);
+        }
+        .analysis-item.negative {
+            background: #FEE2E2; border-color: var(--error);
+        }
+        .analysis-title {
+            font-size: 15px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .analysis-text {
+            font-size: 14px; color: var(--gray-700); line-height: 1.6;
+        }
+
+        /* ── Timeline ── */
+        .timeline {
+            display: flex; flex-direction: column; gap: var(--space-4);
+        }
+        .timeline-item {
+            display: flex; gap: var(--space-3); position: relative;
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: 15px; top: 40px;
+            bottom: -16px; width: 2px; background: var(--gray-200);
+        }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-number {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--primary); border: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700; color: white;
+            flex-shrink: 0; z-index: 1;
+        }
+        .timeline-content {
+            flex: 1; padding-bottom: var(--space-2);
+        }
+        .timeline-title {
+            font-size: 15px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .timeline-desc {
+            font-size: 13px; color: var(--gray-700);
+        }
+
+        /* ── Section Visibility ── */
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div class="top-bar-title">Multi-Cat Compatibility</div>
+    <div style="width:40px"></div>
+</div>
+
+<!-- Container -->
+<div class="container">
+
+    <!-- Progress -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width:0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">Step 1 of 3</div>
+    </div>
+
+    <!-- Intro Section -->
+    <div class="section active" id="introSection">
+        <div class="card">
+            <div class="card-title">🐈🐈‍⬛ Multi-Cat Compatibility Assessment</div>
+            <p style="font-size:15px;color:var(--gray-700);line-height:1.7;margin-bottom:var(--space-4);">
+                Thinking about adding a second cat to your home? This assessment helps predict 
+                compatibility based on personality, age, energy levels, and history. 
+            </p>
+            <p style="font-size:15px;color:var(--gray-700);line-height:1.7;margin-bottom:var(--space-4);">
+                You'll answer questions about your current cat and the cat you're considering. 
+                We'll calculate a compatibility score and provide personalized introduction tips.
+            </p>
+            <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-6);">
+                <strong>Takes about 5 minutes</strong>
+            </p>
+            <button class="btn btn-primary" onclick="startAssessment()">Start Assessment</button>
+        </div>
+    </div>
+
+    <!-- Current Cat Section -->
+    <div class="section" id="currentCatSection">
+        <div class="card">
+            <div class="card-title">🐱 About Your Current Cat</div>
+            
+            <div class="form-group">
+                <label class="form-label">Age</label>
+                <div class="radio-group" id="currentAge">
+                    <div class="radio-option" onclick="selectRadio('currentAge', 'kitten')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Kitten (under 1 year)</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentAge', 'young')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Young adult (1-3 years)</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentAge', 'adult')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Adult (4-7 years)</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentAge', 'senior')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Senior (8+ years)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Energy Level</label>
+                <div class="radio-group" id="currentEnergy">
+                    <div class="radio-option" onclick="selectRadio('currentEnergy', 'low')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Low - Mostly sleeps and relaxes</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentEnergy', 'medium')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Medium - Plays a few times daily</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentEnergy', 'high')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">High - Very playful and active</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Temperament</label>
+                <div class="radio-group" id="currentTemperament">
+                    <div class="radio-option" onclick="selectRadio('currentTemperament', 'shy')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Shy/Fearful - Hides from strangers</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentTemperament', 'calm')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Calm/Relaxed - Easy-going and chill</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentTemperament', 'confident')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Confident - Curious and outgoing</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentTemperament', 'territorial')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Territorial - Protective of space/toys</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">History with Other Cats</label>
+                <div class="radio-group" id="currentHistory">
+                    <div class="radio-option" onclick="selectRadio('currentHistory', 'positive')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Positive - Has lived with cats before</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentHistory', 'neutral')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Neutral - Saw cats through window, no reaction</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentHistory', 'negative')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Negative - Hissed/swatted at other cats</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('currentHistory', 'unknown')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Unknown - Never encountered other cats</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="goToNewCat()" id="currentCatBtn" disabled>Next: About the New Cat</button>
+        </div>
+    </div>
+
+    <!-- New Cat Section -->
+    <div class="section" id="newCatSection">
+        <div class="card">
+            <div class="card-title">🐈 About the New Cat</div>
+            
+            <div class="form-group">
+                <label class="form-label">Age</label>
+                <div class="radio-group" id="newAge">
+                    <div class="radio-option" onclick="selectRadio('newAge', 'kitten')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Kitten (under 1 year)</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newAge', 'young')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Young adult (1-3 years)</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newAge', 'adult')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Adult (4-7 years)</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newAge', 'senior')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Senior (8+ years)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Energy Level</label>
+                <div class="radio-group" id="newEnergy">
+                    <div class="radio-option" onclick="selectRadio('newEnergy', 'low')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Low - Mostly sleeps and relaxes</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newEnergy', 'medium')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Medium - Plays a few times daily</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newEnergy', 'high')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">High - Very playful and active</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Temperament</label>
+                <div class="radio-group" id="newTemperament">
+                    <div class="radio-option" onclick="selectRadio('newTemperament', 'shy')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Shy/Fearful - Hides from strangers</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newTemperament', 'calm')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Calm/Relaxed - Easy-going and chill</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newTemperament', 'confident')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Confident - Curious and outgoing</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newTemperament', 'territorial')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Territorial - Protective of space/toys</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">History with Other Cats</label>
+                <div class="radio-group" id="newHistory">
+                    <div class="radio-option" onclick="selectRadio('newHistory', 'positive')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Positive - Has lived with cats before</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newHistory', 'neutral')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Neutral - Limited exposure, no issues</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newHistory', 'negative')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Negative - History of cat aggression</div>
+                    </div>
+                    <div class="radio-option" onclick="selectRadio('newHistory', 'unknown')">
+                        <div class="radio-circle"></div>
+                        <div class="option-label">Unknown - Never lived with other cats</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="calculateResults()" id="newCatBtn" disabled>Calculate Compatibility</button>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div class="section" id="resultsSection">
+        
+        <!-- Score -->
+        <div class="score-card">
+            <div class="score-number" id="scoreNumber">0%</div>
+            <div class="score-label" id="scoreLabel">Compatibility Score</div>
+            <div class="score-desc" id="scoreDesc"></div>
+        </div>
+
+        <!-- Analysis -->
+        <div class="card">
+            <div class="card-title">📊 Compatibility Analysis</div>
+            <div id="analysisContainer">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="card">
+            <div class="card-title">💡 Recommendations</div>
+            <div id="recommendationsContainer">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Introduction Timeline -->
+        <div class="card" id="timelineCard">
+            <div class="card-title">📅 Introduction Timeline</div>
+            <p style="font-size:14px;color:var(--gray-700);margin-bottom:var(--space-4);">
+                If you decide to proceed, follow this gradual introduction plan:
+            </p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Week 1: Complete Separation</div>
+                        <div class="timeline-desc">Keep new cat in separate room. Swap bedding daily for scent exposure.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Week 2: Feeding on Opposite Sides of Door</div>
+                        <div class="timeline-desc">Create positive associations. Gradually move food bowls closer to door.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Week 3: Visual Contact Through Barrier</div>
+                        <div class="timeline-desc">Use baby gate or cracked door. Watch for relaxed body language.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Week 4+: Supervised Direct Contact</div>
+                        <div class="timeline-desc">Short sessions with escape routes. Increase time as comfort grows.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div style="display:flex;gap:var(--space-2);">
+            <button class="btn btn-secondary" onclick="restartAssessment()" style="flex:1;">Start Over</button>
+            <button class="btn btn-primary" onclick="saveResults()" style="flex:1;">Save Results</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a href="library.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a href="community.html" class="nav-item">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // MULTI-CAT COMPATIBILITY ASSESSMENT
+    // ══════════════════════════════════════════════════════════════
+
+    const assessmentData = {
+        currentAge: null,
+        currentEnergy: null,
+        currentTemperament: null,
+        currentHistory: null,
+        newAge: null,
+        newEnergy: null,
+        newTemperament: null,
+        newHistory: null
+    };
+
+    // ── Start Assessment ──
+    function startAssessment() {
+        showSection('currentCatSection');
+        updateProgress(1, 3);
+    }
+
+    // ── Show Section ──
+    function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    // ── Update Progress ──
+    function updateProgress(step, total) {
+        const percent = (step / total) * 100;
+        document.getElementById('progressBar').style.width = percent + '%';
+        document.getElementById('progressText').textContent = `Step ${step} of ${total}`;
+    }
+
+    // ── Select Radio ──
+    function selectRadio(groupId, value) {
+        const group = document.getElementById(groupId);
+        group.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+        
+        // Store value
+        const field = groupId.replace('current', '').replace('new', '').replace('Age', 'age').replace('Energy', 'energy').replace('Temperament', 'temperament').replace('History', 'history');
+        if (groupId.startsWith('current')) {
+            assessmentData[groupId] = value;
+        } else {
+            assessmentData[groupId] = value;
+        }
+        
+        // Check if section is complete
+        checkSectionComplete();
+    }
+
+    // ── Check Section Complete ──
+    function checkSectionComplete() {
+        // Check current cat section
+        const currentComplete = assessmentData.currentAge && 
+                               assessmentData.currentEnergy && 
+                               assessmentData.currentTemperament && 
+                               assessmentData.currentHistory;
+        
+        document.getElementById('currentCatBtn').disabled = !currentComplete;
+        
+        // Check new cat section
+        const newComplete = assessmentData.newAge && 
+                           assessmentData.newEnergy && 
+                           assessmentData.newTemperament && 
+                           assessmentData.newHistory;
+        
+        document.getElementById('newCatBtn').disabled = !newComplete;
+    }
+
+    // ── Go to New Cat ──
+    function goToNewCat() {
+        showSection('newCatSection');
+        updateProgress(2, 3);
+    }
+
+    // ── Calculate Results ──
+    function calculateResults() {
+        let score = 50; // Base score
+        const analysis = [];
+        const recommendations = [];
+
+        // Age compatibility
+        const ageScore = calculateAgeCompatibility();
+        score += ageScore.points;
+        if (ageScore.analysis) analysis.push(ageScore.analysis);
+
+        // Energy compatibility
+        const energyScore = calculateEnergyCompatibility();
+        score += energyScore.points;
+        if (energyScore.analysis) analysis.push(energyScore.analysis);
+
+        // Temperament compatibility
+        const temperamentScore = calculateTemperamentCompatibility();
+        score += temperamentScore.points;
+        if (temperamentScore.analysis) analysis.push(temperamentScore.analysis);
+
+        // History compatibility
+        const historyScore = calculateHistoryCompatibility();
+        score += historyScore.points;
+        if (historyScore.analysis) analysis.push(historyScore.analysis);
+
+        // Cap score at 0-100
+        score = Math.max(0, Math.min(100, score));
+
+        // Show results
+        displayResults(score, analysis);
+        showSection('resultsSection');
+        updateProgress(3, 3);
+    }
+
+    // ── Age Compatibility ──
+    function calculateAgeCompatibility() {
+        const current = assessmentData.currentAge;
+        const newCat = assessmentData.newAge;
+        
+        // Ideal: kitten with any, young with young/adult, adult with adult, senior with senior/adult
+        if (newCat === 'kitten') {
+            return {
+                points: 15,
+                analysis: {
+                    type: 'positive',
+                    title: '✓ Age Match: Excellent',
+                    text: 'Kittens are generally well-accepted by cats of all ages. Most adult cats are patient with kitten antics.'
+                }
+            };
+        }
+        
+        if (current === 'senior' && (newCat === 'young' || newCat === 'kitten')) {
+            return {
+                points: -15,
+                analysis: {
+                    type: 'warning',
+                    title: '⚠ Age Mismatch',
+                    text: 'High-energy young cats can stress senior cats. Consider an older, calmer companion instead.'
+                }
+            };
+        }
+        
+        if (current === newCat) {
+            return {
+                points: 10,
+                analysis: {
+                    type: 'positive',
+                    title: '✓ Similar Ages',
+                    text: 'Cats of similar ages often have compatible energy levels and play styles.'
+                }
+            };
+        }
+        
+        return { points: 5, analysis: null };
+    }
+
+    // ── Energy Compatibility ──
+    function calculateEnergyCompatibility() {
+        const current = assessmentData.currentEnergy;
+        const newCat = assessmentData.newEnergy;
+        
+        if (current === newCat) {
+            return {
+                points: 15,
+                analysis: {
+                    type: 'positive',
+                    title: '✓ Energy Match: Perfect',
+                    text: 'Matching energy levels mean they can play together without one cat overwhelming the other.'
+                }
+            };
+        }
+        
+        const energyLevels = { low: 1, medium: 2, high: 3 };
+        const diff = Math.abs(energyLevels[current] - energyLevels[newCat]);
+        
+        if (diff === 2) {
+            return {
+                points: -10,
+                analysis: {
+                    type: 'warning',
+                    title: '⚠ Energy Mismatch',
+                    text: 'Large energy differences can cause stress. The high-energy cat may pester the low-energy cat.'
+                }
+            };
+        }
+        
+        return { points: 5, analysis: null };
+    }
+
+    // ── Temperament Compatibility ──
+    function calculateTemperamentCompatibility() {
+        const current = assessmentData.currentTemperament;
+        const newCat = assessmentData.newTemperament;
+        
+        // Territorial cats are risky
+        if (current === 'territorial' || newCat === 'territorial') {
+            return {
+                points: -20,
+                analysis: {
+                    type: 'negative',
+                    title: '⚠️ Territorial Behavior',
+                    text: 'Territorial cats often struggle with new cats. Expect a longer, more challenging introduction period.'
+                }
+            };
+        }
+        
+        // Calm cats are ideal
+        if (current === 'calm' || newCat === 'calm') {
+            return {
+                points: 15,
+                analysis: {
+                    type: 'positive',
+                    title: '✓ Calm Temperament',
+                    text: 'Calm, easy-going cats tend to accept new companions more readily.'
+                }
+            };
+        }
+        
+        // Two confident cats
+        if (current === 'confident' && newCat === 'confident') {
+            return {
+                points: 5,
+                analysis: {
+                    type: 'warning',
+                    title: '⚠ Two Confident Personalities',
+                    text: 'Two bold cats may compete for dominance initially. Provide plenty of resources.'
+                }
+            };
+        }
+        
+        // Shy cats
+        if (current === 'shy' || newCat === 'shy') {
+            return {
+                points: 0,
+                analysis: {
+                    type: 'warning',
+                    title: 'ℹ️ Shy Cat Present',
+                    text: 'Shy cats need extra time and patience. Go very slowly with introductions.'
+                }
+            };
+        }
+        
+        return { points: 10, analysis: null };
+    }
+
+    // ── History Compatibility ──
+    function calculateHistoryCompatibility() {
+        const current = assessmentData.currentHistory;
+        const newCat = assessmentData.newHistory;
+        
+        if (current === 'positive' && newCat === 'positive') {
+            return {
+                points: 20,
+                analysis: {
+                    type: 'positive',
+                    title: '✓ Positive History',
+                    text: 'Both cats have successfully lived with other cats before - excellent predictor of success!'
+                }
+            };
+        }
+        
+        if (current === 'negative' || newCat === 'negative') {
+            return {
+                points: -25,
+                analysis: {
+                    type: 'negative',
+                    title: '⚠️ History of Aggression',
+                    text: 'Past cat aggression is a serious concern. Professional behaviorist consultation recommended.'
+                }
+            };
+        }
+        
+        if (current === 'positive' || newCat === 'positive') {
+            return {
+                points: 10,
+                analysis: {
+                    type: 'positive',
+                    title: '✓ Some Positive History',
+                    text: 'At least one cat has experience with multi-cat households - this helps!'
+                }
+            };
+        }
+        
+        return { points: 0, analysis: null };
+    }
+
+    // ── Display Results ──
+    function displayResults(score, analysis) {
+        // Update score
+        document.getElementById('scoreNumber').textContent = score + '%';
+        
+        let label, desc;
+        if (score >= 80) {
+            label = '🌟 Excellent Match!';
+            desc = 'These cats are highly compatible. Proceed with confidence using gradual introductions.';
+        } else if (score >= 60) {
+            label = '👍 Good Match';
+            desc = 'Compatibility is promising. Follow introduction guidelines carefully.';
+        } else if (score >= 40) {
+            label = '⚠️ Moderate Risk';
+            desc = 'Success is possible but will require patience and careful management.';
+        } else {
+            label = '❌ High Risk';
+            desc = 'This pairing has significant challenges. Consider alternative cats or consult a behaviorist.';
+        }
+        
+        document.getElementById('scoreLabel').textContent = label;
+        document.getElementById('scoreDesc').textContent = desc;
+        
+        // Render analysis
+        const container = document.getElementById('analysisContainer');
+        container.innerHTML = analysis.map(item => `
+            <div class="analysis-item ${item.type}">
+                <div class="analysis-title">${item.title}</div>
+                <div class="analysis-text">${item.text}</div>
+            </div>
+        `).join('');
+        
+        // Generate recommendations
+        generateRecommendations(score);
+    }
+
+    // ── Generate Recommendations ──
+    function generateRecommendations(score) {
+        const container = document.getElementById('recommendationsContainer');
+        let html = '';
+        
+        if (score >= 60) {
+            html += `
+                <div class="analysis-item positive">
+                    <div class="analysis-title">✓ Proceed with Introduction</div>
+                    <div class="analysis-text">
+                        Follow the 4-week gradual introduction timeline below. Don't rush - patience now prevents years of conflict.
+                    </div>
+                </div>
+            `;
+        }
+        
+        if (score < 60) {
+            html += `
+                <div class="analysis-item warning">
+                    <div class="analysis-title">⚠ Consider Alternatives</div>
+                    <div class="analysis-text">
+                        Visit local shelters to meet cats with different temperaments. A better match may be available.
+                    </div>
+                </div>
+            `;
+        }
+        
+        html += `
+            <div class="analysis-item">
+                <div class="analysis-title">💡 Resource Preparation</div>
+                <div class="analysis-text">
+                    Before bringing home new cat: Add 1+ litter box, separate food/water stations, extra hiding spots, and vertical space.
+                </div>
+            </div>
+            <div class="analysis-item">
+                <div class="analysis-title">📹 Monitor Interactions</div>
+                <div class="analysis-text">
+                    Use Catalyst's Multi-Cat Relationships tracker to log daily interactions and identify patterns.
+                </div>
+            </div>
+        `;
+        
+        if (score < 40) {
+            html += `
+                <div class="analysis-item negative">
+                    <div class="analysis-title">🚨 Behaviorist Consultation</div>
+                    <div class="analysis-text">
+                        Given the risk factors, consult a certified cat behaviorist (CCBC) before proceeding. They can create a customized plan.
+                    </div>
+                </div>
+            `;
+        }
+        
+        container.innerHTML = html;
+    }
+
+    // ── Restart Assessment ──
+    function restartAssessment() {
+        // Clear data
+        for (let key in assessmentData) {
+            assessmentData[key] = null;
+        }
+        
+        // Reset UI
+        document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+        document.getElementById('currentCatBtn').disabled = true;
+        document.getElementById('newCatBtn').disabled = true;
+        
+        // Go to intro
+        showSection('introSection');
+        updateProgress(0, 3);
+    }
+
+    // ── Save Results ──
+    function saveResults() {
+        const score = parseInt(document.getElementById('scoreNumber').textContent);
+        const result = {
+            date: new Date().toISOString(),
+            score: score,
+            data: assessmentData
+        };
+        
+        localStorage.setItem('catalyst_compatibility_assessment', JSON.stringify(result));
+        alert('✓ Assessment saved!\n\nYou can reference these results later when making your decision.');
+    }
+</script>
+
+</body>
+</html>

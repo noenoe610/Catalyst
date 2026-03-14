@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask the Expert - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5;
+            --primary-light: #D4BAF0;
+            --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA;
+            --primary-darker: #8B5FC7;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --premium: #F59E0B;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB;
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--primary); border-bottom: 2px solid var(--primary-dark);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--space-4); z-index: 100;
+        }
+        .back-btn {
+            width: 40px; height: 40px; border: none; background: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--white); border-radius: var(--radius-full); transition: all 0.2s;
+            font-size: 22px; text-decoration: none;
+        }
+        .back-btn:hover { background: var(--primary-dark); }
+        .top-bar-title { font-size: 17px; font-weight: 600; color: var(--white); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 600px; margin: 0 auto;
+            padding: 72px 16px 88px; min-height: 100vh;
+        }
+
+        /* ── Premium Banner ── */
+        .premium-banner {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+            border: 2px solid #D97706;
+            border-radius: var(--radius-lg); padding: var(--space-6);
+            text-align: center; margin-bottom: var(--space-4);
+            color: white;
+        }
+        .premium-icon {
+            font-size: 56px; margin-bottom: var(--space-2);
+        }
+        .premium-title {
+            font-size: 24px; font-weight: 700; margin-bottom: var(--space-2);
+        }
+        .premium-subtitle {
+            font-size: 15px; opacity: 0.95; margin-bottom: var(--space-4);
+        }
+        .btn-upgrade {
+            padding: 12px 32px; background: white;
+            color: var(--premium); border: 2px solid white;
+            border-radius: var(--radius-full); font-size: 15px;
+            font-weight: 700; cursor: pointer; font-family: inherit;
+            transition: all 0.2s;
+        }
+        .btn-upgrade:hover {
+            background: #FEF3C7; border-color: #FEF3C7;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6);
+            margin-bottom: var(--space-4); border: 2px solid var(--primary-light);
+        }
+        .card-title {
+            font-size: 18px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-4); display: flex; align-items: center;
+            gap: var(--space-2);
+        }
+
+        /* ── Category Tabs ── */
+        .category-tabs {
+            display: flex; gap: var(--space-2); margin-bottom: var(--space-4);
+            overflow-x: auto; padding-bottom: var(--space-2);
+        }
+        .category-tab {
+            padding: 8px 16px; background: var(--gray-100);
+            border: 2px solid var(--gray-200); border-radius: var(--radius-full);
+            font-size: 13px; font-weight: 600; color: var(--gray-700);
+            cursor: pointer; white-space: nowrap; transition: all 0.2s;
+            font-family: inherit;
+        }
+        .category-tab:hover {
+            background: var(--primary-bg); border-color: var(--primary-light);
+        }
+        .category-tab.active {
+            background: var(--primary); border-color: var(--primary-dark);
+            color: white;
+        }
+
+        /* ── Expert Q&A ── */
+        .qa-list {
+            display: flex; flex-direction: column; gap: var(--space-4);
+        }
+        .qa-item {
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: var(--space-4);
+        }
+        .qa-item:last-child {
+            border-bottom: none; padding-bottom: 0;
+        }
+        .question-header {
+            display: flex; gap: var(--space-3); margin-bottom: var(--space-3);
+        }
+        .question-icon {
+            width: 40px; height: 40px; background: var(--primary-bg);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .question-content {
+            flex: 1;
+        }
+        .question-text {
+            font-size: 16px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+        .question-meta {
+            font-size: 12px; color: var(--gray-500);
+        }
+        .answer-header {
+            display: flex; gap: var(--space-3); margin-bottom: var(--space-3);
+            padding: var(--space-3); background: var(--primary-bg);
+            border-radius: var(--radius-md);
+        }
+        .expert-avatar {
+            width: 48px; height: 48px; background: var(--primary);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 24px; flex-shrink: 0;
+            border: 2px solid var(--primary-dark);
+        }
+        .expert-info {
+            flex: 1;
+        }
+        .expert-name {
+            font-size: 14px; font-weight: 700; color: var(--gray-900);
+        }
+        .expert-title {
+            font-size: 12px; color: var(--primary-darker); font-weight: 600;
+        }
+        .answer-text {
+            font-size: 15px; color: var(--gray-700); line-height: 1.7;
+            padding-left: 63px;
+        }
+
+        /* ── Question Form ── */
+        .form-group {
+            margin-bottom: var(--space-4);
+        }
+        .form-label {
+            font-size: 14px; font-weight: 600; color: var(--gray-900);
+            margin-bottom: var(--space-2); display: block;
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%; padding: 12px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md); font-size: 14px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none; border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+        .form-textarea {
+            min-height: 120px; resize: vertical;
+        }
+        .btn-submit {
+            width: 100%; padding: 14px; background: var(--gray-300);
+            border: 2px solid var(--gray-400); color: var(--gray-600);
+            border-radius: var(--radius-full); font-size: 15px; font-weight: 600;
+            cursor: not-allowed; font-family: inherit;
+            position: relative;
+        }
+        .btn-submit::after {
+            content: '🔒 Premium Feature';
+            position: absolute; right: 16px; top: 50%;
+            transform: translateY(-50%); font-size: 12px;
+        }
+
+        /* ── Info Box ── */
+        .info-box {
+            background: #DBEAFE; border: 2px solid #3B82F6;
+            border-radius: var(--radius-md); padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .info-title {
+            font-size: 14px; font-weight: 700; color: #1E40AF;
+            margin-bottom: var(--space-2); display: flex;
+            align-items: center; gap: var(--space-2);
+        }
+        .info-text {
+            font-size: 13px; color: #1E40AF; line-height: 1.6;
+        }
+
+        /* ── Stats ── */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3); margin-bottom: var(--space-4);
+        }
+        .stat-box {
+            background: var(--primary-bg); border: 2px solid var(--primary-light);
+            border-radius: var(--radius-md); padding: var(--space-4);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 28px; font-weight: 700; color: var(--primary-darker);
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 12px; color: var(--gray-600); font-weight: 600;
+        }
+
+        /* ── Bottom Nav ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); border-top: 2px solid var(--primary-dark);
+            padding: var(--space-2) 0; z-index: 100;
+        }
+        .nav-container {
+            display: flex; justify-content: space-around; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .nav-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: var(--space-1); padding: var(--space-2); cursor: pointer;
+            color: rgba(255,255,255,0.7); transition: all 0.2s;
+            border-radius: var(--radius-md); text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-dark); color: var(--white); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div class="top-bar-title">Ask the Expert</div>
+    <div style="width:40px"></div>
+</div>
+
+<!-- Container -->
+<div class="container">
+
+    <!-- Premium Banner -->
+    <div class="premium-banner">
+        <div class="premium-icon">👨‍⚕️</div>
+        <div class="premium-title">Ask the Expert</div>
+        <div class="premium-subtitle">
+            Get personalized advice from certified cat behaviorists & veterinarians
+        </div>
+        <button class="btn-upgrade" onclick="showUpgradeModal()">Unlock Premium Access</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Questions Answered</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">24hr</div>
+            <div class="stat-label">Avg Response</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Satisfaction</div>
+        </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box">
+        <div class="info-title">ℹ️ Demo Mode</div>
+        <div class="info-text">
+            Below are sample questions and expert answers to show how this feature works. 
+            Premium members can submit their own questions and get personalized responses from our expert team.
+        </div>
+    </div>
+
+    <!-- Ask Question Form -->
+    <div class="card">
+        <div class="card-title">💬 Ask Your Question</div>
+        
+        <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" disabled>
+                <option>Select a category...</option>
+                <option>Behavior Issues</option>
+                <option>Health & Medical</option>
+                <option>Nutrition & Diet</option>
+                <option>Multi-Cat Households</option>
+                <option>Training & Enrichment</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Your Question</label>
+            <textarea class="form-textarea" placeholder="Describe your situation in detail..." disabled></textarea>
+        </div>
+
+        <button class="btn-submit">Submit Question</button>
+    </div>
+
+    <!-- Sample Q&A -->
+    <div class="card">
+        <div class="card-title">📚 Sample Expert Answers</div>
+        
+        <div class="category-tabs">
+            <button class="category-tab active" onclick="filterCategory('all')">All</button>
+            <button class="category-tab" onclick="filterCategory('behavior')">Behavior</button>
+            <button class="category-tab" onclick="filterCategory('health')">Health</button>
+            <button class="category-tab" onclick="filterCategory('nutrition')">Nutrition</button>
+            <button class="category-tab" onclick="filterCategory('multicat')">Multi-Cat</button>
+        </div>
+
+        <div class="qa-list" id="qaList">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">My Solution</div>
+        </a>
+        <a href="library.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">Library</div>
+        </a>
+        <a href="community.html" class="nav-item">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Community</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">🐱</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // ASK THE EXPERT (DEMO)
+    // ══════════════════════════════════════════════════════════════
+
+    const SAMPLE_QA = [
+        {
+            category: 'behavior',
+            question: 'My cat refuses to use the litter box and is peeing on my bed. What should I do?',
+            askedBy: 'Sarah M.',
+            expert: {
+                name: 'Dr. Sarah Martinez',
+                title: 'Certified Cat Behavior Consultant (CCBC)',
+                avatar: '👩‍⚕️'
+            },
+            answer: 'First, rule out medical issues with a vet visit - urinary tract infections and bladder stones commonly cause litter box avoidance. If health is clear, assess the litter box setup: you need one box per cat plus one extra, scooped daily, in quiet low-traffic areas. Try different litter types (most cats prefer unscented clumping), ensure boxes are large enough, and clean soiled bedding with enzymatic cleaner. Consider if recent stress (new pet, move, schedule change) triggered this. Block bed access temporarily and provide attractive litter alternatives.'
+        },
+        {
+            category: 'multicat',
+            question: 'How do I introduce a new kitten to my 8-year-old cat?',
+            askedBy: 'James L.',
+            expert: {
+                name: 'Dr. Emily Chen',
+                title: 'Veterinary Behaviorist, DVM',
+                avatar: '👨‍⚕️'
+            },
+            answer: 'Slow introductions are crucial - rushing causes long-term conflict. Start with complete separation: keep kitten in one room for 3-7 days. Swap bedding between cats so they learn each other\'s scent. Feed them on opposite sides of a closed door. After a week, try sight-swapping (older cat explores kitten\'s room while kitten explores house). Next, do supervised visual contact through a baby gate while both get treats. Only allow direct contact when both cats are calm and show positive body language. This process typically takes 2-4 weeks. Patience now prevents years of stress.'
+        },
+        {
+            category: 'health',
+            question: 'My cat has been vomiting hairballs 2-3 times per week. Is this normal?',
+            askedBy: 'Rachel K.',
+            expert: {
+                name: 'Dr. Michael Roberts',
+                title: 'Feline Medicine Specialist, DVM',
+                avatar: '👨‍⚕️'
+            },
+            answer: 'While occasional hairballs are normal, 2-3 times weekly is excessive and warrants veterinary attention. This frequency can indicate underlying issues like inflammatory bowel disease, food allergies, or excessive grooming due to stress or skin problems. Schedule a vet exam to rule out medical causes. Prevention strategies include: daily brushing (especially for long-haired cats), hairball-control diet with increased fiber, ensuring adequate hydration with water fountains, and trying hairball remedies like petroleum-based lubricants. If grooming is excessive, address potential anxiety triggers. Don\'t dismiss frequent vomiting as "just hairballs" - get it checked.'
+        },
+        {
+            category: 'nutrition',
+            question: 'Should I feed my cat wet food, dry food, or a combination? She\'s 5 years old and indoor-only.',
+            askedBy: 'David P.',
+            expert: {
+                name: 'Dr. Jennifer Williams',
+                title: 'Veterinary Nutritionist, DVM',
+                avatar: '👩‍⚕️'
+            },
+            answer: 'For most cats, a combination works best, but wet food should be the primary portion. Cats have a low thirst drive and evolved getting moisture from prey - wet food (75-80% water) better mimics this. Indoor cats especially benefit since they\'re prone to urinary issues and obesity. I recommend 70-80% wet food, 20-30% high-quality dry as enrichment or convenience. Choose wet foods with real meat as first ingredient, minimal carbs, and no by-products. Dry food helps with dental health if large-kibble formulas are used. Avoid free-feeding dry - measure portions and feed scheduled meals. For a 10lb indoor cat, roughly 200-250 calories daily split between 2-3 meals.'
+        },
+        {
+            category: 'behavior',
+            question: 'My cat attacks my ankles when I walk past. Is she being aggressive or is this play?',
+            askedBy: 'Lisa T.',
+            expert: {
+                name: 'Dr. Sarah Martinez',
+                title: 'Certified Cat Behavior Consultant (CCBC)',
+                avatar: '👩‍⚕️'
+            },
+            answer: 'This is almost always predatory play behavior, not true aggression - your moving ankles trigger her hunting instincts. Common in young cats or those lacking adequate play outlets. The solution: redirect this energy appropriately. Schedule 2-3 interactive play sessions daily (10-15 min each) with wand toys, letting her "catch" the prey at the end. Tire her out before times she typically ambushes (morning routine, evening). Ignore ankle attacks completely - any reaction (even negative) reinforces behavior. Wear tall socks temporarily. Provide environmental enrichment: puzzle feeders, cat TV, window perches. As her play needs are met through appropriate channels, ankle attacks should decrease significantly within 2-3 weeks.'
+        },
+        {
+            category: 'health',
+            question: 'How often should I take my healthy adult cat to the vet?',
+            askedBy: 'Thomas B.',
+            expert: {
+                name: 'Dr. Michael Roberts',
+                title: 'Feline Medicine Specialist, DVM',
+                avatar: '👨‍⚕️'
+            },
+            answer: 'For healthy adult cats (1-7 years), annual wellness exams are recommended. For senior cats (7-11 years), increase to twice yearly since aging cats can develop issues rapidly. Geriatric cats (11+ years) benefit from exams every 4-6 months. These visits aren\'t just vaccine boosters - we perform physical exams, check weight trends, palpate for abnormalities, and recommend age-appropriate bloodwork. Many serious conditions (kidney disease, hyperthyroidism, diabetes) show no outward signs until advanced. Annual bloodwork starting at age 7 catches these early when most treatable. Don\'t wait for visible illness - cats hide symptoms instinctively. Prevention and early detection dramatically improve outcomes and lifespan.'
+        },
+        {
+            category: 'multicat',
+            question: 'My two cats suddenly started fighting after 3 years of getting along. What changed?',
+            askedBy: 'Amanda R.',
+            expert: {
+                name: 'Dr. Emily Chen',
+                title: 'Veterinary Behaviorist, DVM',
+                avatar: '👨‍⚕️'
+            },
+            answer: 'Sudden aggression after peaceful coexistence often has an underlying trigger. Common causes: redirected aggression (one cat was startled/stressed and redirected to the other), pain or illness making one cat irritable, environmental changes (new furniture, construction noise, outdoor cats visible through windows), or social maturity (cats reach full social maturity around 2-4 years and relationships can shift). First step: vet check for both cats - pain causes aggression. Then temporarily separate them with scent-swapping and reintroduction protocol as if they\'re new to each other. Increase resources (litter boxes, food stations, perches) to reduce competition. Use Feliway diffusers to reduce stress. If fighting persists, consult a veterinary behaviorist - medication may be needed alongside behavior modification.'
+        },
+        {
+            category: 'nutrition',
+            question: 'My cat is overweight (15 lbs, should be 10). How do I help her lose weight safely?',
+            askedBy: 'Karen S.',
+            expert: {
+                name: 'Dr. Jennifer Williams',
+                title: 'Veterinary Nutritionist, DVM',
+                avatar: '👩‍⚕️'
+            },
+            answer: 'Weight loss must be gradual - rapid loss causes hepatic lipidosis (fatty liver disease), which can be fatal. Target 1-2% body weight loss per month, so about 0.15-0.3 lbs monthly for your cat. Calculate calories needed for target weight: roughly 20 calories per pound of ideal weight = 200 cal/day for a 10lb goal. Measure all food precisely, no free-feeding. Switch to high-protein, low-carb diet (look for prescription weight loss formulas). Divide into 3-4 small meals to maintain metabolism. Add play: 2-3 sessions daily with wand toys. Use puzzle feeders to slow eating and provide mental stimulation. Weigh monthly - if no loss after 4 weeks, reduce calories by 10%. Never cut food by more than 20% at once. Work with your vet throughout this 8-12 month process.'
+        },
+        {
+            category: 'behavior',
+            question: 'My cat yowls loudly at night and keeps the whole house awake. How can I stop this?',
+            askedBy: 'Robert H.',
+            expert: {
+                name: 'Dr. Sarah Martinez',
+                title: 'Certified Cat Behavior Consultant (CCBC)',
+                avatar: '👩‍⚕️'
+            },
+            answer: 'Nighttime vocalization has several potential causes. First: rule out medical issues (hyperthyroidism in older cats, cognitive dysfunction in seniors, pain). If health is fine, this is usually attention-seeking or unspent energy. Solutions: tire her out before bed with 15-20 min play session. Feed largest meal at bedtime (mimics natural hunt-eat-sleep cycle). Ignore nighttime yowling completely - any response reinforces it. Provide environmental enrichment during day: window perches, puzzle toys, cat TV. If she wakes you successfully even once, you\'ve reset progress. For senior cats with cognitive issues, leaving lights on and using calming pheromones helps. Consistency is crucial - behavior often worsens briefly before improving as she tests boundaries.'
+        },
+        {
+            category: 'health',
+            question: 'What are the signs that my cat might be in pain? She seems to hide it well.',
+            askedBy: 'Michelle G.',
+            expert: {
+                name: 'Dr. Michael Roberts',
+                title: 'Feline Medicine Specialist, DVM',
+                avatar: '👨‍⚕️'
+            },
+            answer: 'You\'re right that cats hide pain instinctively - a survival mechanism since showing weakness attracts predators. Subtle signs include: decreased activity or reluctance to jump, changes in grooming (over-grooming painful areas or neglecting grooming), altered social behavior (hiding more, less affectionate), changes in facial expression (squinted eyes, ears back, tense whiskers), altered posture (hunched, tense), appetite changes, litter box avoidance if elimination hurts, and increased vocalization. Watch for changes in routine behaviors. Senior cats often have arthritis pain - if your older cat no longer jumps on furniture, this isn\'t "just aging," it\'s treatable pain. Video your cat\'s typical behavior to show your vet. Pain management dramatically improves quality of life. When in doubt, get a vet exam - better to be cautious.'
+        }
+    ];
+
+    let activeFilter = 'all';
+
+    // ── Initialize ──
+    function init() {
+        renderQA();
+    }
+
+    // ── Filter Category ──
+    function filterCategory(category) {
+        activeFilter = category;
+        
+        // Update tab styles
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        renderQA();
+    }
+
+    // ── Render Q&A ──
+    function renderQA() {
+        const container = document.getElementById('qaList');
+        const filtered = activeFilter === 'all' 
+            ? SAMPLE_QA 
+            : SAMPLE_QA.filter(qa => qa.category === activeFilter);
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div style="text-align:center;padding:40px;color:var(--gray-500);">
+                    No sample questions in this category yet
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filtered.map(qa => `
+            <div class="qa-item">
+                <div class="question-header">
+                    <div class="question-icon">❓</div>
+                    <div class="question-content">
+                        <div class="question-text">${qa.question}</div>
+                        <div class="question-meta">Asked by ${qa.askedBy} • ${getCategoryLabel(qa.category)}</div>
+                    </div>
+                </div>
+                
+                <div class="answer-header">
+                    <div class="expert-avatar">${qa.expert.avatar}</div>
+                    <div class="expert-info">
+                        <div class="expert-name">${qa.expert.name}</div>
+                        <div class="expert-title">${qa.expert.title}</div>
+                    </div>
+                </div>
+                
+                <div class="answer-text">${qa.answer}</div>
+            </div>
+        `).join('');
+    }
+
+    // ── Get Category Label ──
+    function getCategoryLabel(category) {
+        const labels = {
+            'behavior': 'Behavior',
+            'health': 'Health & Medical',
+            'nutrition': 'Nutrition',
+            'multicat': 'Multi-Cat Households'
+        };
+        return labels[category] || category;
+    }
+
+    // ── Show Upgrade Modal ──
+    function showUpgradeModal() {
+        alert('Premium Feature\n\nAsk the Expert is available to Premium subscribers.\n\nPremium includes:\n✓ Unlimited expert questions\n✓ 24-hour response guarantee\n✓ Access to certified behaviorists & vets\n✓ Private consultations\n✓ Priority support\n\nUpgrade to Premium for $9.99/month or $99/year!\n\n(This is a demo - no actual payment required)');
+    }
+
+    // ── Initialize ──
+    init();
+</script>
+
+</body>
+</html>

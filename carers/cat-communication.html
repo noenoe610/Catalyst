@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Communication Deep Dive - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">💬</div>
+        <h1 class="carer-title">Cat Communication Deep Dive</h1>
+        <p class="carer-subtitle">Understanding how cats "talk" — vocalizations, body language, and scent</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: How Cats Communicate</h3>
+            <ul>
+                <li><strong>Vocalizations (meows, purrs, hisses):</strong> Mostly used with humans, not other cats</li>
+                <li><strong>Body language (tail, ears, posture):</strong> Primary way cats talk to each other</li>
+                <li><strong>Scent (rubbing, scratching, spraying):</strong> Invisible "messages" we can't detect</li>
+                <li><strong>Context matters:</strong> Same behavior can mean different things in different situations</li>
+            </ul>
+        </div>
+        
+        <!-- Vocalizations -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔊</span>
+                <h2 class="section-title">Vocalizations: What Each Sound Means</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Adult cats rarely meow at other cats — they've learned meowing works on humans (we respond!). Each sound has a purpose.</p>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😺</div>
+                        <div class="card-title">Meow</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> "Hey, pay attention to me!"<br>
+                        <strong>Context matters:</strong>
+                        <ul style="margin-top: 8px; margin-bottom: 0;">
+                            <li><strong>Short meow:</strong> Greeting, acknowledgment</li>
+                            <li><strong>Multiple meows:</strong> Excited greeting (you just got home!)</li>
+                            <li><strong>Mid-pitch meow:</strong> Request (food, play, door opening)</li>
+                            <li><strong>Drawn-out "mrraaaow":</strong> Demand or complaint</li>
+                            <li><strong>Low-pitch "mrow":</strong> Complaint, protest</li>
+                            <li><strong>High-pitch "MEOW!":</strong> Pain, distress, urgent need</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐱</div>
+                        <div class="card-title">Purr</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> Usually contentment, but NOT always!<br>
+                        <strong>Context matters:</strong>
+                        <ul style="margin-top: 8px; margin-bottom: 0;">
+                            <li><strong>Soft, steady purr (relaxed body):</strong> Happy, content</li>
+                            <li><strong>Purr while kneading:</strong> Very content, "making biscuits" = happy kittenhood memory</li>
+                            <li><strong>Purr at vet or when sick:</strong> Self-soothing, anxious purring (vibration = calming)</li>
+                            <li><strong>Loud purr + headbutting:</strong> Demanding attention or food</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😾</div>
+                        <div class="card-title">Hiss / Growl / Spit</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> "Back off! I'm scared/threatened!"<br>
+                        <strong>Context:</strong>
+                        <ul style="margin-top: 8px; margin-bottom: 0;">
+                            <li><strong>Hiss:</strong> Warning — "Don't come closer"</li>
+                            <li><strong>Growl:</strong> Serious threat — "I will fight if you push me"</li>
+                            <li><strong>Spit:</strong> Sudden fear response — defensive surprise</li>
+                        </ul>
+                        <strong style="display: block; margin-top: 8px;">Response:</strong> Give space. Cat is scared, not "mean."
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐦</div>
+                        <div class="card-title">Chirp / Chatter</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> Excitement + frustration (prey drive activated)<br>
+                        <strong>When it happens:</strong> Watching birds/squirrels through window, seeing toy just out of reach<br>
+                        <strong>Why:</strong> Instinctive hunting behavior — "SO close but can't catch it!"
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😿</div>
+                        <div class="card-title">Yowl / Wail</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> Distress, confusion, or mating call<br>
+                        <strong>Context:</strong>
+                        <ul style="margin-top: 8px; margin-bottom: 0;">
+                            <li><strong>Night yowling (seniors):</strong> Cognitive decline, confusion, dementia</li>
+                            <li><strong>Caterwauling (intact cats):</strong> Mating call (spay/neuter stops this!)</li>
+                            <li><strong>Yowl before vomiting:</strong> Nausea warning</li>
+                            <li><strong>Territorial yowl:</strong> Warning to other cats through window</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🗣️</div>
+                        <div class="card-title">Trill / Chirrup</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> Friendly greeting, "follow me!"<br>
+                        <strong>When it happens:</strong>
+                        <ul style="margin-top: 8px; margin-bottom: 0;">
+                            <li>Mother cat calling kittens</li>
+                            <li>Cat greeting you after absence</li>
+                            <li>Cat leading you somewhere (often to food bowl!)</li>
+                        </ul>
+                        <strong style="display: block; margin-top: 8px;">Sound:</strong> Short, rolling "brrrp" or "prrt" sound
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 FUN FACT</h4>
+                    <ul>
+                        <li><strong>Cats develop unique "languages" with their humans</strong> — Your cat's meows are tailored to what gets YOUR attention. Other cats don't understand your cat's specific meows, but you do!</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Body Language -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐈</span>
+                <h2 class="section-title">Body Language: Reading the Silent Signals</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Body language is how cats communicate with each other. Learn to read it and you'll understand your cat better than they understand themselves.</p>
+                
+                <h3>Tail Position</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Tail Position</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Straight up (vertical)</strong></td>
+                            <td>Happy, confident, friendly greeting. "Hello, I'm glad to see you!"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Straight up with hooked tip (question mark)</strong></td>
+                            <td>Playful, curious, friendly but unsure. "Want to play?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Puffed up (bottlebrush)</strong></td>
+                            <td>Frightened, trying to look bigger. "I'm scared but ready to fight!"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low or tucked under body</strong></td>
+                            <td>Fearful, submissive, anxious. "I'm scared, don't hurt me."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Slowly swishing side to side</strong></td>
+                            <td>Focused, hunting mode, or mildly annoyed. Context matters!</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Whipping/thrashing</strong></td>
+                            <td>Agitated, overstimulated, angry. "Stop petting me NOW."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wrapped around another cat</strong></td>
+                            <td>Affection, bonding. Rare — only with trusted companions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="margin-top: 32px;">Ears</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Ear Position</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Forward, slightly tilted</strong></td>
+                            <td>Alert, curious, interested. "What's that?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fully forward, wide</strong></td>
+                            <td>Very interested, focused, friendly attention.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sideways ("airplane ears")</strong></td>
+                            <td>Nervous, uncertain, defensive. "I'm not sure about this."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flat back against head</strong></td>
+                            <td>Scared, aggressive, ready to fight. "Back off or I'll attack!"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Twitching/swiveling</strong></td>
+                            <td>Listening, tracking sounds. Cats can move ears independently!</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="margin-top: 32px;">Eyes & Pupils</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Eye Signal</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Slow blink</strong></td>
+                            <td>Trust, affection, relaxation. "I love you." (Blink back!)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dilated pupils (large, black)</strong></td>
+                            <td>Excited (play), fearful (danger), or pain. Context matters!</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Constricted pupils (slits)</strong></td>
+                            <td>Tense, aggressive, or bright light. "I'm annoyed/threatened."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Staring (direct eye contact)</strong></td>
+                            <td>Challenge, threat. Cats view direct stares as aggressive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Avoiding eye contact</strong></td>
+                            <td>Submission, respect, politeness. "I'm not a threat."</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="margin-top: 32px;">Overall Posture</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😌</div>
+                        <div class="card-title">Relaxed Cat</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Body:</strong> Loose, lying down or sitting calmly<br>
+                        <strong>Tail:</strong> Relaxed, maybe gently curled<br>
+                        <strong>Ears:</strong> Forward or casually swiveling<br>
+                        <strong>Eyes:</strong> Half-closed or slow blinking<br>
+                        <strong>Whiskers:</strong> Relaxed, not stiff
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😠</div>
+                        <div class="card-title">Aggressive Cat</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Body:</strong> Stiff, leaning forward, fur standing up<br>
+                        <strong>Tail:</strong> Low and stiff, or puffed and low<br>
+                        <strong>Ears:</strong> Flat back against head<br>
+                        <strong>Eyes:</strong> Constricted pupils, staring<br>
+                        <strong>Whiskers:</strong> Forward, tense<br>
+                        <strong>Sounds:</strong> Growling, hissing
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😨</div>
+                        <div class="card-title">Scared Cat</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Body:</strong> Crouched low, trying to appear small, or arched back (defensive)<br>
+                        <strong>Tail:</strong> Tucked under body or puffed (bottlebrush)<br>
+                        <strong>Ears:</strong> Flat back (scared) or sideways (uncertain)<br>
+                        <strong>Eyes:</strong> Wide, dilated pupils<br>
+                        <strong>Whiskers:</strong> Back against face<br>
+                        <strong>Sounds:</strong> Hissing (if cornered)
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">😸</div>
+                        <div class="card-title">Playful Cat</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Body:</strong> Wiggling butt, pouncing stance, sudden running<br>
+                        <strong>Tail:</strong> Up with hooked tip (question mark), or twitching excitedly<br>
+                        <strong>Ears:</strong> Forward, alert<br>
+                        <strong>Eyes:</strong> Wide, dilated (excitement), focused on "prey"<br>
+                        <strong>Sounds:</strong> Chirping, short meows
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Scent Communication -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">👃</span>
+                <h2 class="section-title">Scent Communication: The Invisible Language</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Scent is the PRIMARY way cats communicate with other cats. We can't smell it, but they're leaving "messages" everywhere.</p>
+                
+                <h3>Scent Glands & Behaviors</h3>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🤗</div>
+                        <div class="card-title">Head Rubbing / Bunting</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Where:</strong> Scent glands on cheeks, forehead, chin<br>
+                        <strong>What it means:</strong> "You're mine. You're safe. I love you."<br>
+                        <strong>Function:</strong> Marking you with their scent (claiming you as family), also gathering YOUR scent
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐾</div>
+                        <div class="card-title">Scratching</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Where:</strong> Scent glands between toe pads<br>
+                        <strong>What it means:</strong> "This is MY territory."<br>
+                        <strong>Function:</strong> Visual marker (scratch marks) + scent marker. Dual communication!
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">💦</div>
+                        <div class="card-title">Spraying (Urine Marking)</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>What it means:</strong> Territorial claim, stress response, or mating advertisement<br>
+                        <strong>How it looks:</strong> Tail quivers, cat backs up to vertical surface, sprays small amount<br>
+                        <strong>Different from litter box accidents:</strong> Spray = vertical surfaces. Accident = horizontal surfaces.<br>
+                        <strong>Solution:</strong> Spay/neuter (stops 90% of spraying). If persists, reduce stress, add litter boxes.
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon">🍑</div>
+                        <div class="card-title">Rubbing Body/Tail on Objects</div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Where:</strong> Scent glands along flanks, base of tail<br>
+                        <strong>What it means:</strong> Claiming territory, creating "scent map" of safe zones<br>
+                        <strong>Why on YOU:</strong> Mixing your scent with theirs = you're part of their "colony"
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>💡 WHY CATS RUB ON NEW THINGS</h4>
+                    <ul>
+                        <li><strong>New furniture, bags, shoes:</strong> They're making it "smell right" — adding their scent to integrate it into their territory</li>
+                        <li><strong>After you shower:</strong> You smell WRONG (no cat scent!). They're "fixing" you by re-marking you</li>
+                        <li><strong>When you pet another cat:</strong> They smell the intruder! Rubbing = covering up that scent with theirs</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Other Communication -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐾</span>
+                <h2 class="section-title">Other Communication Methods</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Kneading ("Making Biscuits")</h3>
+                <p><strong>What it is:</strong> Pushing paws in/out rhythmically on soft surface (you, blanket, bed)</p>
+                <p><strong>What it means:</strong></p>
+                <ul>
+                    <li>Contentment, comfort, happiness</li>
+                    <li>Kitten behavior (kittens knead mother's belly to stimulate milk flow)</li>
+                    <li>Marking you with scent (paw pads have scent glands)</li>
+                    <li>Self-soothing when stressed</li>
+                </ul>
+                
+                <h3 style="margin-top: 24px;">Bringing You "Gifts" (Dead Prey)</h3>
+                <p><strong>What it means (theories):</strong></p>
+                <ul>
+                    <li><strong>Teaching:</strong> Mother cats bring prey to teach kittens to hunt. Your cat thinks you're a bad hunter and is trying to help!</li>
+                    <li><strong>Sharing resources:</strong> "We're family, I provide for the colony."</li>
+                    <li><strong>Safe storage:</strong> Bringing prey to safe location (your home = safe den)</li>
+                </ul>
+                <p><strong>Response:</strong> Don't punish! Thank cat, dispose of prey when cat's not looking. It's a compliment (sort of).</p>
+                
+                <h3 style="margin-top: 24px;">Showing You Their Belly</h3>
+                <p><strong>What it means:</strong> "I trust you SO much." Belly = most vulnerable area.</p>
+                <p><strong>IMPORTANT:</strong> This is NOT an invitation to pet the belly! Most cats HATE belly rubs (instinct = protect vulnerable organs). It's a display of trust, not a request for touch.</p>
+                <p><strong>Exception:</strong> Some cats do like belly rubs. Know your cat!</p>
+                
+                <h3 style="margin-top: 24px;">Following You Everywhere</h3>
+                <p><strong>What it means:</strong></p>
+                <ul>
+                    <li>Bonded to you, wants to be near you</li>
+                    <li>Curiosity (what are you doing?)</li>
+                    <li>Seeking attention, play, food</li>
+                    <li>Separation anxiety (if excessive, constant meowing)</li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>Meows are for humans</strong> — Cats rarely meow at each other (except kittens to mother)</li>
+                        <li><strong>Body language is primary</strong> — Tail, ears, posture tell you cat's true feelings</li>
+                        <li><strong>Context matters</strong> — Same behavior (purr, tail swish) can mean different things</li>
+                        <li><strong>Slow blinks = love</strong> — Blink back to say "I love you too"</li>
+                        <li><strong>Scent is invisible communication</strong> — Rubbing, scratching, spraying = territory marking</li>
+                        <li><strong>Belly display ≠ belly rub request</strong> — It's trust, not invitation (usually!)</li>
+                        <li><strong>Cats develop unique "languages" with you</strong> — Your cat's meows are tailored to YOU</li>
+                        <li><strong>Watch tail + ears together</strong> — Combined signals give full picture</li>
+                        <li><strong>Hissing = fear, not meanness</strong> — Give cat space when scared</li>
+                        <li><strong>Kneading = happy cat</strong> — Even if claws hurt, it's a compliment!</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> Cats are constantly communicating — we just need to learn their language. Pay attention to vocalizations, body language, and context, and you'll understand your cat better than ever.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Bradshaw, John. <em>Cat Sense: How the New Feline Science Can Make You a Better Friend to Your Pet.</em> Basic Books, 2013.</li>
+            <li>Ellis, Sarah & John Bradshaw. <em>The Trainable Cat.</em> Basic Books, 2016.</li>
+            <li>American College of Veterinary Behaviorists. <em>Decoding Your Cat.</em> Houghton Mifflin Harcourt, 2020.</li>
+            <li>International Cat Care. "Cat Communication." <em>icatcare.org</em>, 2024.</li>
+            <li>Galaxy, Jackson. <em>Total Cat Mojo.</em> TarcherPerigee, 2017.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This helped me understand my cat!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😺 I tried the slow blink!</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_communication') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_communication');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_communication', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_communication') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Cat Communication Deep Dive - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

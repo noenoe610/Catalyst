@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Pet Introduction Best Practices - Catalyst Cat Care</title>
+    <link rel="stylesheet" href="../css/styles-v2.css">
+</head>
+<body>
+<div class="container">
+    <div class="back-nav">
+        <a href="../../dashboard.html#library" class="back-link">← Back to Knowledge Library</a>
+    </div>
+    
+    <div class="carer-header">
+        <div class="carer-icon">🐱🐶</div>
+        <h1 class="carer-title">Multi-Pet Introduction Best Practices</h1>
+        <p class="carer-subtitle">Slow, gradual introductions for peaceful multi-pet households</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+            <span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span>
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            🖨️ Print
+        </button>
+        <button class="action-btn" onclick="openShareModal()">
+            📤 Share
+        </button>
+    </div>
+    
+    <div class="content-card">
+        
+        <!-- Quick Summary -->
+        <div class="quick-summary">
+            <h3>⚡ Quick Summary: The Golden Rules</h3>
+            <ul>
+                <li><strong>SLOW is the only speed</strong> — Rushing = fights, fear, permanent tension. Plan for 2-8 weeks minimum.</li>
+                <li><strong>Never force interaction</strong> — Let them choose when to meet. Forced = trauma.</li>
+                <li><strong>Separation first</strong> — New pet gets their own room for 1-2 weeks. No face-to-face yet.</li>
+                <li><strong>Scent swap before sight</strong> — Let them smell each other before seeing each other.</li>
+            </ul>
+        </div>
+        
+        <!-- Why Slow Matters -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🐌</span>
+                <h2 class="section-title">Why Slow Introductions Matter</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p>Cats are territorial. Dogs can be predatory or overly enthusiastic. First impressions matter — a bad introduction can create permanent enemies.</p>
+                
+                <div class="warning-box">
+                    <h4>⚠️ WHAT HAPPENS WHEN YOU RUSH</h4>
+                    <ul>
+                        <li><strong>Immediate fight</strong> — Resident cat feels invaded, attacks new pet</li>
+                        <li><strong>Fear imprinting</strong> — New pet associates resident with danger, hides forever</li>
+                        <li><strong>Territorial marking</strong> — Peeing outside litter box (claiming territory)</li>
+                        <li><strong>Chronic stress</strong> — Both pets constantly on edge, health issues develop</li>
+                        <li><strong>Permanent tension</strong> — They may never be friends, just coexist in fear</li>
+                    </ul>
+                </div>
+                
+                <div class="key-points">
+                    <h4>✅ BENEFITS OF SLOW INTRODUCTIONS</h4>
+                    <ul>
+                        <li><strong>Reduces fear</strong> — Gradual exposure = less overwhelming</li>
+                        <li><strong>Prevents aggression</strong> — No sudden territorial invasion</li>
+                        <li><strong>Builds positive associations</strong> — New pet = good things (treats, play)</li>
+                        <li><strong>Higher success rate</strong> — 80-90% of slow intros succeed vs. 30-40% rushed</li>
+                        <li><strong>Less stress for YOU</strong> — No constant monitoring, breaking up fights</li>
+                    </ul>
+                </div>
+                
+                <p><em>Source: Jackson Galaxy (Total Cat Mojo), AAFP Multi-Cat Household Guidelines</em></p>
+            </div>
+        </div>
+        
+        <!-- Before You Begin -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📋</span>
+                <h2 class="section-title">Before You Begin: Preparation Checklist</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <div class="checklist-category">
+                    <div class="category-title">✅ Set Up Base Camp (New Pet's Room)</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Choose isolated room (bedroom, office, bathroom)</div>
+                            <div class="item-why">New pet needs safe space away from resident pet. Door must close completely.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Set up: litter box, food, water, bed, toys, scratching post</div>
+                            <div class="item-why">New pet has everything they need without leaving room.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Add hiding spots (boxes, cat cave, under bed access)</div>
+                            <div class="item-why">Scared pets need places to retreat and feel safe.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Install Feliway diffuser in base camp AND main house</div>
+                            <div class="item-why">Calming pheromones reduce stress for both pets.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checklist-category">
+                    <div class="category-title">🛒 Gather Supplies</div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Baby gate (tall, sturdy) OR screen door</div>
+                            <div class="item-why">For visual separation phase. They can see/smell but not touch.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">High-value treats for both pets</div>
+                            <div class="item-why">Freeze-dried chicken, tuna, Churu. Reward calm behavior near each other.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Towels or blankets for scent swapping</div>
+                            <div class="item-why">Rub on one pet, give to other pet to smell.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checklist-checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Interactive toys (wand toys, laser pointer)</div>
+                            <div class="item-why">Distract from tension, create positive associations during visual phase.</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Cat-to-Cat Introduction -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">😺😸</span>
+                <h2 class="section-title">Cat-to-Cat Introduction (Step-by-Step)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <h3>Timeline: 2-8 Weeks (varies by cat personality)</h3>
+                
+                <!-- Phase 1 -->
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>WEEK 1: Isolation & Scent Only (NO Visual Contact)</h4>
+                        <p><strong>What to do:</strong></p>
+                        <ul>
+                            <li>New cat stays in base camp room 24/7</li>
+                            <li>Feed both cats on opposite sides of closed door (builds positive association with each other's scent)</li>
+                            <li>Swap bedding daily (rub towel on new cat, give to resident cat to sniff, and vice versa)</li>
+                            <li>Let resident cat sniff under door (normal!)</li>
+                            <li>Spend time with each cat separately (play, cuddles)</li>
+                        </ul>
+                        <p><strong>Signs it's working:</strong> Both cats eat normally near door, show curiosity (sniffing) not aggression (hissing, growling).</p>
+                        <p><strong>If not working:</strong> Keep at this phase longer. Patience!</p>
+                    </div>
+                </div>
+                
+                <!-- Phase 2 -->
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>WEEK 2: Site Swapping (Still NO Visual Contact)</h4>
+                        <p><strong>What to do:</strong></p>
+                        <ul>
+                            <li>Put resident cat in base camp room (door closed)</li>
+                            <li>Let new cat explore main house (30-60 minutes)</li>
+                            <li>Swap back (new cat returns to base camp, resident cat gets house back)</li>
+                            <li>Do this 1-2x daily</li>
+                        </ul>
+                        <p><strong>Why this works:</strong> Each cat experiences the other's scent in the other's territory without face-to-face stress. Resident cat's scent gets on new cat's space (feels less "invaded").</p>
+                        <p><strong>Signs it's working:</strong> New cat explores confidently. Resident cat enters base camp calmly (no pacing, yowling).</p>
+                    </div>
+                </div>
+                
+                <!-- Phase 3 -->
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>WEEK 3: Visual Contact Through Barrier</h4>
+                        <p><strong>What to do:</strong></p>
+                        <ul>
+                            <li>Install baby gate or screen door in base camp doorway</li>
+                            <li>Cats can SEE each other but not touch</li>
+                            <li>Feed meals on opposite sides of gate (start far apart, move bowls closer over days)</li>
+                            <li>Play with both cats near gate (wand toys, laser) — they associate each other with fun</li>
+                            <li>Reward calm behavior with treats</li>
+                            <li>Sessions: 10-15 minutes, 2-3x daily</li>
+                        </ul>
+                        <p><strong>Body language to watch:</strong></p>
+                        <ul>
+                            <li><strong>GOOD:</strong> Curiosity (sniffing gate), relaxed posture, eating normally, playing</li>
+                            <li><strong>BAD:</strong> Hissing, growling, ears back, dilated pupils, stiff body, lunging at gate</li>
+                        </ul>
+                        <p><strong>If bad body language:</strong> Too soon! Go back to Phase 2 for another week.</p>
+                    </div>
+                </div>
+                
+                <!-- Phase 4 -->
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>WEEK 4+: Supervised Face-to-Face Contact</h4>
+                        <p><strong>What to do:</strong></p>
+                        <ul>
+                            <li>Open gate/door (ONLY if Phase 3 went well for 5-7 days)</li>
+                            <li>Let cats approach each other at their own pace</li>
+                            <li>Supervise closely — no leaving them alone yet</li>
+                            <li>Keep sessions short (15-30 min) at first</li>
+                            <li>Have treats ready, play to distract from tension</li>
+                            <li>If fight breaks out: clap hands (loud noise), throw blanket over cats, separate immediately</li>
+                        </ul>
+                        <p><strong>Normal behaviors:</strong></p>
+                        <ul>
+                            <li>Hissing once or twice (boundary-setting)</li>
+                            <li>Keeping distance, observing from across room</li>
+                            <li>Slow approach, sniffing, then retreating</li>
+                        </ul>
+                        <p><strong>Problem behaviors (separate immediately):</strong></p>
+                        <ul>
+                            <li>Chasing, pouncing, biting</li>
+                            <li>Prolonged fighting (more than 3 seconds of physical contact)</li>
+                            <li>One cat cornering/trapping the other</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Phase 5 -->
+                <div class="visual-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>WEEK 6-8: Full Integration</h4>
+                        <p><strong>What to do:</strong></p>
+                        <ul>
+                            <li>Gradually increase unsupervised time together</li>
+                            <li>Keep base camp available as "safe room" for new cat</li>
+                            <li>Monitor for bullying (one cat blocking access to food/litter/resources)</li>
+                            <li>Ensure SEPARATE resources: 2 litter boxes, 2 food stations, 2 water bowls (in different locations)</li>
+                        </ul>
+                        <p><strong>Success looks like:</strong> Cats coexist peacefully. May not cuddle (most cats don't!), but no fighting, both eat/use litter box normally, no hiding.</p>
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>⏰ TIMELINE REALITY CHECK</h4>
+                    <ul>
+                        <li><strong>2-4 weeks:</strong> Fast track (confident, social cats)</li>
+                        <li><strong>4-8 weeks:</strong> Average timeline</li>
+                        <li><strong>8-12 weeks:</strong> Shy, fearful, or previously traumatized cats</li>
+                        <li><strong>3-6 months:</strong> Some cats (rare, but it happens)</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Cat-to-Dog Introduction -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">😺🐕</span>
+                <h2 class="section-title">Cat-to-Dog Introduction (Special Considerations)</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Same slow process, but with added safety measures. Dogs can injure/kill cats even in "play."</p>
+                
+                <div class="warning-box">
+                    <h4>⚠️ CRITICAL SAFETY</h4>
+                    <ul>
+                        <li><strong>Dog must be leashed</strong> during ALL face-to-face interactions until proven safe</li>
+                        <li><strong>Cat must have escape routes</strong> — high perches, cat trees, rooms dog can't access</li>
+                        <li><strong>NEVER leave alone together</strong> until 100% confident (can take months)</li>
+                        <li><strong>High prey drive dogs:</strong> May NEVER be safe with cats (terriers, sighthounds, some herding breeds)</li>
+                    </ul>
+                </div>
+                
+                <h3>Modified Introduction Steps</h3>
+                
+                <div class="visual-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Weeks 1-2: Same as Cat-to-Cat (Scent Only, Site Swapping)</h4>
+                        <p>Follow cat-to-cat Phase 1 & 2. Keep dog and cat completely separated.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Week 3: Visual Through Barrier + Obedience Training</h4>
+                        <p><strong>Dog side:</strong></p>
+                        <ul>
+                            <li>Practice "sit," "stay," "leave it" commands near baby gate (with cat on other side)</li>
+                            <li>Reward calm behavior (ignoring cat, looking at you instead)</li>
+                            <li>If dog fixates on cat (staring, whining, lunging) → TOO SOON, more distance needed</li>
+                        </ul>
+                        <p><strong>Cat side:</strong></p>
+                        <ul>
+                            <li>Feed cat, play near gate (associates dog with good things)</li>
+                            <li>If cat hides/won't come near → Slow down, more scent swapping first</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Week 4+: Leashed Dog, Free Cat</h4>
+                        <p><strong>Setup:</strong></p>
+                        <ul>
+                            <li>Dog on leash (6-foot leash, you hold it or tether to furniture)</li>
+                            <li>Cat free to move, hide, approach at will</li>
+                            <li>Start with distance (opposite sides of room)</li>
+                        </ul>
+                        <p><strong>Reward dog for:</strong></p>
+                        <ul>
+                            <li>Looking at cat then looking back at you (eye contact with you = treat)</li>
+                            <li>Sitting calmly while cat moves</li>
+                            <li>Ignoring cat entirely</li>
+                        </ul>
+                        <p><strong>Immediately end session if dog:</strong></p>
+                        <ul>
+                            <li>Lunges, barks, growls at cat</li>
+                            <li>Won't break focus from cat (predatory stare)</li>
+                            <li>Pulls toward cat aggressively</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Months 2-3: Gradual Freedom (But Still Supervised)</h4>
+                        <p><strong>Only when:</strong> Dog consistently ignores cat for 2+ weeks of leashed sessions.</p>
+                        <p><strong>Process:</strong></p>
+                        <ul>
+                            <li>Leash dragging (dog wears leash, you don't hold it — you can grab if needed)</li>
+                            <li>Sessions still supervised</li>
+                            <li>Cat ALWAYS has escape route to high place or separate room</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="key-points" style="margin-top: 24px;">
+                    <h4>🐕 GOOD VS. BAD DOG BODY LANGUAGE</h4>
+                    <ul>
+                        <li><strong>GOOD:</strong> Loose body, wagging tail (relaxed wag, not stiff), looks away from cat, play bows (inviting cat to play), sniffs briefly then moves on</li>
+                        <li><strong>BAD:</strong> Stiff body, staring intently, stalking/creeping toward cat, herding behavior (circling, blocking), high prey drive stance (crouched, ready to pounce)</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px;"><em>Note: Some dog breeds/individuals will NEVER be safe with cats. Know when to give up (rehoming may be kindest option).</em></p>
+                
+            </div>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🔧</span>
+                <h2 class="section-title">Troubleshooting Common Problems</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>New cat won't come out of hiding</strong></td>
+                            <td>
+                                Normal! Give 3-7 days before worrying. Sit quietly in room, read aloud, let them observe you. Don't force interaction. Offer high-value treats. If hiding >2 weeks, consult vet (could be sick, not just scared).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resident cat hisses at door constantly</strong></td>
+                            <td>
+                                Stay in Phase 1 longer. Increase distance between food bowls. Use Feliway. Play with resident cat MORE (reassures them they're still loved). Don't punish hissing — it's communication, not bad behavior.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>They were fine, now suddenly fighting</strong></td>
+                            <td>
+                                Regression is normal. Moved too fast? Go back one phase. Check for stressors (new furniture, construction noise, vet visit — one cat smells "wrong"). Separate, start visual barrier phase again.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>One cat bullying the other</strong></td>
+                            <td>
+                                Ensure separate resources (food, water, litter boxes in different locations). Add vertical space (cat trees) so victim can escape. Block bully's access to victim's safe spaces. Increase play with bully (burns energy). Consider Feliway or vet-prescribed calming supplements.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>New cat not using litter box</strong></td>
+                            <td>
+                                Stress-related. Is box in quiet, safe location? Multiple boxes available? Same litter type as previous home? If peeing outside box during intros, this is territorial marking (spray with enzymatic cleaner, slow down intro process).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>It's been 3 months, still not friends</strong></td>
+                            <td>
+                                That's okay! "Success" = peaceful coexistence, not friendship. As long as both cats eat/sleep/use litter box normally and no fights, you've succeeded. Only 20-30% of multi-cat households have cats that actively cuddle/groom each other.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dog won't stop chasing cat</strong></td>
+                            <td>
+                                NEVER allow chasing. Every chase reinforces prey drive. Dog must be leashed 100% of time around cat until chase impulse is gone. Train "leave it" command heavily. Exercise dog MORE (tired dog = calmer dog). Consider professional trainer if high prey drive.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+        
+        <!-- When to Give Up -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">🚩</span>
+                <h2 class="section-title">When to Consider It's Not Working</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                
+                <p>Most introductions succeed with patience. But sometimes it's truly incompatible:</p>
+                
+                <div class="warning-box">
+                    <h4>🚨 RED FLAGS (Consider Rehoming)</h4>
+                    <ul>
+                        <li><strong>Serious injury:</strong> Bites requiring vet care (not play scratches)</li>
+                        <li><strong>Persistent terror:</strong> One pet too terrified to eat, drink, or leave hiding after 3+ months of proper slow intro</li>
+                        <li><strong>Obsessive aggression:</strong> One pet fixated on attacking, never calms down (after 3+ months)</li>
+                        <li><strong>Resource guarding escalation:</strong> One pet completely blocks other from food/water/litter</li>
+                        <li><strong>High prey drive dog:</strong> Dog has seriously injured or killed cat/small animal before</li>
+                        <li><strong>Your mental health suffering:</strong> Constant stress, can't leave pets alone, quality of life for everyone (including you) is terrible</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 16px;"><strong>It's okay to admit defeat.</strong> Some personalities just don't mesh. Rehoming to a single-pet home may be the kindest option for everyone.</p>
+                
+                <div style="background: #F5F0FA; padding: 16px; border-radius: 12px; border: 2px solid var(--primary-light); margin-top: 16px;">
+                    <p style="margin: 0; color: var(--gray-800);">Before giving up, consult a veterinary behaviorist. They can assess if the issue is solvable with medication (anti-anxiety meds) or advanced behavior modification. But don't torture yourself or your pets indefinitely if it's truly not working.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Key Takeaways -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-icon">📝</span>
+                <h2 class="section-title">Key Takeaways</h2>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="key-points">
+                    <h4>✅ REMEMBER</h4>
+                    <ul>
+                        <li><strong>SLOW is the only speed</strong> — 2-8 weeks minimum, sometimes months</li>
+                        <li><strong>Never force interaction</strong> — Let them choose when to meet</li>
+                        <li><strong>Scent before sight</strong> — Smell each other before seeing each other</li>
+                        <li><strong>Separate resources</strong> — N+1 litter boxes, multiple food/water stations</li>
+                        <li><strong>Positive associations</strong> — Treats, play near each other (not forced proximity)</li>
+                        <li><strong>Baby gate is your friend</strong> — Visual without physical contact</li>
+                        <li><strong>Dog + cat = extra caution</strong> — Leash required, escape routes essential</li>
+                        <li><strong>"Friends" isn't the goal</strong> — Peaceful coexistence = success</li>
+                        <li><strong>Regression is normal</strong> — Go back a phase if needed</li>
+                        <li><strong>Some pets won't work</strong> — Rehoming may be kindest option</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 24px; padding: 16px; background: #F5F0FA; border-radius: 12px; border: 2px solid var(--primary-light);">
+                    <strong>💡 Bottom line:</strong> The time you invest upfront (slow, gradual introduction) saves YEARS of conflict, stress, and behavioral problems. Patience now = peaceful household forever.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- References Section -->
+    <div class="references">
+        <h3>📚 References & Further Reading</h3>
+        <ul>
+            <li>Galaxy, Jackson. <em>Total Cat Mojo: The Ultimate Guide to Life with Your Cat.</em> TarcherPerigee, 2017.</li>
+            <li>American Association of Feline Practitioners (AAFP). "Feline Environmental Needs Guidelines." 2013.</li>
+            <li>Johnson-Bennett, Pam. <em>Cat vs. Cat: Keeping Peace When You Have More Than One Cat.</em> Penguin Books, 2004.</li>
+            <li>International Cat Care. "Introducing a New Cat to Your Home." <em>icatcare.org</em>, 2024.</li>
+            <li>American Veterinary Society of Animal Behavior (AVSAB). "Position Statement on Humane Dog Training." 2021.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="share-modal-overlay" id="shareModal">
+    <div class="share-modal">
+        <h3>Share This Guide</h3>
+        <div class="share-options">
+            <button class="share-option" onclick="copyLink()">📋 Copy Link</button>
+            <button class="share-option" onclick="shareEmail()">📧 Email</button>
+            <button class="share-option" onclick="closeShareModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Button -->
+<button style="position:fixed;bottom:24px;right:16px;background:#8B5FC7;color:white;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(139,95,199,0.4);z-index:200;font-family:inherit" onclick="document.getElementById('feedbackOverlay').classList.add('open')">💬 Feedback</button>
+
+<div id="feedbackOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:flex-end;justify-content:center">
+    <div style="background:white;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:600px">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">Share Your Feedback</h3>
+        <p style="font-size:14px;color:#4B5563;margin-bottom:16px">Help us improve Catalyst for every cat owner</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">🐛 Found a bug or error</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">❓ My situation wasn't covered</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">💡 Suggestion for improvement</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">✅ This guide was helpful!</button>
+            <button onclick="this.style.background='#F5F0FA';this.style.borderColor='#C0A0E5'" style="padding:12px 16px;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:inherit">😔 My intro isn't working</button>
+        </div>
+        <textarea rows="3" placeholder="Tell us more (optional)..." style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;font-family:inherit;resize:none;outline:none;margin-bottom:12px"></textarea>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none';var t=document.createElement('div');t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';t.textContent='✅ Thank you for your feedback!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000)" style="width:100%;padding:14px;background:#C0A0E5;color:white;border:2px solid #A57ED1;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;font-family:inherit">Send Feedback</button>
+        <button onclick="document.getElementById('feedbackOverlay').style.display='none'" style="width:100%;padding:12px;background:none;border:none;font-size:14px;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+</div>
+
+<script>
+// Feedback
+document.getElementById('feedbackOverlay').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+document.getElementById('feedbackOverlay').style.display='none';
+document.querySelector('[onclick*="feedbackOverlay"]').addEventListener('click', function(){ document.getElementById('feedbackOverlay').style.display='flex'; });
+
+// Section toggle
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const isExpanded = content.classList.contains('expanded');
+    document.querySelectorAll('.section-content').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('expanded'));
+    if (!isExpanded) {
+        content.classList.add('expanded');
+        header.classList.add('expanded');
+    }
+}
+
+// Open first section by default
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.section-header').click();
+    loadBookmark();
+});
+
+// Checklist toggle
+function toggleCheck(item) {
+    item.classList.toggle('checked');
+}
+
+// Bookmark functionality
+function toggleBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_multipet') === 'true';
+    if (isBookmarked) {
+        localStorage.removeItem('bookmark_multipet');
+        document.getElementById('bookmarkIcon').textContent = '🔖';
+        document.getElementById('bookmarkText').textContent = 'Bookmark';
+        document.getElementById('bookmarkBtn').classList.remove('bookmarked');
+        showToast('Bookmark removed');
+    } else {
+        localStorage.setItem('bookmark_multipet', 'true');
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+        showToast('Page bookmarked!');
+    }
+}
+
+function loadBookmark() {
+    const isBookmarked = localStorage.getItem('bookmark_multipet') === 'true';
+    if (isBookmarked) {
+        document.getElementById('bookmarkIcon').textContent = '✅';
+        document.getElementById('bookmarkText').textContent = 'Bookmarked';
+        document.getElementById('bookmarkBtn').classList.add('bookmarked');
+    }
+}
+
+// Share functionality
+function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+}
+
+function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        closeShareModal();
+        showToast('Link copied to clipboard!');
+    }).catch(() => {
+        const temp = document.createElement('input');
+        document.body.appendChild(temp);
+        temp.value = url;
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        closeShareModal();
+        showToast('Link copied!');
+    });
+}
+
+function shareEmail() {
+    const subject = encodeURIComponent('Multi-Pet Introduction Guide - Catalyst');
+    const body = encodeURIComponent('I thought you might find this helpful: ' + window.location.href);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    closeShareModal();
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Close share modal on background click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+</script>
+</body>
+</html>

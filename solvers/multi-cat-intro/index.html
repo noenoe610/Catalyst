@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Cat Introduction Protocol - Catalyst</title>
+    <style>
+        :root {
+            --primary: #C0A0E5; --primary-light: #D4BAF0; --primary-dark: #A57ED1;
+            --primary-bg: #F5F0FA; --primary-darker: #8B5FC7;
+            --white: #FFFFFF; --gray-50: #F9FAFB; --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB; --gray-300: #D1D5DB; --gray-400: #9CA3AF;
+            --gray-500: #6B7280; --gray-600: #4B5563; --gray-700: #374151;
+            --gray-800: #1F2937; --gray-900: #111827;
+            --success: #10B981; --warning: #F59E0B; --error: #EF4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #E8DAFB; color: var(--gray-900);
+            line-height: 1.6; -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 600px; margin: 0 auto; padding: 24px 16px 100px; min-height: 100vh; }
+
+        /* ── Back Nav ── */
+        .back-nav { text-align: center; margin-bottom: 20px; padding-top: 20px; }
+        .back-link {
+            display: inline-block; padding: 10px 20px; background: white;
+            color: #8B5FC7; text-decoration: none; border-radius: 999px;
+            font-weight: 600; font-size: 14px; border: 2px solid #D4BAF0; transition: all 0.2s;
+        }
+        .back-link:hover { background: #F5F0FA; }
+
+        /* ── Header ── */
+        .solver-header { text-align: center; margin-bottom: 24px; }
+        .solver-icon { font-size: 64px; margin-bottom: 16px; }
+        .solver-title { font-size: 28px; font-weight: 700; color: var(--primary-darker); margin-bottom: 8px; }
+        .solver-subtitle { font-size: 15px; color: var(--gray-600); font-weight: 400; }
+
+        /* ── Phase ── */
+        .phase-label {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 13px; font-weight: 700; color: var(--primary-darker);
+            text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; padding-left: 4px;
+        }
+        .phase-icon-sm { font-size: 16px; }
+
+        /* ── Progress ── */
+        .progress-container {
+            background: var(--white); border-radius: 16px; padding: 20px;
+            margin-bottom: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+        .progress-bar { width: 100%; height: 8px; background: var(--gray-200); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+        .progress-fill { height: 100%; background: var(--primary-darker); border-radius: 999px; transition: width 0.4s ease; }
+        .progress-text { font-size: 14px; font-weight: 600; color: var(--gray-700); text-align: center; }
+
+        /* ── Question ── */
+        .question-card {
+            background: var(--white); border-radius: 16px; padding: 24px;
+            margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light); animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+        .question-icon { font-size: 40px; text-align: center; margin-bottom: 16px; }
+        .question-title { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; text-align: center; }
+        .question-subtitle { font-size: 14px; color: var(--gray-600); text-align: center; margin-bottom: 16px; font-weight: 400; }
+        .question-note { background: #FEF9C3; border: 1px solid #FDE68A; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #92400E; margin-bottom: 20px; font-weight: 400; }
+
+        /* ── Answer Groups ── */
+        .answer-group { margin-bottom: 20px; }
+        .answer-group:last-child { margin-bottom: 0; }
+        .answer-group-label { font-size: 11px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; padding-left: 4px; }
+        .answer-options { display: flex; flex-direction: column; gap: 10px; }
+        .answer-option {
+            width: 100%; padding: 14px 16px; background: var(--white);
+            border: 2px solid var(--primary-light); border-radius: 12px;
+            font-size: 15px; font-weight: 500; color: var(--gray-900);
+            cursor: pointer; transition: all 0.2s; text-align: left;
+            display: flex; align-items: center; gap: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .answer-option:hover { background: var(--primary-bg); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .answer-option.selected { background: var(--primary); border-color: var(--primary-dark); color: var(--white); }
+        .answer-icon { font-size: 22px; flex-shrink: 0; }
+        .answer-text { flex: 1; }
+        .answer-flag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+        .answer-flag--backtrack { background: #FEE2E2; color: #991B1B; }
+        .answer-flag--urgent { background: #FEE2E2; color: #991B1B; }
+        .answer-flag--add-more { background: #FEF3C7; color: #92400E; }
+        .answer-flag--needs-creative-solution { background: #DBEAFE; color: #1E40AF; }
+
+        /* ── Solution Header ── */
+        .solution-header-card {
+            background: var(--white); border-radius: 16px; padding: 32px 24px 24px;
+            margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light); text-align: center; animation: fadeIn 0.4s ease-out;
+        }
+        .solution-header-icon { font-size: 56px; margin-bottom: 16px; }
+        .solution-main-title { font-size: 24px; font-weight: 700; color: var(--primary-darker); margin-bottom: 12px; }
+        .solution-main-subtitle { font-size: 14px; color: var(--gray-700); line-height: 1.7; margin-top: 12px; font-weight: 400; }
+        .urgency-badge { display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+        .urgency-referral { background: #DBEAFE; color: #1E40AF; }
+        .urgency-planning { background: #D1FAE5; color: #065F46; }
+
+        /* ── Layer 1 ── */
+        .layer-1-box { background: var(--primary-bg); border: 2px solid var(--primary-light); border-radius: 12px; padding: 16px; margin: 16px 0; text-align: left; }
+        .layer-1-box--compact { margin: 10px 0 0; padding: 12px; }
+        .layer-1-label { font-size: 11px; font-weight: 700; color: var(--primary-darker); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+        .layer-1-text { font-size: 15px; font-weight: 500; color: var(--gray-900); line-height: 1.6; }
+
+        /* ── Layer 3 Toggle ── */
+        .layer-toggle {
+            width: 100%; padding: 12px; background: none; border: 2px dashed var(--gray-200);
+            border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--primary-darker);
+            cursor: pointer; transition: all 0.2s; text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .layer-toggle:hover { background: var(--primary-bg); border-color: var(--primary-light); }
+        .layer-hidden { display: none; }
+
+        /* ── Solution Cards ── */
+        .solution-card {
+            background: var(--white); border-radius: 16px; padding: 24px;
+            margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light); animation: fadeIn 0.4s ease-out;
+        }
+        .solution-card--warning  { border-color: #FCD34D; background: #FFFBEB; }
+        .solution-card--alert    { border-color: #FCA5A5; background: #FEF2F2; }
+        .solution-card--timeline { border-color: var(--success); background: #ECFDF5; }
+        .solution-card--vet      { border-color: #93C5FD; background: #EFF6FF; }
+        .solution-card--secondary{ border-color: var(--gray-200); background: var(--gray-50); }
+        .section-heading { font-size: 17px; font-weight: 700; color: var(--gray-900); margin-bottom: 14px; }
+
+        /* ── Plan Steps ── */
+        .plan-duration { font-size: 13px; color: var(--primary-darker); font-weight: 600; margin-bottom: 16px; padding: 4px 12px; background: var(--primary-bg); border-radius: 999px; display: inline-block; }
+        .plan-steps { display: flex; flex-direction: column; gap: 12px; }
+        .plan-step { background: var(--gray-50); border-radius: 10px; padding: 14px; border-left: 3px solid var(--primary); }
+        .step-label { font-size: 12px; font-weight: 700; color: var(--primary-darker); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+        .step-action { font-size: 14px; color: var(--gray-700); line-height: 1.6; font-weight: 400; }
+
+        /* ── Action Steps ── */
+        .action-steps { display: flex; flex-direction: column; gap: 12px; }
+        .action-step { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--gray-700); line-height: 1.6; font-weight: 400; }
+        .action-step-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+        /* ── Compatibility Guide ── */
+        .compat-table { display: flex; flex-direction: column; gap: 8px; }
+        .compat-row { display: flex; align-items: center; gap: 12px; background: var(--gray-50); border-radius: 10px; padding: 12px 14px; }
+        .compat-pair { font-size: 14px; font-weight: 600; color: var(--gray-900); flex: 1; }
+        .compat-rating { font-size: 14px; flex-shrink: 0; }
+        .compat-note { font-size: 12px; color: var(--gray-500); font-weight: 400; margin-top: 2px; }
+
+        /* ── Stress Signals ── */
+        .stress-signals { display: flex; flex-direction: column; gap: 8px; }
+        .stress-signal-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--gray-700); padding: 10px 12px; background: #FEF9C3; border-radius: 8px; font-weight: 400; }
+
+        /* ── Common Triggers ── */
+        .trigger-list { display: flex; flex-direction: column; gap: 8px; }
+        .trigger-item { font-size: 14px; color: var(--gray-700); padding: 10px 14px; background: var(--gray-50); border-radius: 8px; border-left: 3px solid var(--warning); font-weight: 400; }
+
+        /* ── Tools ── */
+        .tools-list { display: flex; flex-direction: column; gap: 10px; }
+        .tool-item { background: var(--gray-50); border-radius: 10px; padding: 12px 14px; }
+        .tool-name { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; }
+        .tool-purpose { font-size: 13px; color: var(--gray-600); font-weight: 400; }
+
+        /* ── Red Flags ── */
+        .solution-list { padding-left: 20px; }
+        .solution-list li { font-size: 14px; color: var(--gray-700); line-height: 1.7; margin-bottom: 6px; font-weight: 400; }
+
+        /* ── Timeline ── */
+        .success-sign { margin-top: 10px; font-size: 14px; color: var(--success); font-weight: 600; }
+
+        /* ── Secondary ── */
+        .also-consider-title { font-size: 16px; font-weight: 700; color: var(--gray-700); margin: 24px 0 12px; padding-left: 4px; }
+        .secondary-solution-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .secondary-solution-header h3 { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+        .secondary-icon { font-size: 24px; }
+        .secondary-steps { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .secondary-step { font-size: 13px; color: var(--gray-600); line-height: 1.6; background: var(--gray-100); padding: 10px; border-radius: 8px; font-weight: 400; }
+
+        /* ── Buttons ── */
+        .btn-secondary {
+            width: 100%; padding: 16px; background: var(--white); color: var(--gray-900);
+            border: 2px solid var(--gray-300); border-radius: 999px; font-size: 16px;
+            font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .btn-secondary:hover { background: var(--gray-100); }
+
+        /* ── Feedback ── */
+        .feedback-btn {
+            position: fixed; bottom: 24px; right: 16px;
+            background: var(--primary-darker); color: var(--white); border: none;
+            border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600;
+            cursor: pointer; box-shadow: 0 4px 16px rgba(139,95,199,0.4);
+            transition: all 0.2s; z-index: 200; display: flex; align-items: center; gap: 6px;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .feedback-btn:hover { background: #7A4FB5; transform: translateY(-2px); }
+        .feedback-overlay {
+            position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5);
+            z-index: 500; display: none; align-items: flex-end; justify-content: center;
+        }
+        .feedback-overlay.open { display: flex; }
+        .feedback-modal {
+            background: var(--white); border-radius: 20px 20px 0 0; padding: 24px;
+            width: 100%; max-width: 600px; animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .feedback-modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .feedback-modal p { font-size: 14px; color: var(--gray-600); margin-bottom: 16px; font-weight: 400; }
+        .feedback-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .feedback-option {
+            padding: 12px 16px; background: var(--gray-50); border: 2px solid var(--gray-200);
+            border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--gray-800);
+            cursor: pointer; text-align: left; transition: all 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+        }
+        .feedback-option:hover { background: var(--primary-bg); border-color: var(--primary-light); }
+        .feedback-textarea { width: 100%; padding: 12px; border: 2px solid var(--gray-200); border-radius: 12px; font-size: 14px; font-family: inherit; resize: none; outline: none; color: var(--gray-900); margin-bottom: 12px; font-weight: 400; }
+        .feedback-textarea:focus { border-color: var(--primary); }
+        .feedback-submit { width: 100%; padding: 14px; background: var(--primary); color: var(--white); border: 2px solid var(--primary-dark); border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: all 0.2s; font-family: inherit; }
+        .feedback-cancel { width: 100%; padding: 12px; background: none; border: none; font-size: 14px; font-weight: 600; color: var(--gray-500); cursor: pointer; font-family: inherit; }
+
+        .hidden { display: none; }
+        p { font-size: 14px; color: var(--gray-700); line-height: 1.7; font-weight: 400; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="back-nav">
+        <a href="../../solver-menu.html" class="back-link">← Back to All Solvers</a>
+    </div>
+
+    <div class="solver-header">
+        <div class="solver-icon">🐱🐱</div>
+        <h1 class="solver-title">Multi-Cat Introduction Protocol</h1>
+        <p class="solver-subtitle">Whether you're planning, preparing, in progress, or repairing — get the right protocol for exactly where you are</p>
+    </div>
+
+    <div class="phase-label" id="phaseLabel">
+        <span class="phase-icon-sm">📍</span> Your Situation
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">Question 0 of 8</div>
+    </div>
+
+    <div id="questionContainer"></div>
+    <div id="solutionContainer" class="hidden"></div>
+</div>
+
+<!-- Feedback -->
+<button class="feedback-btn" onclick="openFeedback()">💬 Feedback</button>
+<div class="feedback-overlay" id="feedbackOverlay">
+    <div class="feedback-modal">
+        <h3>Share Your Feedback</h3>
+        <p>Help us improve Catalyst for every cat owner</p>
+        <div class="feedback-options">
+            <button class="feedback-option" onclick="selectFeedback(this)">🐛 Found a bug or error</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">❓ My situation wasn't covered</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">💡 Suggestion for improvement</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">✅ This solution worked for me!</button>
+            <button class="feedback-option" onclick="selectFeedback(this)">😔 This solution didn't work</button>
+        </div>
+        <textarea class="feedback-textarea" id="feedbackText" rows="3" placeholder="Tell us more (optional)..."></textarea>
+        <button class="feedback-submit" onclick="submitFeedback()">Send Feedback</button>
+        <button class="feedback-cancel" onclick="closeFeedback()">Cancel</button>
+    </div>
+</div>
+
+<script src="js/database/solutions-multicat.js"></script>
+<script src="js/decision-tree.js"></script>
+<script>
+// ── App ──
+const App = (() => {
+    let currentQuestion = null;
+    let answerHistory = [];
+    let questionPath = [];
+    const totalQuestions = 8;
+
+    const questionContainer = document.getElementById('questionContainer');
+    const solutionContainer  = document.getElementById('solutionContainer');
+    const progressFill       = document.getElementById('progressFill');
+    const progressText       = document.getElementById('progressText');
+    const phaseLabel         = document.getElementById('phaseLabel');
+
+    function init() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const solverSolutions = JSON.parse(localStorage.getItem('catalyst_solver_solutions') || '{}');
+        
+        if (urlParams.get('view') === 'solution' && solverSolutions['multi_cat_intro']) {
+            const savedData = solverSolutions['multi_cat_intro'];
+            answerHistory = savedData.answers;
+            
+            const activeSolvers = JSON.parse(localStorage.getItem('catalyst_active_solvers') || '[]');
+            const thisSolver = activeSolvers.find(s => s.name === 'Multi-Cat Introduction');
+            if (thisSolver) {
+                const startDate = new Date(thisSolver.startDate);
+                const today = new Date();
+                const daysSinceStart = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+                thisSolver.day = Math.min(daysSinceStart, thisSolver.totalDays);
+                thisSolver.progress = Math.round((thisSolver.day / thisSolver.totalDays) * 100);
+                
+                const solverIndex = activeSolvers.findIndex(s => s.name === 'Multi-Cat Introduction');
+                activeSolvers[solverIndex] = thisSolver;
+                localStorage.setItem('catalyst_active_solvers', JSON.stringify(activeSolvers));
+            }
+            
+            showSolutions(savedData.solutionIds, true);
+            return;
+        }
+        
+        showQuestion('q1');
+    }
+
+    function getQuestion(id) { return DECISION_TREE.questions.find(q => q.id === id); }
+
+    function showQuestion(id) {
+        const q = getQuestion(id);
+        if (!q) return;
+        currentQuestion = q; questionPath.push(id);
+        const pct = Math.round((questionPath.length / totalQuestions) * 100);
+        progressFill.style.width = pct + '%';
+        progressText.textContent = `Question ${questionPath.length} of ${totalQuestions}`;
+        if (phaseLabel && q.phase) phaseLabel.innerHTML = `<span class="phase-icon-sm">${q.phaseIcon}</span> ${q.phase}`;
+        renderQuestion(q);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion(q) {
+        const noteHtml = q.note ? `<div class="question-note">💡 ${q.note}</div>` : '';
+        let answersHtml = '';
+        if (q.groups) {
+            answersHtml = q.groups.map(g => `
+                <div class="answer-group">
+                    <div class="answer-group-label">${g.label}</div>
+                    <div class="answer-options">${g.answers.map(renderAnswerBtn).join('')}</div>
+                </div>`).join('');
+        } else {
+            answersHtml = `<div class="answer-options">${q.answers.map(renderAnswerBtn).join('')}</div>`;
+        }
+        questionContainer.innerHTML = `
+            <div class="question-card">
+                <div class="question-icon">${q.icon}</div>
+                <h2 class="question-title">${q.title}</h2>
+                <p class="question-subtitle">${q.subtitle}</p>
+                ${noteHtml}${answersHtml}
+            </div>`;
+    }
+
+    function renderAnswerBtn(a) {
+        const flagLabel = { 'BACKTRACK':'🔄 Backtrack Needed', 'URGENT':'⚠️ Urgent', 'ADD_MORE':'💡 Add More', 'NEEDS_CREATIVE_SOLUTION':'💡 Note' }[a.flag] || '';
+        const flagHtml = a.flag ? `<span class="answer-flag answer-flag--${a.flag.toLowerCase().replace(/_/g,'-')}">${flagLabel}</span>` : '';
+        return `<button class="answer-option" onclick="App.selectAnswer('${a.id}')">
+            <span class="answer-icon">${a.icon}</span>
+            <span class="answer-text">${a.text}</span>${flagHtml}
+        </button>`;
+    }
+
+    function selectAnswer(answerId) {
+        let answer = null;
+        const q = currentQuestion;
+        if (q.groups) { for (const g of q.groups) { answer = g.answers.find(a => a.id === answerId); if (answer) break; } }
+        else { answer = q.answers.find(a => a.id === answerId); }
+        if (!answer) return;
+
+        document.querySelectorAll('.answer-option').forEach(b => b.style.opacity = '0.5');
+        const btn = document.querySelector(`button[onclick="App.selectAnswer('${answerId}')"]`);
+        if (btn) { btn.classList.add('selected'); btn.style.opacity = '1'; }
+        answerHistory.push(answer);
+
+        setTimeout(() => {
+            if (answer.next === 'SOLUTION' && answer.solutionIds) showSolutions(answer.solutionIds);
+            else if (answer.next === 'GENERATE') showSolutions(DECISION_TREE.generateSolutions(answerHistory));
+            else if (answer.next) showQuestion(answer.next);
+            else showSolutions(DECISION_TREE.generateSolutions(answerHistory));
+        }, 380);
+    }
+
+    function showSolutions(solutionIds, isReturningUser = false) {
+        questionContainer.classList.add('hidden');
+        document.querySelector('.progress-container').classList.add('hidden');
+        if (phaseLabel) phaseLabel.classList.add('hidden');
+        solutionContainer.classList.remove('hidden');
+
+        const solutions = getMulticatSolutions(solutionIds);
+        if (!solutions.length) { solutionContainer.innerHTML = `<div class="solution-card"><p>Please consult a certified cat behaviorist.</p></div>`; return; }
+
+        let html = buildPrimaryCard(solutions[0]);
+        if (solutions.length > 1) {
+            html += `<div class="also-consider-title">Also consider</div>`;
+            solutions.slice(1).forEach(s => { if(s) html += buildSecondaryCard(s); });
+        }
+        
+        if (isReturningUser) {
+            html += `
+                <button class="btn-secondary" onclick="window.location.href='../../dashboard.html'" style="background: var(--primary); color: white; border-color: var(--primary-dark);">
+                    ← Back to Dashboard
+                </button>
+                <button class="btn-secondary" onclick="App.restart()">🔄 Start New Assessment</button>
+            `;
+        } else {
+            html += `
+                <button class="btn-secondary" onclick="App.beginSolution()" style="background: var(--primary); color: white; border-color: var(--primary-dark);">
+                    Begin Solution
+                </button>
+                <button class="btn-secondary" onclick="App.restart()">🔄 Start Over</button>
+            `;
+        }
+        
+        solutionContainer.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.querySelectorAll('.layer-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target);
+                const hidden = target.classList.contains('layer-hidden');
+                target.classList.toggle('layer-hidden');
+                btn.textContent = hidden ? '▲ Show less' : `▼ ${btn.dataset.label}`;
+            });
+        });
+    }
+
+    function buildPrimaryCard(sol) {
+        let html = `
+            <div class="solution-header-card">
+                <div class="solution-header-icon">${sol.icon}</div>
+                <h1 class="solution-main-title">${sol.title}</h1>
+                ${sol.urgency ? `<div class="urgency-badge urgency-${sol.type}">${sol.urgency}</div>` : ''}
+                <div class="layer-1-box">
+                    <div class="layer-1-label">Quick answer</div>
+                    <p class="layer-1-text">${sol.layer1}</p>
+                </div>
+                <p class="solution-main-subtitle">${sol.summary}</p>
+            </div>`;
+
+        if (sol.why) html += `<div class="solution-card"><h3 class="section-heading">🧠 Why This Is Happening</h3><p>${sol.why}</p></div>`;
+
+        if (sol.mainPlan) html += `
+            <div class="solution-card">
+                <h3 class="section-heading">📋 ${sol.mainPlan.title}</h3>
+                <div class="plan-duration">Duration: ${sol.mainPlan.duration}</div>
+                <div class="plan-steps">
+                    ${sol.mainPlan.steps.map(s => `
+                        <div class="plan-step">
+                            <div class="step-label">${s.phase}</div>
+                            <div class="step-action">${s.detail}</div>
+                        </div>`).join('')}
+                </div>
+            </div>`;
+
+        if (sol.steps) html += `
+            <div class="solution-card">
+                <h3 class="section-heading">📋 What To Do Now</h3>
+                <div class="action-steps">
+                    ${sol.steps.map(s => `<div class="action-step"><span class="action-step-icon">${s.icon}</span><span>${s.text}</span></div>`).join('')}
+                </div>
+            </div>`;
+
+        if (sol.compatibilityGuide) html += `
+            <div class="solution-card">
+                <h3 class="section-heading">${sol.compatibilityGuide.title}</h3>
+                <div class="compat-table">
+                    ${sol.compatibilityGuide.combos.map(c => `
+                        <div class="compat-row">
+                            <div class="compat-pair">${c.pair}<div class="compat-note">${c.note}</div></div>
+                            <div class="compat-rating">${c.rating}</div>
+                        </div>`).join('')}
+                </div>
+            </div>`;
+
+        if (sol.stressSignals) html += `
+            <div class="solution-card solution-card--warning">
+                <h3 class="section-heading">${sol.stressSignals.title}</h3>
+                <div class="stress-signals">
+                    ${sol.stressSignals.signals.map(s => `<div class="stress-signal-item">⚠️ ${s}</div>`).join('')}
+                </div>
+            </div>`;
+
+        if (sol.commonTriggers) html += `
+            <div class="solution-card">
+                <h3 class="section-heading">🔍 Common Triggers to Investigate</h3>
+                <div class="trigger-list">
+                    ${sol.commonTriggers.map(t => `<div class="trigger-item">${t}</div>`).join('')}
+                </div>
+            </div>`;
+
+        if (sol.redFlags) html += `
+            <div class="solution-card solution-card--alert">
+                <h3 class="section-heading">🚩 Red Flags — Seek Professional Help If:</h3>
+                <ul class="solution-list">${sol.redFlags.map(f => `<li>${f}</li>`).join('')}</ul>
+            </div>`;
+
+        if (sol.tools) html += `
+            <div class="solution-card">
+                <h3 class="section-heading">🛒 Helpful Tools</h3>
+                <div class="tools-list">
+                    ${sol.tools.map(t => `<div class="tool-item"><div class="tool-name">${t.name}</div><div class="tool-purpose">${t.purpose}</div></div>`).join('')}
+                </div>
+            </div>`;
+
+        if (sol.vetNote) html += `<div class="solution-card solution-card--vet"><h3 class="section-heading">🩺 Vet Note</h3><p>${sol.vetNote}</p></div>`;
+        if (sol.note)    html += `<div class="solution-card"><p><strong>📌 Note:</strong> ${sol.note}</p></div>`;
+        if (sol.continueTrying) html += `<div class="solution-card"><p><strong>💡 In the meantime:</strong> ${sol.continueTrying}</p></div>`;
+
+        if (sol.layer3) {
+            const lid = `layer3-${sol.id}`;
+            html += `<div class="solution-card">
+                <button class="layer-toggle" data-target="${lid}" data-label="The science behind this">▼ The science behind this</button>
+                <div id="${lid}" class="layer-hidden">
+                    <h3 class="section-heading" style="margin-top:16px">${sol.layer3.title}</h3>
+                    <p>${sol.layer3.content}</p>
+                </div>
+            </div>`;
+        }
+
+        if (sol.timeline) html += `
+            <div class="solution-card solution-card--timeline">
+                <h3 class="section-heading">📅 Expected Timeline</h3>
+                <p>${sol.timeline}</p>
+                ${sol.successSign ? `<p class="success-sign">✅ ${sol.successSign}</p>` : ''}
+            </div>`;
+
+        return html;
+    }
+
+    function buildSecondaryCard(sol) {
+        return `
+            <div class="solution-card solution-card--secondary">
+                <div class="secondary-solution-header">
+                    <span class="secondary-icon">${sol.icon}</span>
+                    <h3>${sol.title}</h3>
+                </div>
+                <div class="layer-1-box layer-1-box--compact">
+                    <p class="layer-1-text">${sol.layer1}</p>
+                </div>
+                <p style="font-size:14px;color:#4B5563;margin-top:10px;font-weight:400">${sol.summary}</p>
+                ${sol.mainPlan ? `<div class="secondary-steps">
+                    ${sol.mainPlan.steps.slice(0,2).map(s => `
+                        <div class="secondary-step"><strong>${s.phase}:</strong> ${s.detail}</div>`).join('')}
+                </div>` : ''}
+            </div>`;
+    }
+
+    function beginSolution() {
+        const activeSolvers = JSON.parse(localStorage.getItem('catalyst_active_solvers') || '[]');
+        const existingIndex = activeSolvers.findIndex(s => s.name === 'Multi-Cat Introduction');
+        
+        const solverData = {
+            name: 'Multi-Cat Introduction',
+            day: 1,
+            totalDays: 21,
+            progress: 5,
+            href: 'solvers/multi-cat-intro/index.html?view=solution',
+            startDate: new Date().toISOString(),
+            solutionId: 'multi_cat_intro'
+        };
+        
+        if (existingIndex >= 0) {
+            activeSolvers[existingIndex] = solverData;
+        } else {
+            if (activeSolvers.length >= 3) activeSolvers.shift();
+            activeSolvers.push(solverData);
+        }
+        
+        localStorage.setItem('catalyst_active_solvers', JSON.stringify(activeSolvers));
+        
+        const solverSolutions = JSON.parse(localStorage.getItem('catalyst_solver_solutions') || '{}');
+        let solutionIds;
+        const lastAnswer = answerHistory[answerHistory.length - 1];
+        if (lastAnswer && lastAnswer.solutionIds) {
+            solutionIds = lastAnswer.solutionIds;
+        } else {
+            solutionIds = DECISION_TREE.generateSolutions(answerHistory);
+        }
+        
+        solverSolutions['multi_cat_intro'] = {
+            solutionIds: solutionIds,
+            answers: answerHistory,
+            completedAt: new Date().toISOString()
+        };
+        localStorage.setItem('catalyst_solver_solutions', JSON.stringify(solverSolutions));
+        
+        console.log('✅ Saved to dashboard:', solverData);
+        window.location.href = '../../dashboard.html';
+    }
+
+    function restart() {
+        answerHistory = []; questionPath = []; currentQuestion = null;
+        questionContainer.classList.remove('hidden');
+        document.querySelector('.progress-container').classList.remove('hidden');
+        if (phaseLabel) phaseLabel.classList.remove('hidden');
+        solutionContainer.classList.add('hidden');
+        solutionContainer.innerHTML = '';
+        init();
+    }
+
+    return { init, selectAnswer, beginSolution, restart };
+})();
+
+// ── Feedback ──
+let selectedFeedbackType = null;
+function openFeedback() { document.getElementById('feedbackOverlay').classList.add('open'); }
+function closeFeedback() { document.getElementById('feedbackOverlay').classList.remove('open'); }
+function selectFeedback(btn) {
+    document.querySelectorAll('.feedback-option').forEach(b => { b.style.background = ''; b.style.borderColor = ''; });
+    btn.style.background = 'var(--primary-bg)'; btn.style.borderColor = 'var(--primary)';
+    selectedFeedbackType = btn.textContent;
+}
+function submitFeedback() {
+    closeFeedback();
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1F2937;color:white;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:600';
+    toast.textContent = '✅ Thank you for your feedback!';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+document.getElementById('feedbackOverlay').addEventListener('click', function(e) { if (e.target === this) closeFeedback(); });
+
+document.addEventListener('DOMContentLoaded', App.init);
+</script>
+</body>
+</html>
